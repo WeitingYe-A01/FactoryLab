@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FactoryLab · 过站与返工</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f7;color:#162c40;font:15px/1.65 system-ui;margin:auto;max-width:1140px;padding:28px 4%}header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px;margin:0}small,label,th{font-size:13px;color:#536779}small{letter-spacing:1px}h2{font-size:17px;margin:0 0 12px}section{background:white;border:1px solid #dbe3ea;border-radius:14px;padding:20px;margin-top:16px;overflow:auto}button,input,select{font:inherit;border:1px solid #cbdae2;border-radius:7px;padding:7px 12px;background:white;color:inherit}button{cursor:pointer;color:#006759;font-weight:bold}button.primary{background:#007163;color:white}button:disabled{opacity:.4;cursor:default}.warn,#err{color:#ad411b}#status{background:#d6eee9;padding:6px 14px;border-radius:20px}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #edf1f3;font-variant-numeric:tabular-nums}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin:16px 0}.cards b{display:block;font-size:23px}progress{width:100%;accent-color:#007163}p{margin:8px 0}#reason{flex:1;min-width:160px}#sn{width:105px}#who{width:140px}
+</style>
+<header><div><small>FACTORYLAB　/　V6　 本机模拟</small><h1>工艺过站与返工</h1></div><span id="status"></span></header>
+<section><div class="bar"><select id="mode"><option value="manual">人工审批 · 10 件</option><option value="auto">中心离线 · 40 件</option><option value="fast">加速 · 1 万件</option><option value="stress">加速 · 10 万件</option></select><button class="primary" id="go">启动新批次</button><button id="stop">停止本轮</button><span id="tag"></span></div>
+<div id="err" role="alert"></div><div id="cards" class="cards"></div><progress id="progress" value="0"></progress><div id="load"></div><table id="edges"></table><p id="audit"></p></section>
+<section id="qa" hidden><h2>质量审批</h2><div class="bar"><input id="who" placeholder="模拟审核人" maxlength="80"><input id="reason" placeholder="填写处置原因，请勿输入真实信息" maxlength="80"></div>
+<p>建议 SN 1 返工，SN 2 连续返工两次后报废，SN 3 仅复测。操作会立即记录。</p><table id="cases"></table></section>
+<section><div class="bar"><h2 style="margin:0">单件追溯</h2><label>SN <input id="sn" type="number" min="1" value="1"></label><button id="trace">查询本轮</button></div><table id="rows"></table></section>
+<section><h2>最近完成的批次</h2><table id="history"></table><small>耗时从首轮投料计至中心追平，包含等待人工审批时间。加速模式使用合成设备结果。</small></section>
+<script>
+const $=id=>document.getElementById(id),modes={manual:'人工',fast:'加速',auto:'离线'},states={starting:'启动中',running:'生产中',syncing:'同步中',auditing:'逐件核对',finished:'核对通过',stopped:'已停止',error:'运行失败'},acts={rework:'返工',retest:'复测',scrap:'报废'}
+function table(id,cols,rows){
+ const t=$(id);t.replaceChildren()
+ for(const row of [cols,...rows]){
+ const tr=t.insertRow()
+ for(const value of row){const c=document.createElement(row===cols?'th':'td');tr.append(c);if(value instanceof Node)c.append(value);else c.textContent=value??'—'}
+ }
+}
+async function post(path,data={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error('请求未通过，请核对当前批次、审批状态与输入。')
+ return r.json()
+}
+let last,sign,lock=false
+async function act(fn){
+ if(lock)return
+ lock=true;$('err').textContent=''
+ try{await fn()}catch(e){$('err').textContent=e.message}finally{lock=false;sign=null}
+}
+$('go').onclick=()=>act(()=>post('start',{mode:$('mode').value}))
+$('stop').onclick=()=>act(()=>post('stop'))
+$('trace').onclick=()=>act(async()=>{
+ const rows=await post('trace',{sn:Number($('sn').value)})
+ table('rows',['执行号','工序','轮次','输出 mm','工序结果','外观','先完成','状态'],rows.map(j=>[j.id,'OP'+j.op*10,j.round,j.output==null?null:(j.output/1e6).toFixed(6),j.result,j.pass==null?null:j.pass?'OK':'NG',j.first&& (j.first==='appearance'?'外观':'尺寸'),j.state]))
+})
+function actions(x,s){
+ if(x.action)return acts[x.action]+' · '+x.who+' / '+x.reason
+ const d=document.createElement('div');d.className='bar'
+ for(const [action,title] of Object.entries(acts)){
+ const b=document.createElement('button');b.textContent=title;b.disabled=!s.busy||!s.online||x.round>=2&&action!=='scrap'||!x.pass&&action==='retest'
+ if(action==='scrap')b.className='warn'
+ b.onclick=()=>act(async()=>{
+ const who=$('who').value.trim(),reason=$('reason').value.trim()
+ if(!who||!reason)throw Error('请填写审核人与处置原因。')
+ await post('decision',{run:s.run,parent:x.parent,action,who,reason});$('reason').value=''
+ });d.append(b)
+ }
+ return d
+}
+function draw(s){
+ if(last!==s.run){$('rows').replaceChildren();last=s.run}
+ $('go').disabled=s.busy;$('stop').disabled=!s.busy||s.state==='auditing'
+ $('status').textContent=states[s.state]||'就绪'
+ $('tag').textContent=s.run?modes[s.mode]+' · '+s.qty+' 件 · '+s.run.slice(0,8)+(s.busy?' · 中心'+(s.online?'在线':'离线'):''):''
+ const e=Object.values(s.edges||{}),g=s.edges?.[3]||{},a=s.audit,l=s.load
+ $('cards').replaceChildren()
+ for(const [k,v] of Object.entries({'发送':s.sent,'入口 ACK':s.ack,'待审批':g.held,'包装':g.packed,'报废':g.scrap,'待补传':e.reduce((n,x)=>n+x.backlog,0)})){
+ const t=document.createElement('label');t.textContent=k;const b=document.createElement('b');b.textContent=v||0;t.append(b);$('cards').append(t)
+ }
+ $('progress').max=s.qty||1;$('progress').value=(g.packed||0)+(g.scrap||0)
+ $('load').textContent=l?'入口 '+l.rps+' 请求/秒　确认 '+l.ackRate+'/秒　失败 '+l.failed+'　P95 / P99　'+l.p95+' / '+l.p99+' ms':''
+ table('edges',['网关','任务总数','待执行','待交接','待汇合','待补传'],e.map(x=>[['','A 上料 / 粗加工','B 精加工 / 矫正','C 双检 / 包装'][x.g],x.n,x.pending,x.sending,x.joining,x.backlog]))
+ $('audit').textContent=(s.offline?'离线期间包装 '+s.offline.packed+' 件，挂起 '+s.offline.held+' 件。 ':'')+(a?'核对 '+a.executions+' 条工序，缺失 '+a.missing+'，重复 '+a.duplicateExecutions+'。返工 '+a.rework+' 次，复测 '+a.retest+' 次。实物先到 '+a.physicalFirst+' 次，数据先到 '+a.dataFirst+' 次。':'')
+ $('qa').hidden=s.mode!=='manual'
+ const key=JSON.stringify([s.run,s.online,s.busy,s.cases])
+ if(key!==sign){sign=key;table('cases',['SN','轮次','尺寸 mm','外观','处置'],s.cases.map(x=>[x.sn,x.round,(x.output/1e6).toFixed(6),x.pass?'OK':'NG',actions(x,s)]))}
+ table('history',['批次','模式','投入','包装','报废','工序','耗时 (s)'],s.history.map(x=>[x.run.slice(0,8),modes[x.mode],x.qty,x.audit.packed,x.audit.scrap,x.audit.executions,x.syncMs/1000]))
+}
+async function poll(){try{draw(await (await fetch('/stats',{cache:'no-store'})).json())}catch(e){$('status').textContent='刷新失败'}setTimeout(poll,600)}
+poll()
+</script></html>

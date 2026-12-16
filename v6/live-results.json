@@ -1,0 +1,421 @@
+[
+  {
+    "run": "5f30092b-89d3-4d9e-86a5-1ebf09b8b756",
+    "mode": "manual",
+    "qty": 10,
+    "state": "finished",
+    "edges": {
+      "1": {
+        "g": 1,
+        "n": 20,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "2": {
+        "g": 2,
+        "n": 23,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "3": {
+        "g": 3,
+        "n": 23,
+        "packed": 9,
+        "scrap": 1,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      }
+    },
+    "online": true,
+    "high": {
+      "1": 2,
+      "2": 4,
+      "3": 5
+    },
+    "elapsed": 27447,
+    "ack": 10,
+    "sent": 10,
+    "load": {
+      "target": 25,
+      "sentMs": 400,
+      "ackMs": 431,
+      "issued": 10,
+      "ack": 10,
+      "failed": 0,
+      "peak": 1,
+      "rps": 25,
+      "ackRate": 23,
+      "p95": 23.01,
+      "p99": 23.01
+    },
+    "productionMs": 27442,
+    "syncMs": 27447,
+    "audit": {
+      "pieces": 10,
+      "executions": 66,
+      "firstOK": 7,
+      "packed": 9,
+      "scrap": 1,
+      "rework": 3,
+      "retest": 1,
+      "appearanceFirst": 7,
+      "dimensionFirst": 7,
+      "appearanceNG": 0,
+      "physicalFirst": 12,
+      "dataFirst": 44,
+      "approvals": 5,
+      "duplicateExecutions": 0,
+      "missing": 0
+    }
+  },
+  {
+    "run": "b2d0169c-a950-4530-a29f-b00af63762a6",
+    "mode": "manual",
+    "qty": 10,
+    "state": "finished",
+    "edges": {
+      "1": {
+        "g": 1,
+        "n": 20,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "2": {
+        "g": 2,
+        "n": 23,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "3": {
+        "g": 3,
+        "n": 23,
+        "packed": 9,
+        "scrap": 1,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      }
+    },
+    "online": true,
+    "high": {
+      "1": 2,
+      "2": 4,
+      "3": 5
+    },
+    "elapsed": 3394,
+    "ack": 10,
+    "sent": 10,
+    "load": {
+      "target": 25,
+      "sentMs": 407,
+      "ackMs": 420,
+      "issued": 10,
+      "ack": 10,
+      "failed": 0,
+      "peak": 1,
+      "rps": 25,
+      "ackRate": 24,
+      "p95": 21.62,
+      "p99": 21.62
+    },
+    "productionMs": 3390,
+    "syncMs": 3394,
+    "audit": {
+      "pieces": 10,
+      "executions": 66,
+      "firstOK": 7,
+      "packed": 9,
+      "scrap": 1,
+      "rework": 3,
+      "retest": 1,
+      "appearanceFirst": 6,
+      "dimensionFirst": 8,
+      "appearanceNG": 0,
+      "physicalFirst": 12,
+      "dataFirst": 44,
+      "approvals": 5,
+      "duplicateExecutions": 0,
+      "missing": 0
+    }
+  },
+  {
+    "run": "e0ed7e83-563c-4593-a922-4fbb26252066",
+    "mode": "auto",
+    "qty": 40,
+    "state": "finished",
+    "edges": {
+      "1": {
+        "g": 1,
+        "n": 80,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "2": {
+        "g": 2,
+        "n": 94,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "3": {
+        "g": 3,
+        "n": 94,
+        "packed": 36,
+        "scrap": 4,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      }
+    },
+    "online": true,
+    "high": {
+      "1": 5,
+      "2": 10,
+      "3": 7
+    },
+    "elapsed": 6552,
+    "ack": 40,
+    "sent": 40,
+    "load": {
+      "target": 25,
+      "sentMs": 1603,
+      "ackMs": 1634,
+      "issued": 40,
+      "ack": 40,
+      "failed": 0,
+      "peak": 1,
+      "rps": 25,
+      "ackRate": 24,
+      "p95": 17.3,
+      "p99": 22.58
+    },
+    "offline": {
+      "packed": 26,
+      "held": 14,
+      "approvals": 0
+    },
+    "beforeAction": {
+      "pendingId": 24,
+      "applied": 0
+    },
+    "productionMs": 6548,
+    "syncMs": 6552,
+    "audit": {
+      "pieces": 40,
+      "executions": 268,
+      "firstOK": 26,
+      "packed": 36,
+      "scrap": 4,
+      "rework": 14,
+      "retest": 4,
+      "appearanceFirst": 28,
+      "dimensionFirst": 30,
+      "appearanceNG": 2,
+      "physicalFirst": 48,
+      "dataFirst": 180,
+      "approvals": 22,
+      "duplicateExecutions": 0,
+      "missing": 0
+    }
+  },
+  {
+    "run": "659b0d22-dedf-4c50-bbb3-d6ff9393b862",
+    "mode": "fast",
+    "qty": 10000,
+    "state": "finished",
+    "edges": {
+      "1": {
+        "g": 1,
+        "n": 20000,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "2": {
+        "g": 2,
+        "n": 23500,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "3": {
+        "g": 3,
+        "n": 23500,
+        "packed": 9000,
+        "scrap": 1000,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      }
+    },
+    "online": true,
+    "high": {
+      "1": 3113,
+      "2": 2645,
+      "3": 894
+    },
+    "elapsed": 6317,
+    "ack": 10000,
+    "sent": 10000,
+    "load": {
+      "target": 4000,
+      "sentMs": 2511,
+      "ackMs": 2526,
+      "issued": 10000,
+      "ack": 10000,
+      "failed": 0,
+      "peak": 231,
+      "rps": 3982,
+      "ackRate": 3959,
+      "p95": 33.95,
+      "p99": 41.58
+    },
+    "productionMs": 6311,
+    "syncMs": 6317,
+    "audit": {
+      "pieces": 10000,
+      "executions": 67000,
+      "firstOK": 6500,
+      "packed": 9000,
+      "scrap": 1000,
+      "rework": 3500,
+      "retest": 1000,
+      "appearanceFirst": 6107,
+      "dimensionFirst": 8393,
+      "appearanceNG": 500,
+      "physicalFirst": 11975,
+      "dataFirst": 45025,
+      "approvals": 5500,
+      "duplicateExecutions": 0,
+      "missing": 0
+    }
+  },
+  {
+    "run": "8dfab130-52e1-4d62-83f9-4be863391939",
+    "mode": "fast",
+    "qty": 100000,
+    "state": "finished",
+    "edges": {
+      "1": {
+        "g": 1,
+        "n": 200000,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "2": {
+        "g": 2,
+        "n": 235000,
+        "packed": 0,
+        "scrap": 0,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      },
+      "3": {
+        "g": 3,
+        "n": 235000,
+        "packed": 90000,
+        "scrap": 10000,
+        "held": 0,
+        "sending": 0,
+        "pending": 0,
+        "joining": 0,
+        "backlog": 0
+      }
+    },
+    "online": true,
+    "high": {
+      "1": 32045,
+      "2": 22385,
+      "3": 1007
+    },
+    "elapsed": 51952,
+    "ack": 100000,
+    "sent": 100000,
+    "load": {
+      "target": 4000,
+      "sentMs": 25008,
+      "ackMs": 25038,
+      "issued": 100000,
+      "ack": 100000,
+      "failed": 0,
+      "peak": 319,
+      "rps": 3999,
+      "ackRate": 3994,
+      "p95": 42.08,
+      "p99": 50.23
+    },
+    "productionMs": 48836,
+    "syncMs": 51952,
+    "audit": {
+      "pieces": 100000,
+      "executions": 670000,
+      "firstOK": 65000,
+      "packed": 90000,
+      "scrap": 10000,
+      "rework": 35000,
+      "retest": 10000,
+      "appearanceFirst": 54464,
+      "dimensionFirst": 90536,
+      "appearanceNG": 5000,
+      "physicalFirst": 118981,
+      "dataFirst": 451019,
+      "approvals": 55000,
+      "duplicateExecutions": 0,
+      "missing": 0
+    }
+  }
+]

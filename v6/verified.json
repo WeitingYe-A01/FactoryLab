@@ -1,0 +1,962 @@
+[
+  {
+    "run": "541750ba-7c98-43ec-9024-1e3bb14a3a06",
+    "logs": [
+      {
+        "step": "541750ba-7c98-43ec-9024-1e3bb14a3a06",
+        "at": 1797408962491
+      },
+      {
+        "step": "workers ready, central sync endpoint offline",
+        "at": 1797408963744
+      },
+      {
+        "step": "B worker killed after rework device commit, before local result",
+        "at": 1797408964070
+      },
+      {
+        "step": "offline sync backlog 660",
+        "at": 1797408969447
+      }
+    ],
+    "report": {
+      "firstOK": 70,
+      "packed": 90,
+      "scrap": 10,
+      "rework": 30,
+      "retest": 10,
+      "executions": 660,
+      "metrics": [
+        {
+          "boot": 1,
+          "sweep": 145,
+          "full": 1058,
+          "notify": 148,
+          "syncRetry": 50,
+          "handoffRetry": 1,
+          "ackRecovered": 1,
+          "lostNotice": 1
+        },
+        {
+          "boot": 2,
+          "notify": 364,
+          "sweep": 51,
+          "lostAck": 1,
+          "syncRetry": 44,
+          "full": 84,
+          "readback": 2,
+          "linkRetry": 1,
+          "lostNotice": 1
+        },
+        {
+          "boot": 1,
+          "notify": 373,
+          "syncRetry": 38,
+          "lostNotice": 1,
+          "sweep": 49,
+          "full": 115
+        }
+      ],
+      "denied": {
+        "wrong-piece": 1,
+        "wrong-station": 1,
+        "no-task": 2,
+        "already-processed": 1,
+        "conflict": 2,
+        "expired": 1,
+        "review-required": 10,
+        "unauthorized": 1
+      },
+      "examples": [
+        [
+          {
+            "id": 11,
+            "op": 1,
+            "round": 0,
+            "input": 12376000,
+            "after": 12376000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 12,
+            "op": 2,
+            "round": 0,
+            "input": 12376000,
+            "after": 12372000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 13,
+            "op": 3,
+            "round": 0,
+            "input": 12372000,
+            "after": 12364000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 14,
+            "op": 4,
+            "round": 0,
+            "input": 12364000,
+            "after": 12358000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 15,
+            "op": 5,
+            "round": 0,
+            "input": 12358000,
+            "after": 12358000,
+            "outcome": "NG"
+          },
+          {
+            "id": 24,
+            "op": 4,
+            "round": 1,
+            "input": 12358000,
+            "after": 12352000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 25,
+            "op": 5,
+            "round": 1,
+            "input": 12352000,
+            "after": 12352000,
+            "outcome": "OK"
+          },
+          {
+            "id": 26,
+            "op": 6,
+            "round": 1,
+            "input": 12352000,
+            "after": 12352000,
+            "outcome": "DONE"
+          }
+        ],
+        [
+          {
+            "id": 41,
+            "op": 1,
+            "round": 0,
+            "input": 12390000,
+            "after": 12390000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 42,
+            "op": 2,
+            "round": 0,
+            "input": 12390000,
+            "after": 12386000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 43,
+            "op": 3,
+            "round": 0,
+            "input": 12386000,
+            "after": 12378000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 44,
+            "op": 4,
+            "round": 0,
+            "input": 12378000,
+            "after": 12372000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 45,
+            "op": 5,
+            "round": 0,
+            "input": 12372000,
+            "after": 12372000,
+            "outcome": "NG"
+          },
+          {
+            "id": 54,
+            "op": 4,
+            "round": 1,
+            "input": 12372000,
+            "after": 12366000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 55,
+            "op": 5,
+            "round": 1,
+            "input": 12366000,
+            "after": 12366000,
+            "outcome": "NG"
+          },
+          {
+            "id": 64,
+            "op": 4,
+            "round": 2,
+            "input": 12366000,
+            "after": 12360000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 65,
+            "op": 5,
+            "round": 2,
+            "input": 12360000,
+            "after": 12360000,
+            "outcome": "NG"
+          }
+        ],
+        [
+          {
+            "id": 71,
+            "op": 1,
+            "round": 0,
+            "input": 12365000,
+            "after": 12365000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 72,
+            "op": 2,
+            "round": 0,
+            "input": 12365000,
+            "after": 12361000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 73,
+            "op": 3,
+            "round": 0,
+            "input": 12361000,
+            "after": 12353000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 74,
+            "op": 4,
+            "round": 0,
+            "input": 12353000,
+            "after": 12347000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 75,
+            "op": 5,
+            "round": 0,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "NG"
+          },
+          {
+            "id": 85,
+            "op": 5,
+            "round": 1,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "OK"
+          },
+          {
+            "id": 86,
+            "op": 6,
+            "round": 1,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "DONE"
+          }
+        ],
+        [
+          {
+            "id": 191,
+            "op": 1,
+            "round": 0,
+            "input": 12347359,
+            "after": 12347359,
+            "outcome": "DONE"
+          },
+          {
+            "id": 192,
+            "op": 2,
+            "round": 0,
+            "input": 12347359,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 193,
+            "op": 3,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 194,
+            "op": 4,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 195,
+            "op": 5,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "OK"
+          },
+          {
+            "id": 196,
+            "op": 6,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "run": "d8a792b5-3005-4b56-94f5-a9d7b4c3eb32",
+    "logs": [
+      {
+        "step": "d8a792b5-3005-4b56-94f5-a9d7b4c3eb32",
+        "at": 1797408970366
+      },
+      {
+        "step": "workers ready, central sync endpoint offline",
+        "at": 1797408971468
+      },
+      {
+        "step": "B worker killed after rework device commit, before local result",
+        "at": 1797408971821
+      },
+      {
+        "step": "offline sync backlog 660",
+        "at": 1797408976377
+      }
+    ],
+    "report": {
+      "firstOK": 70,
+      "packed": 90,
+      "scrap": 10,
+      "rework": 30,
+      "retest": 10,
+      "executions": 660,
+      "metrics": [
+        {
+          "boot": 1,
+          "sweep": 129,
+          "full": 1012,
+          "notify": 166,
+          "syncRetry": 40,
+          "handoffRetry": 1,
+          "ackRecovered": 1,
+          "lostNotice": 1
+        },
+        {
+          "boot": 2,
+          "notify": 336,
+          "lostAck": 1,
+          "syncRetry": 41,
+          "sweep": 88,
+          "readback": 2,
+          "full": 180,
+          "linkRetry": 1,
+          "lostNotice": 1
+        },
+        {
+          "boot": 1,
+          "notify": 339,
+          "sweep": 63,
+          "syncRetry": 35,
+          "full": 133,
+          "lostNotice": 1
+        }
+      ],
+      "denied": {
+        "wrong-piece": 1,
+        "wrong-station": 1,
+        "no-task": 2,
+        "already-processed": 1,
+        "conflict": 2,
+        "expired": 1,
+        "review-required": 10,
+        "unauthorized": 1
+      },
+      "examples": [
+        [
+          {
+            "id": 11,
+            "op": 1,
+            "round": 0,
+            "input": 12376000,
+            "after": 12376000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 12,
+            "op": 2,
+            "round": 0,
+            "input": 12376000,
+            "after": 12372000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 13,
+            "op": 3,
+            "round": 0,
+            "input": 12372000,
+            "after": 12364000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 14,
+            "op": 4,
+            "round": 0,
+            "input": 12364000,
+            "after": 12358000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 15,
+            "op": 5,
+            "round": 0,
+            "input": 12358000,
+            "after": 12358000,
+            "outcome": "NG"
+          },
+          {
+            "id": 24,
+            "op": 4,
+            "round": 1,
+            "input": 12358000,
+            "after": 12352000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 25,
+            "op": 5,
+            "round": 1,
+            "input": 12352000,
+            "after": 12352000,
+            "outcome": "OK"
+          },
+          {
+            "id": 26,
+            "op": 6,
+            "round": 1,
+            "input": 12352000,
+            "after": 12352000,
+            "outcome": "DONE"
+          }
+        ],
+        [
+          {
+            "id": 41,
+            "op": 1,
+            "round": 0,
+            "input": 12390000,
+            "after": 12390000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 42,
+            "op": 2,
+            "round": 0,
+            "input": 12390000,
+            "after": 12386000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 43,
+            "op": 3,
+            "round": 0,
+            "input": 12386000,
+            "after": 12378000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 44,
+            "op": 4,
+            "round": 0,
+            "input": 12378000,
+            "after": 12372000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 45,
+            "op": 5,
+            "round": 0,
+            "input": 12372000,
+            "after": 12372000,
+            "outcome": "NG"
+          },
+          {
+            "id": 54,
+            "op": 4,
+            "round": 1,
+            "input": 12372000,
+            "after": 12366000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 55,
+            "op": 5,
+            "round": 1,
+            "input": 12366000,
+            "after": 12366000,
+            "outcome": "NG"
+          },
+          {
+            "id": 64,
+            "op": 4,
+            "round": 2,
+            "input": 12366000,
+            "after": 12360000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 65,
+            "op": 5,
+            "round": 2,
+            "input": 12360000,
+            "after": 12360000,
+            "outcome": "NG"
+          }
+        ],
+        [
+          {
+            "id": 71,
+            "op": 1,
+            "round": 0,
+            "input": 12365000,
+            "after": 12365000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 72,
+            "op": 2,
+            "round": 0,
+            "input": 12365000,
+            "after": 12361000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 73,
+            "op": 3,
+            "round": 0,
+            "input": 12361000,
+            "after": 12353000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 74,
+            "op": 4,
+            "round": 0,
+            "input": 12353000,
+            "after": 12347000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 75,
+            "op": 5,
+            "round": 0,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "NG"
+          },
+          {
+            "id": 85,
+            "op": 5,
+            "round": 1,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "OK"
+          },
+          {
+            "id": 86,
+            "op": 6,
+            "round": 1,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "DONE"
+          }
+        ],
+        [
+          {
+            "id": 191,
+            "op": 1,
+            "round": 0,
+            "input": 12347359,
+            "after": 12347359,
+            "outcome": "DONE"
+          },
+          {
+            "id": 192,
+            "op": 2,
+            "round": 0,
+            "input": 12347359,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 193,
+            "op": 3,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 194,
+            "op": 4,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 195,
+            "op": 5,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "OK"
+          },
+          {
+            "id": 196,
+            "op": 6,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "run": "15f2b5c9-73b9-40f4-8782-a1a0ac8e7ce2",
+    "logs": [
+      {
+        "step": "15f2b5c9-73b9-40f4-8782-a1a0ac8e7ce2",
+        "at": 1797408977242
+      },
+      {
+        "step": "workers ready, central sync endpoint offline",
+        "at": 1797408978332
+      },
+      {
+        "step": "B worker killed after rework device commit, before local result",
+        "at": 1797408978751
+      },
+      {
+        "step": "offline sync backlog 660",
+        "at": 1797408983353
+      }
+    ],
+    "report": {
+      "firstOK": 70,
+      "packed": 90,
+      "scrap": 10,
+      "rework": 30,
+      "retest": 10,
+      "executions": 660,
+      "metrics": [
+        {
+          "boot": 1,
+          "sweep": 130,
+          "full": 1019,
+          "notify": 164,
+          "syncRetry": 43,
+          "handoffRetry": 1,
+          "ackRecovered": 1,
+          "lostNotice": 1
+        },
+        {
+          "boot": 2,
+          "notify": 328,
+          "lostAck": 1,
+          "syncRetry": 42,
+          "linkRetry": 1,
+          "sweep": 92,
+          "readback": 2,
+          "full": 178,
+          "lostNotice": 1
+        },
+        {
+          "boot": 1,
+          "notify": 388,
+          "syncRetry": 32,
+          "full": 71,
+          "lostNotice": 1,
+          "sweep": 42
+        }
+      ],
+      "denied": {
+        "wrong-piece": 1,
+        "wrong-station": 1,
+        "no-task": 2,
+        "already-processed": 1,
+        "conflict": 2,
+        "expired": 1,
+        "review-required": 10,
+        "unauthorized": 1
+      },
+      "examples": [
+        [
+          {
+            "id": 11,
+            "op": 1,
+            "round": 0,
+            "input": 12376000,
+            "after": 12376000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 12,
+            "op": 2,
+            "round": 0,
+            "input": 12376000,
+            "after": 12372000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 13,
+            "op": 3,
+            "round": 0,
+            "input": 12372000,
+            "after": 12364000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 14,
+            "op": 4,
+            "round": 0,
+            "input": 12364000,
+            "after": 12358000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 15,
+            "op": 5,
+            "round": 0,
+            "input": 12358000,
+            "after": 12358000,
+            "outcome": "NG"
+          },
+          {
+            "id": 24,
+            "op": 4,
+            "round": 1,
+            "input": 12358000,
+            "after": 12352000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 25,
+            "op": 5,
+            "round": 1,
+            "input": 12352000,
+            "after": 12352000,
+            "outcome": "OK"
+          },
+          {
+            "id": 26,
+            "op": 6,
+            "round": 1,
+            "input": 12352000,
+            "after": 12352000,
+            "outcome": "DONE"
+          }
+        ],
+        [
+          {
+            "id": 41,
+            "op": 1,
+            "round": 0,
+            "input": 12390000,
+            "after": 12390000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 42,
+            "op": 2,
+            "round": 0,
+            "input": 12390000,
+            "after": 12386000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 43,
+            "op": 3,
+            "round": 0,
+            "input": 12386000,
+            "after": 12378000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 44,
+            "op": 4,
+            "round": 0,
+            "input": 12378000,
+            "after": 12372000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 45,
+            "op": 5,
+            "round": 0,
+            "input": 12372000,
+            "after": 12372000,
+            "outcome": "NG"
+          },
+          {
+            "id": 54,
+            "op": 4,
+            "round": 1,
+            "input": 12372000,
+            "after": 12366000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 55,
+            "op": 5,
+            "round": 1,
+            "input": 12366000,
+            "after": 12366000,
+            "outcome": "NG"
+          },
+          {
+            "id": 64,
+            "op": 4,
+            "round": 2,
+            "input": 12366000,
+            "after": 12360000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 65,
+            "op": 5,
+            "round": 2,
+            "input": 12360000,
+            "after": 12360000,
+            "outcome": "NG"
+          }
+        ],
+        [
+          {
+            "id": 71,
+            "op": 1,
+            "round": 0,
+            "input": 12365000,
+            "after": 12365000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 72,
+            "op": 2,
+            "round": 0,
+            "input": 12365000,
+            "after": 12361000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 73,
+            "op": 3,
+            "round": 0,
+            "input": 12361000,
+            "after": 12353000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 74,
+            "op": 4,
+            "round": 0,
+            "input": 12353000,
+            "after": 12347000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 75,
+            "op": 5,
+            "round": 0,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "NG"
+          },
+          {
+            "id": 85,
+            "op": 5,
+            "round": 1,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "OK"
+          },
+          {
+            "id": 86,
+            "op": 6,
+            "round": 1,
+            "input": 12347000,
+            "after": 12347000,
+            "outcome": "DONE"
+          }
+        ],
+        [
+          {
+            "id": 191,
+            "op": 1,
+            "round": 0,
+            "input": 12347359,
+            "after": 12347359,
+            "outcome": "DONE"
+          },
+          {
+            "id": 192,
+            "op": 2,
+            "round": 0,
+            "input": 12347359,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 193,
+            "op": 3,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 194,
+            "op": 4,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          },
+          {
+            "id": 195,
+            "op": 5,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "OK"
+          },
+          {
+            "id": 196,
+            "op": 6,
+            "round": 0,
+            "input": 12345000,
+            "after": 12345000,
+            "outcome": "DONE"
+          }
+        ]
+      ]
+    }
+  }
+]
