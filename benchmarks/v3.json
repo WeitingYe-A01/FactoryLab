@@ -1,0 +1,68 @@
+{
+  "state": "finished",
+  "run": "16053ab5-86ad-4824-96bf-aad67bd3eae8",
+  "seconds": 30,
+  "sent": 120000,
+  "ack": 120000,
+  "failed": 0,
+  "skipped": 0,
+  "ng": 13000,
+  "flight": 0,
+  "p95": 36.78,
+  "p99": 47.74,
+  "elapsed": 30.051,
+  "rps": 4000,
+  "aps": 3993,
+  "center": {
+    "total": 120000,
+    "lag": 117
+  },
+  "lines": {
+    "1": {
+      "id": 1,
+      "batches": 971,
+      "queries": 40001,
+      "written": 40000,
+      "peak": 66,
+      "conflicts": 1,
+      "queued": 0
+    },
+    "2": {
+      "id": 2,
+      "batches": 971,
+      "queries": 40001,
+      "written": 40000,
+      "peak": 66,
+      "conflicts": 1,
+      "queued": 0
+    },
+    "3": {
+      "id": 3,
+      "batches": 971,
+      "queries": 40001,
+      "written": 40000,
+      "peak": 66,
+      "conflicts": 1,
+      "queued": 0
+    }
+  },
+  "syncSeconds": 30.237,
+  "audit": {
+    "rows": 120000,
+    "ng": 13000,
+    "good": 107000,
+    "missing": 0,
+    "unconfirmed": 0,
+    "duplicates": 0
+  },
+  "example": {
+    "status": 200,
+    "eid": "16053ab5-86ad-4824-96bf-aad67bd3eae8-0",
+    "sn": 1000000,
+    "oldRev": 0,
+    "before": 12326337,
+    "delta": 12000,
+    "after": 12338337,
+    "outcome": "NG"
+  }
+}

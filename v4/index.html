@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactoryLab · 异步同步</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141c;color:#edf3fa;font:14px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1140px;margin:auto;padding:32px 4%}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #284153}strong{color:#66e9c5;font:700 22px Consolas}h1{margin:24px 0 4px;font-size:28px}h2{font-size:17px;margin:0 0 12px}
+a,em{color:#66e9c5;font-style:normal}small,footer{font-size:13px;color:#9aafc2}
+select,button,input{padding:9px 14px;font:inherit;background:#142333;border:1px solid #375168;border-radius:8px;color:white}
+input{width:76px}button{cursor:pointer}button:disabled{opacity:.4}#go{background:#66e9c5;color:#0a1b20;font-weight:bold}
+article,section{background:#132230;border:1px solid #283e50;border-radius:14px;padding:20px;margin:15px 0}
+.metrics,.grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}.metrics{grid-template-columns:repeat(5,1fr)}
+b{display:block;font:600 24px/1.8 Consolas}progress{width:100%;accent-color:#66e9c5;margin-top:14px}
+article{margin:0}code{color:#b4d9ff;font:16px Consolas}.warn{color:#ffc57d}.row{margin:9px 0}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+<main><header><strong>▥ FactoryLab / 04</strong><a href="http://127.0.0.1:18700/">尺寸矫正实验台 ↗</a></header>
+<h1>网关同步实验台</h1><small>三条产线 · SQLite WAL 本地提交 · HTTP 批量上传 · 单库多表事务 · 双向核对</small>
+<div class="row"><em id="phase">连接中</em><div><select id="mode"><option value="normal">实时异步上传</option><option value="fault" selected>中断与丢失确认</option><option value="deferred">生产后集中上传</option></select>　时长 <input id="sec" type="number" min="1" max="60" value="20"> 秒　<button id="go" disabled>启动 4,000 件/秒</button> <button id="stop" disabled>停止发件</button></div></div>
+<section><div class="metrics" id="metrics"></div><progress id="bar" value="0" max="1"></progress><div class="row" id="timing"></div></section>
+<section><div class="row"><h2>异步上传</h2><em id="network"></em></div><div id="sync" class="metrics"></div><small id="note"></small></section><div class="grid" id="lines"></div>
+<section><h2>数据库对账</h2><div id="audit"></div></section>
+<section><h2>实际样本 · mm</h2><div id="sample"></div></section>
+<footer>中断实验在 20% 至 65% 时段关闭中心接收端，并在首次提交产线 1 的批次后丢弃应答。积压峰值按采样估算。<br>目标取自 V2 生产包。每件最多调整 ±0.012000 mm，仍超差则记为 NG，等待返工。NG 会正常入库。<br>中心同步延迟为从网关记录时间至中心提交的观测最大值。压测结束后每线额外验证一次重发及一次旧版本冲突，计入产线查询计数。每轮使用独立数据库，保留历史记录。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>(n||0).toLocaleString('en-US'),metric=(k,v)=>'<div><small>'+k+'</small><b>'+fmt(v)+'</b></div>',row=(k,v)=>'<div class="row"><small>'+k+'</small><code>'+v+'</code></div>'
+async function act(path){
+ const seconds=+el('sec').value
+ if(path==='start'&&(!Number.isInteger(seconds)||seconds<1||seconds>60))return alert('请选择 1 至 60 秒')
+ const mode=el('mode').value
+ if(path==='start'&&mode==='fault'&&seconds<6)return alert('中断实验至少需要 6 秒')
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seconds,mode})})
+ if(!r.ok)alert('操作失败，请检查实验状态')
+ refresh()
+}
+el('go').onclick=()=>act('start');el('stop').onclick=()=>act('stop')
+async function refresh(){
+ try{
+ const s=await(await fetch('/stats',{cache:'no-store'})).json(),c=s.center||{},a=s.audit,e=s.example
+ el('phase').textContent=(({preparing:'建立零件批次',running:'矫正中',draining:'正在补传',checking:'正在核对数据库',finished:'已完成',stopped:'已停止',error:'实验异常'})[s.state]||'等待启动')+'　'+(s.run||'').slice(0,8)
+ el('mode').disabled=s.busy
+ el('network').textContent=({normal:'实时异步',fault:'中断与丢失确认',deferred:'生产后上传'}[s.mode]||'')+'　'+(s.busy?(c.online?'中心在线':'中心未连接'):'实验待机')
+ el('network').className=s.busy&&!c.online?'warn':''
+ el('sync').innerHTML=[['待确认事件',s.pending],['积压峰值',s.peak],['重试次数',s.retries],['中心去重',c.duplicates],['批次回执',c.batches]].map(x=>metric(...x)).join('')
+ el('note').textContent='离线期间网关确认 '+fmt(s.offlineAck)+' 件　·　请求体 '+((s.bytes||0)/1e6).toFixed(2)+' MB　·　末次同步确认 '+(s.syncSeconds||'—')+' 秒'
+ el('go').disabled=s.busy;el('stop').disabled=!s.busy
+ el('metrics').innerHTML=[['已发件',s.sent],['网关确认',s.ack],['中心已写回',c.total],['失败',s.failed],['跳过',s.skipped],['发送 / 秒',s.rps],['确认 / 秒',s.aps],['待返工 NG',s.ng],['P95 ms',s.p95],['P99 ms',s.p99]].map(x=>metric(...x)).join('')
+ el('bar').max=(s.seconds||1)*4000;el('bar').value=c.total||0
+ el('timing').innerHTML='<small>中心写回进度 · '+fmt(c.total)+' 件</small><small>最大同步延迟 '+fmt(c.lag)+' ms　·　网关耗时 '+(s.elapsed||0)+' 秒</small>'
+ el('lines').innerHTML=[1,2,3].map(i=>{
+ const l=s.lines?.[i]||{},u=s.uploads?.[i]||{}
+ return '<article><h2>产线 0'+i+'</h2>'+row('已同步序号',fmt(u.ack))+row('上传尝试 / 重试',fmt(u.attempts)+' / '+fmt(u.retries))+row('多表查询',fmt(l.queries))+row('已矫正',fmt(l.written))+row('事务批次',fmt(l.batches))+row('排队 / 峰值',fmt(l.queued)+' / '+fmt(l.peak))+row('旧版本拦截',fmt(l.conflicts))+'</article>'
+ }).join('')
+ el('audit').innerHTML=a?'<div class="metrics">'+[['逐件核对',a.rows],['合格',a.good],['重复',a.duplicates],['缺失',a.missing],['未确认入库',a.unconfirmed]].map(x=>metric(...x)).join('')+'</div>':'结束后检查尺寸、版本、履历、批次汇总与中心副本'
+ el('sample').innerHTML=e?'<div class="row"><code>SN '+e.sn+'</code><code>'+ (e.before/1e6).toFixed(6)+'　→　'+(e.after/1e6).toFixed(6)+'</code><span>调整量 '+(e.delta/1e6).toFixed(6)+'</span><em class="'+(e.outcome==='NG'?'warn':'')+'">'+e.outcome+'</em></div>':'等待实验结果'
+ }catch{el('phase').textContent='服务离线';el('go').disabled=true}
+}
+refresh();setInterval(refresh,500)
+</script></html>
+
+

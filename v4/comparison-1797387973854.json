@@ -1,0 +1,332 @@
+[
+  {
+    "state": "finished",
+    "run": "50a225bc-3ad2-4e37-a56e-038b76018d26",
+    "mode": "deferred",
+    "uploads": {
+      "1": {
+        "line": 1,
+        "ack": 26667,
+        "attempts": 54,
+        "retries": 0,
+        "bytes": 6680688,
+        "pending": 0,
+        "peak": 26667
+      },
+      "2": {
+        "line": 2,
+        "ack": 26667,
+        "attempts": 54,
+        "retries": 0,
+        "bytes": 6680695,
+        "pending": 0,
+        "peak": 26667
+      },
+      "3": {
+        "line": 3,
+        "ack": 26666,
+        "attempts": 54,
+        "retries": 0,
+        "bytes": 6680444,
+        "pending": 0,
+        "peak": 26666
+      }
+    },
+    "pending": 0,
+    "peak": 80000,
+    "retries": 0,
+    "bytes": 20041827,
+    "offlineAck": 0,
+    "seconds": 20,
+    "sent": 80000,
+    "ack": 80000,
+    "failed": 0,
+    "skipped": 0,
+    "ng": 8659,
+    "flight": 0,
+    "p95": 37.95,
+    "p99": 44.29,
+    "elapsed": 20.053,
+    "rps": 4000,
+    "aps": 3989,
+    "center": {
+      "total": 80000,
+      "lag": 20134,
+      "batches": 162,
+      "duplicates": 0,
+      "dropped": 0,
+      "online": true
+    },
+    "lines": {
+      "1": {
+        "id": 1,
+        "batches": 649,
+        "queries": 26668,
+        "written": 26667,
+        "peak": 62,
+        "conflicts": 1,
+        "queued": 0
+      },
+      "2": {
+        "id": 2,
+        "batches": 648,
+        "queries": 26668,
+        "written": 26667,
+        "peak": 61,
+        "conflicts": 1,
+        "queued": 0
+      },
+      "3": {
+        "id": 3,
+        "batches": 649,
+        "queries": 26667,
+        "written": 26666,
+        "peak": 62,
+        "conflicts": 1,
+        "queued": 0
+      }
+    },
+    "syncSeconds": 25.293,
+    "storage": 97551496,
+    "audit": {
+      "rows": 80000,
+      "ng": 8659,
+      "good": 71341,
+      "missing": 0,
+      "unconfirmed": 0,
+      "duplicates": 0
+    },
+    "example": {
+      "status": 200,
+      "eid": "50a225bc-3ad2-4e37-a56e-038b76018d26-0",
+      "sn": 1000000,
+      "oldRev": 0,
+      "before": 12326337,
+      "delta": 12000,
+      "after": 12338337,
+      "outcome": "NG"
+    },
+    "busy": false
+  },
+  {
+    "state": "finished",
+    "run": "f874faa6-8d12-47ec-98af-149d74f51695",
+    "mode": "normal",
+    "uploads": {
+      "1": {
+        "line": 1,
+        "ack": 26667,
+        "attempts": 154,
+        "retries": 0,
+        "bytes": 6687288,
+        "pending": 0,
+        "peak": 212
+      },
+      "2": {
+        "line": 2,
+        "ack": 26667,
+        "attempts": 154,
+        "retries": 0,
+        "bytes": 6687295,
+        "pending": 0,
+        "peak": 209
+      },
+      "3": {
+        "line": 3,
+        "ack": 26666,
+        "attempts": 154,
+        "retries": 0,
+        "bytes": 6687044,
+        "pending": 0,
+        "peak": 212
+      }
+    },
+    "pending": 0,
+    "peak": 575,
+    "retries": 0,
+    "bytes": 20061627,
+    "offlineAck": 0,
+    "seconds": 20,
+    "sent": 80000,
+    "ack": 80000,
+    "failed": 0,
+    "skipped": 0,
+    "ng": 8659,
+    "flight": 0,
+    "p95": 37.92,
+    "p99": 43.09,
+    "elapsed": 20.056,
+    "rps": 4000,
+    "aps": 3989,
+    "center": {
+      "total": 80000,
+      "lag": 151,
+      "batches": 462,
+      "duplicates": 0,
+      "dropped": 0,
+      "online": true
+    },
+    "lines": {
+      "1": {
+        "id": 1,
+        "batches": 652,
+        "queries": 26668,
+        "written": 26667,
+        "peak": 56,
+        "conflicts": 1,
+        "queued": 0
+      },
+      "2": {
+        "id": 2,
+        "batches": 653,
+        "queries": 26668,
+        "written": 26667,
+        "peak": 56,
+        "conflicts": 1,
+        "queued": 0
+      },
+      "3": {
+        "id": 3,
+        "batches": 653,
+        "queries": 26667,
+        "written": 26666,
+        "peak": 56,
+        "conflicts": 1,
+        "queued": 0
+      }
+    },
+    "syncSeconds": 20.241,
+    "storage": 97784848,
+    "audit": {
+      "rows": 80000,
+      "ng": 8659,
+      "good": 71341,
+      "missing": 0,
+      "unconfirmed": 0,
+      "duplicates": 0
+    },
+    "example": {
+      "status": 200,
+      "eid": "f874faa6-8d12-47ec-98af-149d74f51695-1",
+      "sn": 2000000,
+      "oldRev": 0,
+      "before": 12327574,
+      "delta": 12000,
+      "after": 12339574,
+      "outcome": "NG"
+    },
+    "busy": false
+  },
+  {
+    "state": "finished",
+    "run": "8e029c95-9eca-4f8a-b472-100375c039e0",
+    "mode": "fault",
+    "uploads": {
+      "1": {
+        "line": 1,
+        "ack": 26667,
+        "attempts": 102,
+        "retries": 13,
+        "bytes": 8069792,
+        "pending": 0,
+        "peak": 12832
+      },
+      "2": {
+        "line": 2,
+        "ack": 26667,
+        "attempts": 102,
+        "retries": 12,
+        "bytes": 8067842,
+        "pending": 0,
+        "peak": 12853
+      },
+      "3": {
+        "line": 3,
+        "ack": 26666,
+        "attempts": 102,
+        "retries": 12,
+        "bytes": 8046585,
+        "pending": 0,
+        "peak": 12853
+      }
+    },
+    "pending": 0,
+    "peak": 38496,
+    "retries": 37,
+    "bytes": 24184219,
+    "offlineAt": 4008,
+    "onlineAt": 13003,
+    "offlineAck": 35938,
+    "caughtAt": 17013,
+    "seconds": 20,
+    "sent": 80000,
+    "ack": 80000,
+    "failed": 0,
+    "skipped": 0,
+    "ng": 8659,
+    "flight": 0,
+    "p95": 36.91,
+    "p99": 41.68,
+    "elapsed": 20.055,
+    "rps": 4000,
+    "aps": 3989,
+    "center": {
+      "total": 80000,
+      "lag": 9755,
+      "batches": 270,
+      "duplicates": 46,
+      "dropped": 1,
+      "online": true
+    },
+    "lines": {
+      "1": {
+        "id": 1,
+        "batches": 653,
+        "queries": 26668,
+        "written": 26667,
+        "peak": 62,
+        "conflicts": 1,
+        "queued": 0
+      },
+      "2": {
+        "id": 2,
+        "batches": 653,
+        "queries": 26668,
+        "written": 26667,
+        "peak": 62,
+        "conflicts": 1,
+        "queued": 0
+      },
+      "3": {
+        "id": 3,
+        "batches": 654,
+        "queries": 26667,
+        "written": 26666,
+        "peak": 62,
+        "conflicts": 1,
+        "queued": 0
+      }
+    },
+    "syncSeconds": 20.228,
+    "storage": 98337808,
+    "audit": {
+      "rows": 80000,
+      "ng": 8659,
+      "good": 71341,
+      "missing": 0,
+      "unconfirmed": 0,
+      "duplicates": 0
+    },
+    "example": {
+      "status": 200,
+      "eid": "8e029c95-9eca-4f8a-b472-100375c039e0-2",
+      "sn": 3000000,
+      "oldRev": 0,
+      "before": 12328811,
+      "delta": 12000,
+      "after": 12340811,
+      "outcome": "OK"
+    },
+    "busy": false
+  }
+]

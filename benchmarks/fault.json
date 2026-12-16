@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "run": "94a9e573-cc34-47ca-8662-92be1ead57da",
+    "seconds": 12,
+    "state": "finished",
+    "sent": 48000,
+    "ack": 43976,
+    "failed": 4024,
+    "skipped": 0,
+    "flight": 0,
+    "p95": 35.89,
+    "p99": 53.55,
+    "elapsed": 12.046,
+    "rps": 4000,
+    "aps": 3651,
+    "codes": {
+      "200": 43976,
+      "network": 4024
+    }
+  },
+  "recovered": {
+    "atCut": 18617,
+    "walBytes": [
+      432632,
+      4132392,
+      4132392,
+      4132392
+    ],
+    "before": 25,
+    "after": 24,
+    "missingAck": 0,
+    "committedNoAck": 24,
+    "notCommitted": 4000
+  },
+  "retries": 4024,
+  "dedup": 24,
+  "verify": "{\n  s: {\n    run: '94a9e573-cc34-47ca-8662-92be1ead57da',\n    sent: 48000,\n    ack: 48000\n  },\n  counts: [ 16000, 16000, 16000 ],\n  rows: 48000,\n  grants: 54,\n  globalRows: 48000,\n  duplicates: 0,\n  invalid: 0,\n  extra: 0,\n  unconfirmed: 0,\n  missing: 0,\n  missingAck: 0\n}\n"
+}

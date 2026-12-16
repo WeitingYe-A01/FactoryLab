@@ -1,0 +1,95 @@
+[
+  {
+    "run": "64d6a19b-9dc4-45c9-b4d9-e32822080098",
+    "v": 1,
+    "mode": "A",
+    "hits": 40000,
+    "reads": {
+      "A": 40000,
+      "B": 0,
+      "C": 0
+    },
+    "okCount": 28771,
+    "ng": 11229,
+    "mismatch": 0,
+    "seconds": 10,
+    "state": "finished",
+    "sent": 40000,
+    "ack": 40000,
+    "failed": 0,
+    "skipped": 0,
+    "flight": 0,
+    "p95": 35.87,
+    "p99": 37.75,
+    "elapsed": 10.049,
+    "rps": 4000,
+    "aps": 3981,
+    "codes": {
+      "200": 40000
+    },
+    "hget": 0,
+    "audit": "{\n  s: {\n    run: '64d6a19b-9dc4-45c9-b4d9-e32822080098',\n    v: 1,\n    mode: 'A',\n    hits: 40000,\n    reads: { A: 40000, B: 0, C: 0 },\n    okCount: 28771,\n    ng: 11229,\n    mismatch: 0,\n    seconds: 10,\n    state: 'finished',\n    sent: 40000,\n    ack: 40000,\n    failed: 0,\n    skipped: 0,\n    flight: 0,\n    p95: 35.87,\n    p99: 37.75,\n    elapsed: 10.049,\n    rps: 4000,\n    aps: 3981,\n    codes: { '200': 40000 }\n  },\n  counts: [ 13334, 13333, 13333 ],\n  rows: 40000,\n  grants: 57,\n  globalRows: 52576,\n  duplicates: 0,\n  invalid: 0,\n  extra: 0,\n  unconfirmed: 0,\n  missing: 0,\n  missingAck: 0\n}\n"
+  },
+  {
+    "run": "84f58cbc-cb71-4b3f-8863-9f1c1d8600a2",
+    "v": 1,
+    "mode": "B",
+    "hits": 40000,
+    "reads": {
+      "A": 0,
+      "B": 40000,
+      "C": 0
+    },
+    "okCount": 28771,
+    "ng": 11229,
+    "mismatch": 0,
+    "seconds": 10,
+    "state": "finished",
+    "sent": 40000,
+    "ack": 40000,
+    "failed": 0,
+    "skipped": 0,
+    "flight": 0,
+    "p95": 34.33,
+    "p99": 37.95,
+    "elapsed": 10.05,
+    "rps": 4000,
+    "aps": 3980,
+    "codes": {
+      "200": 40000
+    },
+    "hget": 40288,
+    "audit": "{\n  s: {\n    run: '84f58cbc-cb71-4b3f-8863-9f1c1d8600a2',\n    v: 1,\n    mode: 'B',\n    hits: 40000,\n    reads: { A: 0, B: 40000, C: 0 },\n    okCount: 28771,\n    ng: 11229,\n    mismatch: 0,\n    seconds: 10,\n    state: 'finished',\n    sent: 40000,\n    ack: 40000,\n    failed: 0,\n    skipped: 0,\n    flight: 0,\n    p95: 34.33,\n    p99: 37.95,\n    elapsed: 10.05,\n    rps: 4000,\n    aps: 3980,\n    codes: { '200': 40000 }\n  },\n  counts: [ 13334, 13333, 13333 ],\n  rows: 40000,\n  grants: 96,\n  globalRows: 92864,\n  duplicates: 0,\n  invalid: 0,\n  extra: 0,\n  unconfirmed: 0,\n  missing: 0,\n  missingAck: 0\n}\n"
+  },
+  {
+    "run": "872483b1-5c99-4e3d-939d-9e884d5896c6",
+    "v": 1,
+    "mode": "C",
+    "hits": 40000,
+    "reads": {
+      "A": 0,
+      "B": 0,
+      "C": 40000
+    },
+    "okCount": 28771,
+    "ng": 11229,
+    "mismatch": 0,
+    "seconds": 10,
+    "state": "finished",
+    "sent": 40000,
+    "ack": 40000,
+    "failed": 0,
+    "skipped": 0,
+    "flight": 0,
+    "p95": 34.65,
+    "p99": 37.54,
+    "elapsed": 10.033,
+    "rps": 4000,
+    "aps": 3987,
+    "codes": {
+      "200": 40000
+    },
+    "hget": 0,
+    "audit": "{\n  s: {\n    run: '872483b1-5c99-4e3d-939d-9e884d5896c6',\n    v: 1,\n    mode: 'C',\n    hits: 40000,\n    reads: { A: 0, B: 0, C: 40000 },\n    okCount: 28771,\n    ng: 11229,\n    mismatch: 0,\n    seconds: 10,\n    state: 'finished',\n    sent: 40000,\n    ack: 40000,\n    failed: 0,\n    skipped: 0,\n    flight: 0,\n    p95: 34.65,\n    p99: 37.54,\n    elapsed: 10.033,\n    rps: 4000,\n    aps: 3987,\n    codes: { '200': 40000 }\n  },\n  counts: [ 13334, 13333, 13333 ],\n  rows: 40000,\n  grants: 138,\n  globalRows: 133152,\n  duplicates: 0,\n  invalid: 0,\n  extra: 0,\n  unconfirmed: 0,\n  missing: 0,\n  missingAck: 0\n}\n"
+  }
+]

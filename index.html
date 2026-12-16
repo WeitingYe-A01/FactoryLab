@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactoryLab · 产线实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b121a;color:#ebf1fa;font:14px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1240px;margin:auto;padding:30px 4%}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #293745;padding-bottom:16px}strong{font:700 21px Consolas;color:#66e9c5}small,label,footer{color:#95a9bd;font-size:13px}h1{font-size:26px;margin:0}h2{font-size:17px;margin:0}section{margin:25px 0 18px}button,input{font:inherit;padding:9px 16px;border:1px solid #394a5c;border-radius:7px;background:#172431;color:white}input{width:78px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}#go{background:#66e9c5;color:#08221e;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}article,.panel{background:#121e2a;border:1px solid #273849;border-radius:12px;padding:20px;min-width:0}.panel{margin-bottom:16px}.metrics{display:grid;grid-template-columns:repeat(5,1fr) 2fr;gap:15px}b{display:block;font:600 25px/1.6 Consolas}em{color:#66e9c5;font-style:normal}.warn{color:#ffba75}svg{width:100%;height:142px;display:block;margin:12px 0}article .row{margin:10px 0}progress{width:100%;height:8px;accent-color:#66e9c5}code{color:#b5d5fc}footer{margin-top:22px}#status{font-size:13px}#plot{background:repeating-linear-gradient(#283849 0 1px,transparent 1px 25%)}@media(max-width:830px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}b{font-size:18px}.metrics div:last-child{grid-column:span 2}}
+</style>
+<main>
+<header><strong>▥ FactoryLab</strong><small>127.0.0.1　 /　 虚拟工厂　 ·　 仅模拟数据</small><em id="status">连接中</em></header>
+<section><div><h1>产线压测实验台</h1><small>T11　 /　 MO001　 /　 FAI1 SPC A　 ·　 六位小数</small></div>
+<div class="row"><label>时长 <input type="number" min="1" max="60" value="15" id="sec"> 秒</label><button id="go" disabled>启动 4,000 请求/秒</button><button id="stop" disabled>停止发送</button></div></section>
+<div class="panel"><div class="row"><h2 id="phase">等待实验</h2><small id="run"></small></div>
+<svg id="plot" viewBox="0 0 1000 140" preserveAspectRatio="none"><path stroke="#62788c" stroke-dasharray="6 6" d="M0 28H1000"/><polyline id="sendline" fill="none" stroke="#80afff" stroke-width="3"/><polyline id="ackline" fill="none" stroke="#66e9c5" stroke-width="2"/></svg>
+<div class="row"><small>最近 30 秒　<span style="color:#80afff">● 发送</span>　<em>● 确认</em>　虚线目标 4,000 / 秒</small><small id="rate"></small></div></div>
+<div id="metrics" class="panel metrics"></div>
+<section><h2>发号中心</h2><small id="center"></small></section>
+<div id="lines" class="grid"></div>
+<footer>SQLite WAL · synchronous FULL　 /　 每批最多 96 笔，等待目标 20 ms　 /　 提交后确认<br>队列与批次按产线进程统计，累计入库包含历史实验。延迟单位为毫秒，包含失败请求。WAL 显示磁盘文件大小。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>(n||0).toLocaleString('en-US')
+let points=[],prev
+async function act(path){
+ const seconds=+el('sec').value
+ if(path==='start'&&(!Number.isInteger(seconds)||seconds<1||seconds>60))return alert('请输入 1 到 60 的整数')
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seconds})})
+ if(!r.ok)alert('操作失败，请检查产线状态与时长')
+ refresh()
+}
+el('go').onclick=()=>act('start');el('stop').onclick=()=>act('stop')
+function row(a,b){return '<div class="row"><small>'+a+'</small><code>'+b+'</code></div>'}
+async function refresh(){
+ try{
+ const {lines,stats:s,busy,center:c}=await(await fetch('/stats',{cache:'no-store'})).json()
+ const online=Object.values(lines).filter(l=>Date.now()-l.at<2500).length
+ el('status').textContent=online+' / 3 产线在线'
+ el('go').disabled=busy||online!==3;el('stop').disabled=!busy
+ el('phase').textContent=({running:'实验进行中',stopped:'已停止',finished:'实验完成',error:'压测进程异常'})[s.state]||'等待实验'
+ el('run').textContent=s.run?s.run.slice(0,8)+'　·　'+s.elapsed+' 秒 / 计划 '+s.seconds+' 秒':''
+ if(s.run&&s.run!==prev?.run){points=[];prev={run:s.run,elapsed:0,sent:0,ack:0}}
+ if(s.run&&s.elapsed>prev.elapsed){
+ const dt=s.elapsed-prev.elapsed
+ points.push([s.elapsed,(s.sent-prev.sent)/dt,(s.ack-prev.ack)/dt]);prev=s
+ points=points.filter(p=>s.elapsed-p[0]<=30)
+ ;['sendline','ackline'].forEach((id,i)=>el(id).setAttribute('points',points.map(p=>[(p[0]-Math.max(0,s.elapsed-30))*1000/30,140-Math.min(5000,p[i+1])*.028].join(',')).join(' ')))
+ }
+ el('rate').textContent='平均发送 '+fmt(s.rps)+' / 秒　 平均确认 '+fmt(s.aps)+' / 秒'
+ el('metrics').innerHTML=[['发送',s.sent],['确认',s.ack],['在途',s.flight],['失败',s.failed],['跳过',s.skipped],['P95 / P99',fmt(s.p95)+' / '+fmt(s.p99)]].map(([k,v])=>'<div><small>'+k+'</small><b class="'+(v&&['失败','跳过'].includes(k)?'warn':'')+'">'+(typeof v==='string'?v:fmt(v))+'</b></div>').join('')
+ el('center').textContent='每段 1,000　·　已分配 '+fmt(c.blocks)+' 段　·　最高 SN '+(c.hi||'—')
+ el('lines').innerHTML=[1,2,3].map(i=>{
+ const l=lines[i]
+ if(!l||Date.now()-l.at>=2500)return '<article>产线 0'+i+' 离线</article>'
+ const [a,b]=l.ranges
+ return '<article><div class="row"><h2>产线 0'+i+'</h2><em>●　1840'+i+'</em></div><small>累计入库</small><b>'+fmt(l.total)+'</b>'+row('队列 / 容量',l.q+' / '+l.cap)+'<progress max="'+l.cap+'" value="'+l.q+'"></progress>'+row('峰值 / 拒绝',l.peak+' / '+l.reject)+row('批次 / 上批新增',fmt(l.batches)+' / '+l.last)+row('WAL',(l.wal/1048576).toFixed(2)+' MiB')+row('下一 SN',a?.cur||'待补号')+row('当前段剩余',a?a.hi-a.cur+1:0)+row('备用段起点',b?.lo||'补号中')+row('去重 / 错误',l.duplicates+' / '+l.errors)+'</article>'
+ }).join('')
+ }catch{el('status').textContent='中心离线';el('go').disabled=true;el('stop').disabled=true}
+}
+refresh();setInterval(refresh,500)
+</script></html>
+

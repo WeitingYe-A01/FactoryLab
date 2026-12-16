@@ -1,0 +1,308 @@
+[
+  {
+    "run": "292bda7e-2d4b-4970-b275-a5fb4fd2fa9c",
+    "timeline": [
+      {
+        "ms": 0,
+        "name": "run",
+        "data": "292bda7e-2d4b-4970-b275-a5fb4fd2fa9c"
+      },
+      {
+        "ms": 513,
+        "name": "online completed",
+        "data": 5
+      },
+      {
+        "ms": 1031,
+        "name": "all stopped, device applied but gateway pending",
+        "data": 12
+      },
+      {
+        "ms": 1085,
+        "name": "corrupt package rejected",
+        "data": 3
+      },
+      {
+        "ms": 1182,
+        "name": "isolated gateway boot, queued without device",
+        "data": 13
+      },
+      {
+        "ms": 1450,
+        "name": "peer C unavailable, B waiting",
+        "data": 15
+      },
+      {
+        "ms": 1772,
+        "name": "exhausted range, wrong stage, wrong proof and conflicting device command rejected",
+        "data": 4
+      },
+      {
+        "ms": 1777,
+        "name": "offline full route complete",
+        "data": {
+          "total": 60,
+          "backlog": 165
+        }
+      },
+      {
+        "ms": 2325,
+        "name": "center recovered",
+        "data": 180
+      }
+    ],
+    "audit": {
+      "pieces": 60,
+      "events": 180,
+      "ok": 54,
+      "ng": 6,
+      "missing": 0,
+      "duplicateActions": 0,
+      "counters": [
+        {
+          "syncRetry": 8,
+          "deviceError": 1,
+          "transferRetry": 1
+        },
+        {
+          "transferRetry": 3,
+          "timeout": 1,
+          "recoveredByRead": 3,
+          "syncRetry": 4,
+          "deviceError": 1
+        },
+        {
+          "replayedTransfer": 1,
+          "syncRetry": 3
+        }
+      ],
+      "trace": [
+        {
+          "sn": 12,
+          "i": 1,
+          "before": 12365127,
+          "after": 12361127,
+          "outcome": "processed"
+        },
+        {
+          "sn": 12,
+          "i": 2,
+          "before": 12361127,
+          "after": 12349127,
+          "outcome": "processed"
+        },
+        {
+          "sn": 12,
+          "i": 3,
+          "before": 12349127,
+          "after": 12349127,
+          "outcome": "OK"
+        }
+      ]
+    }
+  },
+  {
+    "run": "acb876a7-6cac-45ea-9210-4a6874636819",
+    "timeline": [
+      {
+        "ms": 1,
+        "name": "run",
+        "data": "acb876a7-6cac-45ea-9210-4a6874636819"
+      },
+      {
+        "ms": 539,
+        "name": "online completed",
+        "data": 5
+      },
+      {
+        "ms": 1062,
+        "name": "all stopped, device applied but gateway pending",
+        "data": 12
+      },
+      {
+        "ms": 1112,
+        "name": "corrupt package rejected",
+        "data": 3
+      },
+      {
+        "ms": 1207,
+        "name": "isolated gateway boot, queued without device",
+        "data": 13
+      },
+      {
+        "ms": 1474,
+        "name": "peer C unavailable, B waiting",
+        "data": 16
+      },
+      {
+        "ms": 1828,
+        "name": "exhausted range, wrong stage, wrong proof and conflicting device command rejected",
+        "data": 4
+      },
+      {
+        "ms": 1832,
+        "name": "offline full route complete",
+        "data": {
+          "total": 60,
+          "backlog": 165
+        }
+      },
+      {
+        "ms": 2334,
+        "name": "center recovered",
+        "data": 180
+      }
+    ],
+    "audit": {
+      "pieces": 60,
+      "events": 180,
+      "ok": 54,
+      "ng": 6,
+      "missing": 0,
+      "duplicateActions": 0,
+      "counters": [
+        {
+          "syncRetry": 8,
+          "deviceError": 1,
+          "transferRetry": 1
+        },
+        {
+          "transferRetry": 3,
+          "timeout": 1,
+          "recoveredByRead": 3,
+          "syncRetry": 4,
+          "deviceError": 1
+        },
+        {
+          "replayedTransfer": 1,
+          "syncRetry": 2
+        }
+      ],
+      "trace": [
+        {
+          "sn": 12,
+          "i": 1,
+          "before": 12365127,
+          "after": 12361127,
+          "outcome": "processed"
+        },
+        {
+          "sn": 12,
+          "i": 2,
+          "before": 12361127,
+          "after": 12349127,
+          "outcome": "processed"
+        },
+        {
+          "sn": 12,
+          "i": 3,
+          "before": 12349127,
+          "after": 12349127,
+          "outcome": "OK"
+        }
+      ]
+    }
+  },
+  {
+    "run": "2053cd27-96ce-41a6-88b3-3733a819abd5",
+    "timeline": [
+      {
+        "ms": 0,
+        "name": "run",
+        "data": "2053cd27-96ce-41a6-88b3-3733a819abd5"
+      },
+      {
+        "ms": 528,
+        "name": "online completed",
+        "data": 5
+      },
+      {
+        "ms": 1054,
+        "name": "all stopped, device applied but gateway pending",
+        "data": 12
+      },
+      {
+        "ms": 1105,
+        "name": "corrupt package rejected",
+        "data": 3
+      },
+      {
+        "ms": 1197,
+        "name": "isolated gateway boot, queued without device",
+        "data": 13
+      },
+      {
+        "ms": 1447,
+        "name": "peer C unavailable, B waiting",
+        "data": 16
+      },
+      {
+        "ms": 1835,
+        "name": "exhausted range, wrong stage, wrong proof and conflicting device command rejected",
+        "data": 4
+      },
+      {
+        "ms": 1840,
+        "name": "offline full route complete",
+        "data": {
+          "total": 60,
+          "backlog": 165
+        }
+      },
+      {
+        "ms": 2292,
+        "name": "center recovered",
+        "data": 180
+      }
+    ],
+    "audit": {
+      "pieces": 60,
+      "events": 180,
+      "ok": 54,
+      "ng": 6,
+      "missing": 0,
+      "duplicateActions": 0,
+      "counters": [
+        {
+          "syncRetry": 8,
+          "deviceError": 1,
+          "transferRetry": 1
+        },
+        {
+          "transferRetry": 3,
+          "timeout": 1,
+          "recoveredByRead": 3,
+          "syncRetry": 4,
+          "deviceError": 1
+        },
+        {
+          "replayedTransfer": 1,
+          "syncRetry": 2
+        }
+      ],
+      "trace": [
+        {
+          "sn": 12,
+          "i": 1,
+          "before": 12365127,
+          "after": 12361127,
+          "outcome": "processed"
+        },
+        {
+          "sn": 12,
+          "i": 2,
+          "before": 12361127,
+          "after": 12349127,
+          "outcome": "processed"
+        },
+        {
+          "sn": 12,
+          "i": 3,
+          "before": 12349127,
+          "after": 12349127,
+          "outcome": "OK"
+        }
+      ]
+    }
+  }
+]
