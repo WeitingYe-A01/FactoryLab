@@ -1,0 +1,862 @@
+[
+  {
+    "run": "a799b756-9400-4498-9692-e48df7513474",
+    "arm": "row",
+    "n": 100000,
+    "events": 500800,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3991,
+      "peak": 127,
+      "p95": 12.47,
+      "p99": 16.11
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 28855,
+    "syncMs": 53757,
+    "peakBacklog": 225591,
+    "peakPending": 6818,
+    "eventToApply": [
+      12967,
+      24032,
+      24454
+    ],
+    "inboxToApply": [
+      31,
+      3291,
+      4166
+    ],
+    "syncAck": [
+      111.47,
+      143.55,
+      254.46
+    ],
+    "commits": 4547,
+    "commitMs": 23281,
+    "withTail": 4602,
+    "completionMs": 54287,
+    "requests": 1984,
+    "packets": 1969,
+    "multi": 11,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 530.2237000000023,
+    "tail": 54886,
+    "compacted": 445914,
+    "peakBatch": 256,
+    "fallbacks": 0,
+    "httpCpuMs": 5844,
+    "verifyMs": 2188.569499999988,
+    "breakdown": {
+      "apply": {
+        "count": 2109,
+        "ms": 10970.541899999997
+      },
+      "receive": {
+        "count": 1978,
+        "ms": 7642.087900000043
+      },
+      "clean": {
+        "count": 455,
+        "ms": 4668.4601000000375
+      },
+      "other": {
+        "count": 5,
+        "ms": 0.15990000000783766
+      },
+      "tail": {
+        "count": 55,
+        "ms": 434.0874999999869
+      }
+    }
+  },
+  {
+    "run": "a6667ce0-5e9f-4434-9c68-cb6f2f93cbae",
+    "arm": "base",
+    "n": 100000,
+    "events": 500800,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 115,
+      "p95": 12.3,
+      "p99": 15.62
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 27829,
+    "syncMs": 49115,
+    "peakBacklog": 214971,
+    "peakPending": 5512,
+    "eventToApply": [
+      11071,
+      20265,
+      20647
+    ],
+    "inboxToApply": [
+      29,
+      2481,
+      3118
+    ],
+    "syncAck": [
+      100.62,
+      137.81,
+      190
+    ],
+    "commits": 4543,
+    "commitMs": 21975,
+    "withTail": 4627,
+    "completionMs": 49961,
+    "requests": 1983,
+    "packets": 1970,
+    "multi": 9,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 845.697699999997,
+    "tail": 84217,
+    "compacted": 416583,
+    "peakBatch": 256,
+    "fallbacks": 0,
+    "httpCpuMs": 4844,
+    "verifyMs": 2286.988399999985,
+    "breakdown": {
+      "apply": {
+        "count": 2134,
+        "ms": 10349.318199999934
+      },
+      "receive": {
+        "count": 1979,
+        "ms": 7537.428599999897
+      },
+      "clean": {
+        "count": 426,
+        "ms": 4088.5426000000125
+      },
+      "other": {
+        "count": 4,
+        "ms": 0.12599999999838474
+      },
+      "tail": {
+        "count": 84,
+        "ms": 684.4784000000291
+      }
+    }
+  },
+  {
+    "run": "1b10c35c-aa85-46d3-b7e9-480145af3418",
+    "arm": "wide",
+    "n": 100000,
+    "events": 500800,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 108,
+      "p95": 12.43,
+      "p99": 15.54
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 30412,
+    "syncMs": 52283,
+    "peakBacklog": 226150,
+    "peakPending": 665,
+    "eventToApply": [
+      12705,
+      22842,
+      24068
+    ],
+    "inboxToApply": [
+      10,
+      124,
+      196
+    ],
+    "syncAck": [
+      109.02,
+      142.37,
+      252.09
+    ],
+    "commits": 4447,
+    "commitMs": 23519,
+    "withTail": 4540,
+    "completionMs": 53236,
+    "requests": 1983,
+    "packets": 1968,
+    "multi": 9,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 953.2277000000031,
+    "tail": 93746,
+    "compacted": 407054,
+    "peakBatch": 768,
+    "fallbacks": 0,
+    "httpCpuMs": 5344,
+    "verifyMs": 2275.208700000021,
+    "breakdown": {
+      "apply": {
+        "count": 2051,
+        "ms": 12154.56890000006
+      },
+      "receive": {
+        "count": 1972,
+        "ms": 7611.726699999921
+      },
+      "clean": {
+        "count": 417,
+        "ms": 3752.943200000017
+      },
+      "other": {
+        "count": 7,
+        "ms": 0.16679999999814754
+      },
+      "tail": {
+        "count": 93,
+        "ms": 770.9982000000091
+      }
+    }
+  },
+  {
+    "run": "b634868b-cf6b-4433-b44a-999678efe06b",
+    "arm": "group",
+    "n": 100000,
+    "events": 500800,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 138,
+      "p95": 12.89,
+      "p99": 16.35
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 28840,
+    "syncMs": 47584,
+    "peakBacklog": 200445,
+    "peakPending": 1812,
+    "eventToApply": [
+      9626,
+      18443,
+      19570
+    ],
+    "inboxToApply": [
+      62,
+      307,
+      419
+    ],
+    "syncAck": [
+      98.94,
+      122.75,
+      135.06
+    ],
+    "commits": 1731,
+    "commitMs": 20295,
+    "withTail": 1846,
+    "completionMs": 48746,
+    "requests": 1977,
+    "packets": 424,
+    "multi": 402,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 1162.1172000000006,
+    "tail": 116481,
+    "compacted": 384319,
+    "peakBatch": 1024,
+    "fallbacks": 0,
+    "httpCpuMs": 4813,
+    "verifyMs": 2097.7353999999364,
+    "breakdown": {
+      "apply": {
+        "count": 907,
+        "ms": 9740.319700000102
+      },
+      "receive": {
+        "count": 430,
+        "ms": 8711.046399999976
+      },
+      "clean": {
+        "count": 392,
+        "ms": 1843.0618000000081
+      },
+      "other": {
+        "count": 2,
+        "ms": 0.10330000000249129
+      },
+      "tail": {
+        "count": 115,
+        "ms": 957.6605000000127
+      }
+    }
+  },
+  {
+    "run": "c4c863ba-b2f5-45a1-bff5-061de66b0b82",
+    "arm": "joint",
+    "n": 100000,
+    "events": 500800,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 124,
+      "p95": 12.61,
+      "p99": 15.77
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 27850,
+    "syncMs": 49219,
+    "peakBacklog": 227782,
+    "peakPending": 304,
+    "eventToApply": [
+      11834,
+      20967,
+      22276
+    ],
+    "inboxToApply": [
+      58,
+      126,
+      138
+    ],
+    "syncAck": [
+      106.87,
+      134.5,
+      142.58
+    ],
+    "commits": 1305,
+    "commitMs": 22712,
+    "withTail": 1412,
+    "completionMs": 50548,
+    "requests": 1979,
+    "packets": 407,
+    "multi": 399,
+    "joined": 98724,
+    "sharedClean": 0,
+    "tailMs": 1329.3483999999953,
+    "tail": 108381,
+    "compacted": 392419,
+    "peakBatch": 1024,
+    "fallbacks": 0,
+    "httpCpuMs": 4766,
+    "verifyMs": 2077.3365000000936,
+    "breakdown": {
+      "apply": {
+        "count": 492,
+        "ms": 11289.008399999982
+      },
+      "receive": {
+        "count": 7,
+        "ms": 6.066800000008328
+      },
+      "joint": {
+        "count": 407,
+        "ms": 9630.78599999995
+      },
+      "clean": {
+        "count": 399,
+        "ms": 1786.4303999999688
+      },
+      "tail": {
+        "count": 107,
+        "ms": 1080.3782999999894
+      }
+    }
+  },
+  {
+    "run": "3bdfb1fe-87e7-4373-b513-c47fca9150dc",
+    "arm": "all",
+    "n": 100000,
+    "events": 500800,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 136,
+      "p95": 12.34,
+      "p99": 15.76
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 27409,
+    "syncMs": 50637,
+    "peakBacklog": 235748,
+    "peakPending": 256,
+    "eventToApply": [
+      12463,
+      22335,
+      23611
+    ],
+    "inboxToApply": [
+      62,
+      131,
+      138
+    ],
+    "syncAck": [
+      114.04,
+      137.1,
+      145.53
+    ],
+    "commits": 900,
+    "commitMs": 21828,
+    "withTail": 1015,
+    "completionMs": 51898,
+    "requests": 1978,
+    "packets": 404,
+    "multi": 401,
+    "joined": 98721,
+    "sharedClean": 381632,
+    "tailMs": 1261.087599999999,
+    "tail": 116096,
+    "compacted": 384704,
+    "peakBatch": 1024,
+    "fallbacks": 0,
+    "httpCpuMs": 4344,
+    "verifyMs": 2095.7849000001006,
+    "breakdown": {
+      "apply": {
+        "count": 485,
+        "ms": 10912.595100000024
+      },
+      "receive": {
+        "count": 8,
+        "ms": 33.13009999999099
+      },
+      "joint": {
+        "count": 404,
+        "ms": 10828.839999999997
+      },
+      "clean": {
+        "count": 3,
+        "ms": 53.10340000000724
+      },
+      "tail": {
+        "count": 115,
+        "ms": 1009.4624999999869
+      }
+    }
+  },
+  {
+    "run": "283ab62a-5bce-4101-ba94-ed6057b5cfcd",
+    "arm": "row",
+    "n": 10000,
+    "events": 50080,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3920,
+      "peak": 140,
+      "p95": 13.08,
+      "p99": 25.17
+    },
+    "ack": 10000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 3534,
+    "syncMs": 5620,
+    "peakBacklog": 18411,
+    "peakPending": 1143,
+    "eventToApply": [
+      920,
+      1605,
+      1693
+    ],
+    "inboxToApply": [
+      68,
+      216,
+      293
+    ],
+    "syncAck": [
+      91.91,
+      115.3,
+      123.55
+    ],
+    "commits": 583,
+    "commitMs": 2049,
+    "withTail": 602,
+    "completionMs": 5762,
+    "requests": 221,
+    "packets": 206,
+    "multi": 10,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 142.35170000000016,
+    "tail": 18025,
+    "compacted": 32055,
+    "peakBatch": 256,
+    "fallbacks": 0,
+    "httpCpuMs": 454,
+    "verifyMs": 230.07620000000185,
+    "breakdown": {
+      "apply": {
+        "count": 319,
+        "ms": 1054.294700000001
+      },
+      "receive": {
+        "count": 213,
+        "ms": 667.4135999999975
+      },
+      "clean": {
+        "count": 51,
+        "ms": 327.291999999999
+      },
+      "tail": {
+        "count": 19,
+        "ms": 115.8665000000019
+      }
+    }
+  },
+  {
+    "run": "5c768123-c9d3-44b5-9ffe-95d07c04faa3",
+    "arm": "base",
+    "n": 10000,
+    "events": 50080,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3922,
+      "peak": 132,
+      "p95": 12.74,
+      "p99": 24.68
+    },
+    "ack": 10000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 3554,
+    "syncMs": 5596,
+    "peakBacklog": 19160,
+    "peakPending": 1087,
+    "eventToApply": [
+      884,
+      1631,
+      1740
+    ],
+    "inboxToApply": [
+      78,
+      133,
+      178
+    ],
+    "syncAck": [
+      89.53,
+      111.74,
+      114.95
+    ],
+    "commits": 590,
+    "commitMs": 2008,
+    "withTail": 609,
+    "completionMs": 5733,
+    "requests": 219,
+    "packets": 207,
+    "multi": 10,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 137.29500000000007,
+    "tail": 18370,
+    "compacted": 31710,
+    "peakBatch": 256,
+    "fallbacks": 0,
+    "httpCpuMs": 547,
+    "verifyMs": 241.1781000000019,
+    "breakdown": {
+      "apply": {
+        "count": 325,
+        "ms": 1033.7035000000005
+      },
+      "receive": {
+        "count": 214,
+        "ms": 692.4698999999985
+      },
+      "clean": {
+        "count": 51,
+        "ms": 281.56950000000086
+      },
+      "tail": {
+        "count": 19,
+        "ms": 111.01410000000305
+      }
+    }
+  },
+  {
+    "run": "4b2b9d9b-7f1c-4c73-b2d1-fb030ce49452",
+    "arm": "wide",
+    "n": 10000,
+    "events": 50080,
+    "feed": {
+      "rps": 4000,
+      "ackRate": 3920,
+      "peak": 136,
+      "p95": 13.07,
+      "p99": 26.9
+    },
+    "ack": 10000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 3518,
+    "syncMs": 5085,
+    "peakBacklog": 16033,
+    "peakPending": 131,
+    "eventToApply": [
+      648,
+      1285,
+      1332
+    ],
+    "inboxToApply": [
+      8,
+      26,
+      70
+    ],
+    "syncAck": [
+      86.32,
+      105.32,
+      115.89
+    ],
+    "commits": 547,
+    "commitMs": 1922,
+    "withTail": 570,
+    "completionMs": 5278,
+    "requests": 222,
+    "packets": 207,
+    "multi": 11,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 192.82819999999992,
+    "tail": 22398,
+    "compacted": 27682,
+    "peakBatch": 514,
+    "fallbacks": 0,
+    "httpCpuMs": 360,
+    "verifyMs": 229.33289999999926,
+    "breakdown": {
+      "apply": {
+        "count": 289,
+        "ms": 971.008600000006
+      },
+      "receive": {
+        "count": 212,
+        "ms": 716.7203000000006
+      },
+      "clean": {
+        "count": 46,
+        "ms": 234.54139999999967
+      },
+      "tail": {
+        "count": 23,
+        "ms": 160.00219999999808
+      }
+    }
+  },
+  {
+    "run": "363c355b-ac1f-4110-82e0-a144d2516204",
+    "arm": "group",
+    "n": 10000,
+    "events": 50080,
+    "feed": {
+      "rps": 3998,
+      "ackRate": 3920,
+      "peak": 172,
+      "p95": 13.29,
+      "p99": 29.33
+    },
+    "ack": 10000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 3539,
+    "syncMs": 5139,
+    "peakBacklog": 14907,
+    "peakPending": 256,
+    "eventToApply": [
+      587,
+      1192,
+      1255
+    ],
+    "inboxToApply": [
+      40,
+      95,
+      105
+    ],
+    "syncAck": [
+      80.39,
+      105.35,
+      111.33
+    ],
+    "commits": 291,
+    "commitMs": 1694,
+    "withTail": 314,
+    "completionMs": 5364,
+    "requests": 218,
+    "packets": 55,
+    "multi": 50,
+    "joined": 0,
+    "sharedClean": 0,
+    "tailMs": 225.1174000000001,
+    "tail": 22432,
+    "compacted": 27648,
+    "peakBatch": 1024,
+    "fallbacks": 0,
+    "httpCpuMs": 703,
+    "verifyMs": 234.9304000000016,
+    "breakdown": {
+      "apply": {
+        "count": 186,
+        "ms": 1059.8111999999976
+      },
+      "receive": {
+        "count": 63,
+        "ms": 455.7095999999979
+      },
+      "clean": {
+        "count": 42,
+        "ms": 178.56199999999924
+      },
+      "tail": {
+        "count": 23,
+        "ms": 186.3041000000003
+      }
+    }
+  },
+  {
+    "run": "52bdecce-7246-40a2-84c5-450cb7598dd0",
+    "arm": "joint",
+    "n": 10000,
+    "events": 50080,
+    "feed": {
+      "rps": 3998,
+      "ackRate": 3917,
+      "peak": 124,
+      "p95": 12.76,
+      "p99": 20.98
+    },
+    "ack": 10000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 3579,
+    "syncMs": 5083,
+    "peakBacklog": 15277,
+    "peakPending": 256,
+    "eventToApply": [
+      694,
+      1147,
+      1211
+    ],
+    "inboxToApply": [
+      39,
+      97,
+      106
+    ],
+    "syncAck": [
+      81.81,
+      103.57,
+      105.81
+    ],
+    "commits": 223,
+    "commitMs": 1446,
+    "withTail": 250,
+    "completionMs": 5304,
+    "requests": 218,
+    "packets": 51,
+    "multi": 49,
+    "joined": 8411,
+    "sharedClean": 0,
+    "tailMs": 220.79420000000027,
+    "tail": 26385,
+    "compacted": 23695,
+    "peakBatch": 1024,
+    "fallbacks": 0,
+    "httpCpuMs": 547,
+    "verifyMs": 223.92580000000063,
+    "breakdown": {
+      "apply": {
+        "count": 127,
+        "ms": 876.3191000000006
+      },
+      "receive": {
+        "count": 7,
+        "ms": 20.951699999999533
+      },
+      "clean": {
+        "count": 38,
+        "ms": 162.46039999999869
+      },
+      "joint": {
+        "count": 51,
+        "ms": 385.8732999999985
+      },
+      "tail": {
+        "count": 27,
+        "ms": 182.8786
+      }
+    }
+  },
+  {
+    "run": "779eab9c-d0fe-40b1-9edd-8ac68d046578",
+    "arm": "all",
+    "n": 10000,
+    "events": 50080,
+    "feed": {
+      "rps": 3997,
+      "ackRate": 3918,
+      "peak": 124,
+      "p95": 13.56,
+      "p99": 24.07
+    },
+    "ack": 10000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 3571,
+    "syncMs": 5591,
+    "peakBacklog": 18020,
+    "peakPending": 256,
+    "eventToApply": [
+      810,
+      1609,
+      1698
+    ],
+    "inboxToApply": [
+      46,
+      106,
+      120
+    ],
+    "syncAck": [
+      93.66,
+      114.82,
+      115.73
+    ],
+    "commits": 184,
+    "commitMs": 1670,
+    "withTail": 211,
+    "completionMs": 5852,
+    "requests": 217,
+    "packets": 50,
+    "multi": 48,
+    "joined": 8653,
+    "sharedClean": 21504,
+    "tailMs": 260.53200000000015,
+    "tail": 26528,
+    "compacted": 23552,
+    "peakBatch": 1024,
+    "fallbacks": 0,
+    "httpCpuMs": 563,
+    "verifyMs": 218.64100000000127,
+    "breakdown": {
+      "apply": {
+        "count": 125,
+        "ms": 992.3709999999983
+      },
+      "receive": {
+        "count": 7,
+        "ms": 10.591799999999239
+      },
+      "joint": {
+        "count": 50,
+        "ms": 642.7100000000019
+      },
+      "clean": {
+        "count": 2,
+        "ms": 23.93800000000101
+      },
+      "tail": {
+        "count": 27,
+        "ms": 217.0856999999969
+      }
+    }
+  }
+]

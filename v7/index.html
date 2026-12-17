@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactoryLab V7 · 电机总成</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.65 system-ui;margin:0;background:#f1f5f5;color:#17353e;font-variant-numeric:tabular-nums}
+main,header{max-width:1190px;margin:auto;padding:24px 4%}header{padding-block:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top{background:#10333e;color:white}strong{font-size:21px}small{font-size:13px;color:#576e73}header small{color:#9ce0ce;letter-spacing:1px}
+section{background:white;border:1px solid #dbe4e6;padding:19px 22px;border-radius:12px;margin-bottom:16px;overflow:auto}
+h1{font-size:25px;margin:0}h2{margin:0 0 12px;font-size:18px}nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,input,select{font:inherit;padding:7px 11px;background:white;color:#164451;border:1px solid #c6d6d9;border-radius:7px}button{cursor:pointer;font-weight:600}
+button:hover{background:#e7f5f1}button.on,.primary{background:#00695f;color:white;border-color:#00695f}button:disabled{opacity:.45;cursor:default}
+nav{margin-bottom:16px}nav button{border:0;background:transparent}#status{color:#aeecd0}.warn,#err{color:#a54919}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px;margin:17px 0}article{background:#f0f7f6;padding:12px;border-radius:8px}b{font-size:23px;display:block}
+progress{width:100%;accent-color:#008d7d}table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0}td,th{text-align:left;padding:9px 10px;border-bottom:1px solid #ebf0f1}th{font-weight:500;color:#566d73;background:#f7f9fa}
+input[type=number]{width:130px}p{margin:10px 0}#err{min-height:12px}#qa{background:#fff9e8}pre{white-space:pre-wrap}#stats{margin-bottom:12px}details{margin-top:12px}summary{cursor:pointer}
+</style>
+<div class="top"><header><div><small>FACTORYLAB　/　V7　·　MOTOR-T11　/　MO001</small><h1>电机总成装配与追溯</h1></div><span id="status"></span></header></div>
+<main>
+<nav><button class="on">生产总览</button><button>零件追溯</button><button>质量召回</button><button>故障注入</button><button>数据库性能</button></nav>
+<div id="err" role="alert"></div>
+<section id="batch" hidden><div class="line"><label>已核对批次 <select id="list"></select></label><label>电机编号 <input id="motor" type="number" min="1" value="41"></label><button id="search" class="primary">查询履历</button></div><p>运行中的批次尚未完成中心对账，仅展示已核对的历史批次。</p></section>
+<div class="page">
+<section><div class="line"><select id="num"><option value="100">100 台 · 15 台设备</option><option value="10000">1 万台 · 加速</option><option value="100000">10 万台 · 加速</option></select>
+<select id="mode"><option value="C">C 内存规则 / 批量</option><option value="B">B 本地快照 / 小批</option><option value="A">A 实时多表 / 单件</option></select>
+<select id="profile"><option value="fault">自动故障演练</option><option value="normal">常规运行</option><option value="manual">人工审批 · 100 台</option></select><button id="start" class="primary">启动批次</button><button class="warn" id="stop">停止</button></div>
+<div class="grid" id="cards"></div><progress id="progress" value="0"></progress><p id="stats"></p>
+<table id="factory"></table><small>A 转子、B 定子、C 配料并行送往 D，总成装好后交给 E 检测。振动异常件送回 D 换前轴承，再回 E 复检。</small></section>
+<section id="qa" hidden><h2>异常件 M000005 · 待批准换件</h2><div class="line"><input id="reason" maxlength="80" placeholder="模拟审核人及原因"><button id="approve">批准拆解换件</button></div></section>
+<section><h2>批次核对</h2><p id="audit"></p><table id="past"></table></section>
+</div>
+<div class="page" hidden><section><h2>当前装配树</h2><pre id="tree"></pre><table id="parts"></table>
+<div class="line"><label>零件数字 ID <input type="number" id="part" value="108"></label><button id="reverse">反查当前上级</button><span id="parents"></span></div>
+<h2>装配履历与检测</h2><table id="events"></table>
+<div class="line"><input id="at" placeholder="输入事件时间戳（毫秒）"><button id="asof">查看当时装配</button><span id="then"></span></div>
+</section></div>
+<div class="page" hidden><section><h2>异常轴承批次 · LOT-B20261201</h2><div id="recall" class="grid"></div><p>已拆除件单列，不计入当前在装。10 万台批次额外模拟发货、在库、在制和备料状态。</p><table id="samples"></table></section></div>
+<div class="page" hidden><section><h2>本机故障演练</h2><p>建议选常规运行。离线、暂停或冻结后，请恢复相应服务或解除限制，批次才能完成核对。</p><div class="line" id="faults"></div><p id="local"></p><pre id="logs"></pre></section></div>
+<div class="page" hidden><section><h2>网关 SQLite · WAL / FULL</h2><table id="metrics"></table>
+<small>规则与零件读取按应用调用计数。P95 / P99 是近期批次的设备与结果提交耗时。进程重启后进程内计数重新累计。</small></section>
+<section><h2>当前批次追溯查询对照</h2><div id="times" class="grid"></div><p>递归 SQL 与闭包表逐台查询，Redis 每组并发读取 100 条。对比当前装配子件清单，构建耗时另计。</p></section></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('.page')],names=['','A 转子','B 定子','C 配料','D 总装','E 质检']
+const states={idle:'就绪',starting:'启动中',running:'生产中',auditing:'逐项核对',finished:'已核对',error:'运行异常',stopped:'已停止'}
+const cats={shipped:'已出货',warehouse:'在库',wip:'在制',current:'当前在装',removed:'已拆除',unused:'未使用',scrap:'已报废'}
+let s={},last='',active=0
+function table(id,head,rows){
+ const t=$(id);t.replaceChildren()
+ for(const row of [head,...rows]){
+ const tr=t.insertRow()
+ for(const v of row){const c=document.createElement(row===head?'th':'td');tr.append(c);c.textContent=v??'—'}
+ }
+}
+function grid(id,data){
+ const el=$(id);el.replaceChildren()
+ for(const [k,v] of Object.entries(data)){
+ const a=document.createElement('article'),b=document.createElement('b');a.textContent=k;b.textContent=typeof v==='number'?v.toLocaleString():v??'—';a.append(b);el.append(a)
+ }
+}
+async function api(path,params,fn){
+ $('err').textContent=''
+ try{
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params)})
+ if(!r.ok)throw Error('操作未通过，请核对运行状态、批次及编号范围。')
+ if(fn)fn(await r.json())
+ }catch(e){$('err').textContent=e.message}
+}
+function action(action){return api('action',{run:s.run,action,reason:$('reason').value})}
+$('start').onclick=()=>api('start',{n:+$('num').value,mode:$('mode').value,profile:$('profile').value})
+$('stop').onclick=()=>action('stop')
+$('approve').onclick=()=>action('approve')
+$('profile').onchange=()=>{if($('profile').value==='manual')$('num').value=100}
+for(const [k,v] of Object.entries({offline:'停止中心和缓存',online:'恢复中心和缓存',restart:'重启 B',pause:'暂停 D',resume:'恢复 D',loss:'丢一次交接',ack:'丢一次 ACK',wrong:'注入错码',duplicate:'重复扫码',device:'设备断连',freeze:'冻结后续异常批次',release:'解除冻结'})){
+ const b=document.createElement('button');b.textContent=v;b.dataset.action=k;b.onclick=()=>action(k);$('faults').append(b)
+}
+function inspect(){
+ if(!$('list').value)return
+ api('inspect',{run:$('list').value,i:+$('motor').value,part:+$('part').value,at:$('at').value?+$('at').value:null},x=>{
+ const lines=[],walk=(p,depth)=>{lines.push('　'.repeat(depth)+(depth?'└ ':'')+p.sn);x.parts.filter(a=>a.parent===p.id&&!a.end).forEach(c=>walk(c,depth+1))}
+ const root=x.parts.find(a=>!a.parent);walk(root,0);$('tree').textContent=lines.join('\n')
+ table('parts',['SN','ID','型号','批次','上级 ID','位置','状态'],x.parts.map(a=>[a.sn,a.id,a.code,a.lot,a.parent,a.pos,a.end?'已拆除':a.parent?'在装':'总成']))
+ table('events',['执行号','工序','结果','设备参数','消耗','时间戳','审批'],x.history.map(a=>[a.id,[...names,'D 换件','E 复检'][a.s],a.result,a.values.join(' / '),a.materials.map(z=>z.join(' × ')).join(' '),a.t,a.approval]))
+ $('parents').textContent=x.reverse.join(' / ')||'无当前上级'
+ $('then').textContent=x.at?x.at.join(', '):''
+ grid('recall',Object.fromEntries(Object.entries(x.recall.totals).map(([k,v])=>[cats[k],v])))
+ table('samples',['电机编号示例','轴承 ID','状态'],x.recall.samples.map(a=>[a.motor,a.part,cats[a.category]]))
+ })
+}
+for(const k of ['search','reverse','asof'])$(k).onclick=inspect
+$('list').onchange=()=>{$('motor').value=s.history.find(x=>x.run===$('list').value).n===100?5:41;inspect()}
+const tabs=[...document.querySelectorAll('nav button')]
+tabs.forEach((b,i)=>b.onclick=()=>{
+ active=i;pages.forEach((p,j)=>{p.hidden=i!==j;tabs[j].classList.toggle('on',i===j)})
+ $('batch').hidden=i!==1&&i!==2
+ if(!$('batch').hidden)inspect()
+})
+function draw(){
+ const e=Object.values(s.edges||{}).filter(x=>x.g<=5),g=s.edges?.[5],a=s.audit,l=s.load,done=g?g.done-g.ng:0
+ $('status').textContent=(states[s.state]||'')+'　'+(s.run?.slice(0,8)||'')+(s.busy?'　中心 '+(s.online?'在线':'离线')+' · Redis '+(s.cache?'在线':'离线'):'')
+ $('start').disabled=s.busy;$('stop').disabled=!s.busy||s.state==='auditing'
+ $('qa').hidden=!(s.manual&&s.edges?.[4]?.review)
+ for(const b of $('faults').children)b.disabled=s.state!=='running'||b.dataset.action==='device'&&s.n!==100
+ $('logs').textContent=(s.log||[]).join('\n')
+ $('local').textContent='D 网关 '+(s.edges?.[4]?.hold?'暂停':'正常')+' · 批次 '+(s.edges?.[4]?.frozen?'冻结':'可用')
+ grid('cards',{'计划':s.n,'已发送':s.sent,'入口确认':s.ack,'装配合格':done,'入口失败':s.errors,'待补传':s.backlog})
+ $('progress').max=s.n||1;$('progress').value=done
+ $('stats').textContent=s.error||((l?'入口 '+l.rps+' 请求/秒 · ACK '+l.ackRate+'/秒 · P95 / P99 '+l.p95+' / '+l.p99+' ms':'')+'　耗时 '+((s.elapsed||0)/1000).toFixed(1)+' 秒')
+ table('factory',['网关','已执行','排队','执行中','交接与运输待发','待补传','重放'],e.map(x=>[names[x.g],x.done,x.pending,x.active,x.shipping,x.sync,x.replays]))
+ $('audit').textContent=a?'核对 '+a.history+' 条事件，'+a.active+' 条有效关系，换件 '+a.rework+' 次。缺失 '+a.missing+'，重复 '+a.duplicate+'。生产完成 '+s.productionMs/1000+' 秒，中心追平 '+s.syncMs/1000+' 秒。':'本轮还没有最终核对结果。'
+ table('metrics',['网关','规则及零件读取','查询 ms','事务','提交 ms','最长取锁 ms','WAL MiB','P95 / P99 ms'],e.map(x=>[names[x.g],x.reads,x.queryMs,x.transactions,x.commitMs,x.maxLock,(x.wal/1048576).toFixed(1),x.p95.toFixed(1)+' / '+x.p99.toFixed(1)]))
+ const t=a?.trace
+ grid('times',t?{'样本数':t.samples,'递归 ms':t.cteMs,'闭包表 ms':t.closureMs,'Redis ms':t.redisMs,'闭包构建 ms':a.closureBuildMs,'缓存构建 ms':t.redisBuildMs}:{})
+ if(last!==s.history[0]?.run){
+ last=s.history[0]?.run
+ table('past',['批次','数量','模式','请求/秒','事件','同步完成 (s)'],s.history.map(x=>[x.run.slice(0,8),x.n,x.mode,x.rps,x.history,x.syncMs/1000]))
+ $('list').replaceChildren(...s.history.map(x=>new Option(x.run.slice(0,8)+' · '+x.n+' 台 · '+x.mode,x.run)))
+ if(active===1||active===2)inspect()
+ }
+}
+async function refresh(){try{s=await(await fetch('/stats',{cache:'no-store'})).json();draw()}catch(e){$('status').textContent='刷新失败'}setTimeout(refresh,800)}
+refresh()
+</script></html>

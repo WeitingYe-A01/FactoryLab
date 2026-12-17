@@ -1,0 +1,336 @@
+[
+  {
+    "run": "d7ecf54b-a297-4cd5-bd04-3c14cce58fc0",
+    "n": 100,
+    "state": "finished",
+    "rate": 50,
+    "mode": "C",
+    "faults": true,
+    "sent": 100,
+    "ack": 100,
+    "errors": 0,
+    "peakBacklog": 240,
+    "feedMs": 2004,
+    "productionMs": 26040,
+    "syncMs": 33595,
+    "load": {
+      "rps": 50,
+      "ackRate": 49,
+      "peak": 2,
+      "p95": 17.84,
+      "p99": 18.19
+    },
+    "audit": {
+      "motors": 100,
+      "rework": 1,
+      "history": 502,
+      "inventory": 1101,
+      "relations": 1001,
+      "active": 1000,
+      "early": 202,
+      "late": 200,
+      "devices": 1506,
+      "received": 502,
+      "applied": 502,
+      "dependencies": 300,
+      "distribution": {
+        "current": 4,
+        "removed": 1
+      },
+      "recall": {
+        "current": 4,
+        "removed": 1
+      },
+      "closureBuildMs": 2,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 100,
+        "cteMs": 1.33,
+        "closureMs": 1.68,
+        "redisBuildMs": 7.42,
+        "redisMs": 1.83,
+        "checksum": "9208256e72980ea0c89ebafbc732175a85dbb0b58e506620e3151e731dc2598d"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100,
+        "received": 100,
+        "done": 100
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100,
+        "received": 100,
+        "done": 100
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100,
+        "received": 100,
+        "done": 100
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 101,
+        "received": 101,
+        "done": 101
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 101,
+        "received": 101,
+        "done": 101
+      }
+    ],
+    "issues": 0,
+    "replayed": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      6830,
+      20958,
+      22651
+    ],
+    "receiptToAppliedMs": [
+      35,
+      1388,
+      2824
+    ]
+  },
+  {
+    "run": "ad524bba-6dcc-4a19-b7ea-658ae89a53cb",
+    "n": 10000,
+    "state": "finished",
+    "rate": 1000,
+    "mode": "C",
+    "faults": true,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 38294,
+    "feedMs": 10000,
+    "productionMs": 10701,
+    "syncMs": 18796,
+    "load": {
+      "rps": 1000,
+      "ackRate": 995,
+      "peak": 668,
+      "p95": 35.17,
+      "p99": 56.71
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 20040,
+      "late": 20040,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 94,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 116.16,
+        "closureMs": 46.13,
+        "redisBuildMs": 105.38,
+        "redisMs": 118.29,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "replayed": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      7052,
+      10128,
+      10516
+    ],
+    "receiptToAppliedMs": [
+      37,
+      65,
+      86
+    ]
+  },
+  {
+    "run": "2f4f4043-7480-415a-a69e-16d1a45dd483",
+    "n": 100000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": true,
+    "sent": 100000,
+    "ack": 100000,
+    "errors": 0,
+    "peakBacklog": 450431,
+    "feedMs": 25000,
+    "productionMs": 26832,
+    "syncMs": 88846,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 768,
+      "p95": 42.61,
+      "p99": 76.16
+    },
+    "audit": {
+      "motors": 100000,
+      "rework": 400,
+      "history": 500800,
+      "inventory": 1100400,
+      "relations": 1000400,
+      "active": 1000000,
+      "early": 64475,
+      "late": 336325,
+      "devices": 0,
+      "received": 500800,
+      "applied": 500800,
+      "dependencies": 300000,
+      "distribution": {
+        "shipped": 2500,
+        "warehouse": 1000,
+        "wip": 500,
+        "removed": 400,
+        "scrap": 100,
+        "unused": 500
+      },
+      "recall": {
+        "current": 4000,
+        "removed": 400
+      },
+      "closureBuildMs": 1491,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 187.71,
+        "closureMs": 72.06,
+        "redisBuildMs": 138.51,
+        "redisMs": 166.12,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      }
+    ],
+    "issues": 0,
+    "replayed": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      40536,
+      58207,
+      61248
+    ],
+    "receiptToAppliedMs": [
+      69,
+      9279,
+      25603
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FactoryLab · 中心性能剖析</title>
+<style>
+body{margin:0;background:#f2f5f7;color:#16374a;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}
+header{background:#123442;color:white}header div,main{max-width:1150px;margin:auto;padding:20px 4%}
+a{color:#88e7ce}h1{margin:8px 0}h2{font-size:18px}section{background:white;padding:15px 24px;border-radius:14px;margin-bottom:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:8px;border-bottom:1px solid #e2edef}th{color:#436374}td:first-child,th:first-child{text-align:left}tr:hover{background:#f1fafa}
+input,select{padding:8px;border:1px solid #a7bfc9;border-radius:6px;color:inherit}code{font-size:13px;white-space:normal;overflow-wrap:anywhere}small{color:#516977}svg{width:100%;max-height:180px}
+</style>
+<header><div><a href="/">← 五网关实验台</a><h1>管理中心 · 性能剖析</h1>G 组 / 10 万台 / 4000 请求每秒 / 全程在线</div></header>
+<main><section><h2>整轮对照</h2><table id="runs"></table><small>追平时间含送料、生产和最后的连续流水确认。事件延迟从网关记录到中心应用，分位数单位为毫秒。</small></section>
+<section><select id="mode"></select><p id="stats"></p><h2>事务提交</h2><table id="commits"></table>
+<small>提交阶段可能包含 SQLite 自动检查点和系统等待。采样模式仍记录每一次 COMMIT。</small>
+<h2>中心待应用事件</h2><div id="line"></div><small id="scale"></small></section>
+<section><h2>按累计耗时排列的 SQL 与 JSON 操作</h2><input id="filter" placeholder="搜索 SQL 或阶段"><p><small>apply 为应用，accept 为接收，project 为批量业务写入，archive 为清理。行数统计查询返回或写入变更，采样组总耗时依样本均值估算。</small></p>
+<table id="ops"></table><details><summary>查看执行计划</summary><div id="plans"></div></details></section></main>
+<script>
+const $=id=>document.getElementById(id),fmt=v=>v.toLocaleString('zh-CN',{maximumFractionDigits:2})
+function table(id,head,rows){
+ const t=$(id);t.replaceChildren()
+ for(const values of [head,...rows]){
+ const tr=t.insertRow()
+ for(const v of values){
+ const td=document.createElement(values===head?'th':'td')
+ const el=id==='ops'&&values!==head&&v===values[0]?document.createElement('code'):td
+ el.textContent=v
+ if(el!==td)td.append(el)
+ tr.append(td)
+ }
+ }
+}
+fetch('/profiles.json').then(r=>r.json()).then(data=>{
+ const name=x=>x.stride===1?'全量':x.stride?'每 16 次采 1 次':'关闭'
+ table('runs',['监控','实发 RPS','追平秒数','网关峰值','事件 P95','等待应用 P95','缺失 / 重复'],data.map(x=>[name(x),x.load.rps,x.syncMs/1000,fmt(x.peakBacklog),fmt(x.eventToApply[1]),fmt(x.inboxToApply[1]),x.missing+' / '+x.duplicate]))
+ const modes=data.filter(x=>x.rows).sort((a,b)=>a.stride-b.stride)
+ modes.forEach((x,i)=>$('mode').append(new Option(name(x)+' · '+x.run.slice(0,8),i)))
+ function draw(){
+ const x=modes[$('mode').value]
+ $('stats').textContent='SQL 调用 '+fmt(x.sqlCalls)+' 次　写线程 CPU '+fmt(x.writerCpuMs/1000)+' 秒　HTTP 线程 CPU '+fmt(x.httpCpuMs/1000)+' 秒　进程 RSS 峰值 '+fmt(x.peakRssMiB)+' MiB　WAL 峰值 '+fmt(x.peakWalMiB)+' MiB'
+ table('commits',['事务','次数','累计秒数','P50 ms','P95 ms','P99 ms'],Object.entries({apply:'应用',receiveTx:'接收',archive:'清理'}).map(([k,v])=>{const g=x.groups[k+' commit'];return [v,fmt(g.calls),fmt(g.ms/1000),...x.commitMs[k].map(fmt)]}))
+ const top=Math.max(...x.series.map(v=>v.pending),1)
+ $('line').innerHTML='<svg viewBox="0 0 1000 160" preserveAspectRatio="none"><polyline fill="none" stroke="#008479" stroke-width="2" points="'+x.series.map(v=>v.ms*1000/x.elapsedMs+','+(155-v.pending*150/top)).join(' ')+'"/></svg>'
+ $('scale').textContent='横轴覆盖 '+fmt(x.elapsedMs/1000)+' 秒，约每 500 ms 采样一次。峰值 '+fmt(top)+' 条。'
+ const key=$('filter').value.toLowerCase()
+ table('ops',['操作','调用','行数','累计 ms','平均 μs','采样最大 ms'],x.rows.filter(r=>r.label.toLowerCase().includes(key)).map(r=>[r.label,fmt(r.calls),fmt(r.rows),fmt(r.ms),fmt(r.meanUs),fmt(r.maxSampleMs)]))
+ $('plans').replaceChildren(...x.plans.map(p=>{const e=document.createElement('p');e.textContent=p.sql+' → '+p.plan.join(' / ');return e}))
+ }
+ $('mode').onchange=$('filter').oninput=draw;draw()
+})
+</script></html>

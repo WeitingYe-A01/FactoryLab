@@ -1,0 +1,47 @@
+[
+  {
+    "cut": 1,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 2,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 3,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 4,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 5,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 6,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 7,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 8,
+    "state": "installed",
+    "writes": 1
+  },
+  {
+    "cut": 9,
+    "state": "unknown",
+    "writes": 1
+  }
+]

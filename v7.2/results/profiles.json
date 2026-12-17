@@ -1,0 +1,4063 @@
+[
+  {
+    "run": "86c8536e-5e20-48a4-a4d0-25822182d552",
+    "stride": 0,
+    "n": 100000,
+    "events": 500800,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3991,
+      "peak": 147,
+      "p95": 13.18,
+      "p99": 16.9
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 29461,
+    "syncMs": 54678,
+    "peakBacklog": 228006,
+    "peakPending": 5848,
+    "eventToApply": [
+      13338,
+      24740,
+      26538
+    ],
+    "inboxToApply": [
+      28,
+      2964,
+      3338
+    ],
+    "stages": {
+      "apply": {
+        "ms": 26731.397500000014,
+        "count": 2120,
+        "max": 39.38230000000112
+      },
+      "accept": {
+        "ms": 6500.080399999929,
+        "count": 1984,
+        "max": 9.640400000000227
+      },
+      "checkpoint": {
+        "ms": 672.7670000000194,
+        "count": 1997,
+        "max": 2.451499999995576
+      },
+      "receiveTx": {
+        "ms": 15029.700400000114,
+        "count": 1984,
+        "max": 34.39840000000004
+      },
+      "archive": {
+        "ms": 5700.03129999999,
+        "count": 449,
+        "max": 55.82790000000023
+      },
+      "project": {
+        "ms": 3441.2077000000227,
+        "count": 1994,
+        "max": 4.04479999999603
+      }
+    }
+  },
+  {
+    "run": "516a1c29-00c1-41c9-a1ac-1188b3a13dbd",
+    "stride": 16,
+    "n": 100000,
+    "events": 500800,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 133,
+      "p95": 13.06,
+      "p99": 17.04
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 33978,
+    "syncMs": 58972,
+    "peakBacklog": 219044,
+    "peakPending": 7544,
+    "eventToApply": [
+      14004,
+      28660,
+      29789
+    ],
+    "inboxToApply": [
+      36,
+      3937,
+      5018
+    ],
+    "stages": {
+      "apply": {
+        "ms": 32405.24250000006,
+        "count": 2101,
+        "max": 59.21219999999448
+      },
+      "accept": {
+        "ms": 7725.924400000062,
+        "count": 1976,
+        "max": 16.462500000001455
+      },
+      "checkpoint": {
+        "ms": 824.5277999999685,
+        "count": 2000,
+        "max": 3.2545000000027358
+      },
+      "receiveTx": {
+        "ms": 17314.981100000026,
+        "count": 1976,
+        "max": 38.87120000000141
+      },
+      "archive": {
+        "ms": 5448.124899999948,
+        "count": 503,
+        "max": 40.088199999998324
+      },
+      "project": {
+        "ms": 3977.1558000001833,
+        "count": 1995,
+        "max": 6.805200000002515
+      }
+    },
+    "sqlCalls": 8177644,
+    "groups": {
+      "idle": {
+        "calls": 12802,
+        "ms": 177.628
+      },
+      "apply other": {
+        "calls": 8484,
+        "ms": 239.561
+      },
+      "apply commit": {
+        "calls": 2121,
+        "ms": 13453.699
+      },
+      "receiveTx": {
+        "calls": 3943,
+        "ms": 15.446
+      },
+      "accept": {
+        "calls": 3005977,
+        "ms": 6494.586
+      },
+      "checkpoint": {
+        "calls": 17939,
+        "ms": 777.261
+      },
+      "receiveTx commit": {
+        "calls": 1977,
+        "ms": 8692.804
+      },
+      "archive": {
+        "calls": 1014,
+        "ms": 968.362
+      },
+      "archive commit": {
+        "calls": 507,
+        "ms": 4573.448
+      },
+      "accept JSON": {
+        "calls": 500800,
+        "ms": 741.131
+      },
+      "apply read": {
+        "calls": 486286,
+        "ms": 1722.022
+      },
+      "apply savepoints": {
+        "calls": 1001600,
+        "ms": 1201.979
+      },
+      "apply version": {
+        "calls": 500800,
+        "ms": 508.878
+      },
+      "apply JSON": {
+        "calls": 500800,
+        "ms": 1183.651
+      },
+      "apply progress": {
+        "calls": 500800,
+        "ms": 1543.325
+      },
+      "apply proof": {
+        "calls": 500800,
+        "ms": 2264.126
+      },
+      "apply complete": {
+        "calls": 500800,
+        "ms": 1959.92
+      },
+      "apply dependency": {
+        "calls": 501363,
+        "ms": 1646.801
+      },
+      "apply next": {
+        "calls": 1001600,
+        "ms": 1692.426
+      },
+      "project JSON": {
+        "calls": 500800,
+        "ms": 609.69
+      },
+      "project": {
+        "calls": 30452,
+        "ms": 3020.42
+      },
+      "apply wake": {
+        "calls": 98377,
+        "ms": 347.366
+      },
+      "idle commit": {
+        "calls": 2,
+        "ms": 0.033
+      }
+    },
+    "writerCpuMs": 51125,
+    "httpCpuMs": 5844,
+    "verifyMs": 2592.0559999999523,
+    "elapsedMs": 58994.0438,
+    "peakRssMiB": 517.262,
+    "peakHeapMiB": 68.623,
+    "peakWalMiB": 6.778,
+    "peakReadyAgeMs": 5286,
+    "maxAppliedAgeMs": 5495,
+    "commitMs": {
+      "apply": [
+        3.1970000000001164,
+        20.178499999999985,
+        25.85570000000007
+      ],
+      "receiveTx": [
+        2.003500000000713,
+        18.059900000000198,
+        21.813500000000204
+      ],
+      "archive": [
+        4.151900000000751,
+        25.966300000000047,
+        34.09730000000127
+      ],
+      "idle": [
+        0.014800000004470348,
+        0.018000000000029104,
+        0.018000000000029104
+      ]
+    },
+    "checkpoint": {
+      "busy": 0,
+      "log": 615,
+      "checkpointed": 615
+    },
+    "checkpointMs": 13.59270000000106,
+    "rows": [
+      {
+        "label": "apply COMMIT",
+        "calls": 2121,
+        "rows": 0,
+        "ms": 13453.699,
+        "meanUs": 6343.092,
+        "maxSampleMs": 43.737,
+        "timed": 2121
+      },
+      {
+        "label": "receiveTx COMMIT",
+        "calls": 1977,
+        "rows": 0,
+        "ms": 8692.804,
+        "meanUs": 4396.967,
+        "maxSampleMs": 31.54,
+        "timed": 1977
+      },
+      {
+        "label": "archive COMMIT",
+        "calls": 507,
+        "rows": 0,
+        "ms": 4573.448,
+        "meanUs": 9020.608,
+        "maxSampleMs": 44.88,
+        "timed": 507
+      },
+      {
+        "label": "accept insert or ignore into inbox(id,entity,v,prev,g,epoch,seq,hash,body,received,status,leftN) VALUES …",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 2432.656,
+        "meanUs": 4.858,
+        "maxSampleMs": 0.224,
+        "timed": 31300
+      },
+      {
+        "label": "apply insert into applied VALUES …",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 2264.126,
+        "meanUs": 4.521,
+        "maxSampleMs": 0.558,
+        "timed": 31300
+      },
+      {
+        "label": "apply update inbox set status='COMPLETED',finished=?,reason=null where id=?",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 1959.92,
+        "meanUs": 3.914,
+        "maxSampleMs": 0.221,
+        "timed": 31300
+      },
+      {
+        "label": "apply select * from inbox where id=?",
+        "calls": 486286,
+        "rows": 486286,
+        "ms": 1722.022,
+        "meanUs": 3.541,
+        "maxSampleMs": 0.156,
+        "timed": 30393
+      },
+      {
+        "label": "apply update dep set ok=1 where parent=? and ok=0 returning child",
+        "calls": 500800,
+        "rows": 563,
+        "ms": 1645.253,
+        "meanUs": 3.285,
+        "maxSampleMs": 0.198,
+        "timed": 31300
+      },
+      {
+        "label": "apply insert into progress VALUES …",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 1543.325,
+        "meanUs": 3.082,
+        "maxSampleMs": 0.155,
+        "timed": 31300
+      },
+      {
+        "label": "accept update inbox set status='READY' where id=? and status='WAITING' and leftN=0 and v=coalesce((select v from progress where entity=inbox.entity),0)+1",
+        "calls": 500800,
+        "rows": 402423,
+        "ms": 1415.384,
+        "meanUs": 2.826,
+        "maxSampleMs": 0.082,
+        "timed": 31300
+      },
+      {
+        "label": "project insert into relation VALUES …",
+        "calls": 9946,
+        "rows": 1000400,
+        "ms": 1326.016,
+        "meanUs": 133.322,
+        "maxSampleMs": 0.665,
+        "timed": 622
+      },
+      {
+        "label": "apply JSON.parse",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 1183.651,
+        "meanUs": 2.364,
+        "maxSampleMs": 0.21,
+        "timed": 31300
+      },
+      {
+        "label": "apply select * from inbox where entity=? and v=? and status='READY'",
+        "calls": 500800,
+        "rows": 97814,
+        "ms": 1078.445,
+        "meanUs": 2.153,
+        "maxSampleMs": 0.344,
+        "timed": 31300
+      },
+      {
+        "label": "project insert into inventory VALUES …",
+        "calls": 11002,
+        "rows": 1100400,
+        "ms": 1042.911,
+        "meanUs": 94.793,
+        "maxSampleMs": 0.513,
+        "timed": 688
+      },
+      {
+        "label": "archive update inbox set body=null where id in (select id from inbox where status='COMPLETED' and body is not null and finished<=? and exists(select 1 from applied a where a.id=inbox.id and a.hash=inbox.hash) order by finished,id limit ?)",
+        "calls": 507,
+        "rows": 477093,
+        "ms": 961.708,
+        "meanUs": 1896.859,
+        "maxSampleMs": 3.666,
+        "timed": 32
+      },
+      {
+        "label": "accept select hash from inbox where id=? union all select hash from applied where id=? limit 1",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 865.808,
+        "meanUs": 1.729,
+        "maxSampleMs": 0.501,
+        "timed": 31300
+      },
+      {
+        "label": "accept select 1 from applied where (entity=? and v=?) or (g=? and epoch=? and seq=?)",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 810.816,
+        "meanUs": 1.619,
+        "maxSampleMs": 0.138,
+        "timed": 31300
+      },
+      {
+        "label": "apply release single",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 798.565,
+        "meanUs": 1.595,
+        "maxSampleMs": 0.222,
+        "timed": 31300
+      },
+      {
+        "label": "accept JSON.stringify",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 741.131,
+        "meanUs": 1.48,
+        "maxSampleMs": 0.186,
+        "timed": 31300
+      },
+      {
+        "label": "apply select id from inbox where entity=? and v=?",
+        "calls": 500800,
+        "rows": 97814,
+        "ms": 613.981,
+        "meanUs": 1.226,
+        "maxSampleMs": 0.119,
+        "timed": 31300
+      },
+      {
+        "label": "project JSON.stringify",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 609.69,
+        "meanUs": 1.217,
+        "maxSampleMs": 0.096,
+        "timed": 31300
+      },
+      {
+        "label": "project insert into history VALUES …",
+        "calls": 3983,
+        "rows": 500800,
+        "ms": 575.761,
+        "meanUs": 144.555,
+        "maxSampleMs": 0.515,
+        "timed": 249
+      },
+      {
+        "label": "apply select v,last from progress where entity=?",
+        "calls": 500800,
+        "rows": 100800,
+        "ms": 508.878,
+        "meanUs": 1.016,
+        "maxSampleMs": 0.368,
+        "timed": 31300
+      },
+      {
+        "label": "accept insert into dep VALUES …",
+        "calls": 300000,
+        "rows": 300000,
+        "ms": 473.453,
+        "meanUs": 1.578,
+        "maxSampleMs": 0.2,
+        "timed": 18750
+      },
+      {
+        "label": "apply savepoint single",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 403.414,
+        "meanUs": 0.806,
+        "maxSampleMs": 0.283,
+        "timed": 31300
+      },
+      {
+        "label": "checkpoint select seq from inbox where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "calls": 2001,
+        "rows": 500800,
+        "ms": 378.302,
+        "meanUs": 189.057,
+        "maxSampleMs": 0.622,
+        "timed": 2001
+      },
+      {
+        "label": "checkpoint select seq from applied where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "calls": 2001,
+        "rows": 501150,
+        "ms": 347.812,
+        "meanUs": 173.819,
+        "maxSampleMs": 3.119,
+        "timed": 2001
+      },
+      {
+        "label": "apply update inbox set status='READY' where id=? and status='WAITING' and leftN=0 and v=coalesce((select v from progress where entity=inbox.entity),0)+1",
+        "calls": 98377,
+        "rows": 98377,
+        "ms": 347.366,
+        "meanUs": 3.531,
+        "maxSampleMs": 0.056,
+        "timed": 6149
+      },
+      {
+        "label": "accept select epoch from auth where g=?",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 210.293,
+        "meanUs": 0.42,
+        "maxSampleMs": 0.052,
+        "timed": 31300
+      },
+      {
+        "label": "apply select id from inbox where status='READY' order by received,id limit ?",
+        "calls": 2121,
+        "rows": 486865,
+        "ms": 188.166,
+        "meanUs": 88.716,
+        "maxSampleMs": 0.231,
+        "timed": 133
+      },
+      {
+        "label": "accept update inbox set leftN=? where id=?",
+        "calls": 100000,
+        "rows": 100000,
+        "ms": 151.445,
+        "meanUs": 1.514,
+        "maxSampleMs": 0.023,
+        "timed": 6250
+      },
+      {
+        "label": "accept select count(*) n from dep where child=? and ok=0",
+        "calls": 100000,
+        "rows": 100000,
+        "ms": 127.936,
+        "meanUs": 1.279,
+        "maxSampleMs": 0.061,
+        "timed": 6250
+      },
+      {
+        "label": "idle update dep set ok=1 where ok=0 and exists(select 1 from applied a",
+        "calls": 2,
+        "rows": 0,
+        "ms": 65.641,
+        "meanUs": 32820.3,
+        "maxSampleMs": 32.82,
+        "timed": 1
+      },
+      {
+        "label": "idle select n from counters where name=?",
+        "calls": 12445,
+        "rows": 12445,
+        "ms": 45.053,
+        "meanUs": 3.62,
+        "maxSampleMs": 0.046,
+        "timed": 778
+      },
+      {
+        "label": "project insert into dispatch VALUES …",
+        "calls": 2485,
+        "rows": 100000,
+        "ms": 38.772,
+        "meanUs": 15.603,
+        "maxSampleMs": 0.091,
+        "timed": 156
+      },
+      {
+        "label": "project insert into terminal VALUES …",
+        "calls": 2485,
+        "rows": 100000,
+        "ms": 34.183,
+        "meanUs": 13.756,
+        "maxSampleMs": 0.085,
+        "timed": 156
+      },
+      {
+        "label": "idle with recursive links(child,parent) as ( select child,parent from dep where ok=0 union select id,prev from inbox where status='WAITING' and prev is not null), path(a,b) as (select * from links union select path.a,links.parent from path join links on links.child=path.b) select distinct a from path where a=b",
+        "calls": 2,
+        "rows": 0,
+        "ms": 30.74,
+        "meanUs": 15369.9,
+        "maxSampleMs": 15.37,
+        "timed": 1
+      },
+      {
+        "label": "apply update inbox set status='READY' where status in ('PROCESSING','RETRY') and lease<=?",
+        "calls": 2121,
+        "rows": 0,
+        "ms": 30.123,
+        "meanUs": 14.202,
+        "maxSampleMs": 0.065,
+        "timed": 133
+      },
+      {
+        "label": "idle select count(*) n from inbox where status='WAITING'",
+        "calls": 2,
+        "rows": 2,
+        "ms": 28.62,
+        "meanUs": 14309.8,
+        "maxSampleMs": 14.31,
+        "timed": 1
+      },
+      {
+        "label": "checkpoint select * from checkpoint where g=? and epoch=?",
+        "calls": 2001,
+        "rows": 2001,
+        "ms": 14.164,
+        "meanUs": 7.079,
+        "maxSampleMs": 0.017,
+        "timed": 126
+      },
+      {
+        "label": "apply BEGIN IMMEDIATE",
+        "calls": 2121,
+        "rows": 0,
+        "ms": 12.933,
+        "meanUs": 6.098,
+        "maxSampleMs": 0.018,
+        "timed": 133
+      },
+      {
+        "label": "receiveTx BEGIN IMMEDIATE",
+        "calls": 1977,
+        "rows": 0,
+        "ms": 11.524,
+        "meanUs": 5.829,
+        "maxSampleMs": 0.015,
+        "timed": 124
+      },
+      {
+        "label": "checkpoint insert into checkpoint VALUES …",
+        "calls": 2001,
+        "rows": 2001,
+        "ms": 11.304,
+        "meanUs": 5.649,
+        "maxSampleMs": 0.014,
+        "timed": 126
+      },
+      {
+        "label": "checkpoint delete from gap where g=? and epoch=? and seq<=?",
+        "calls": 2001,
+        "rows": 1966,
+        "ms": 9.436,
+        "meanUs": 4.716,
+        "maxSampleMs": 0.014,
+        "timed": 126
+      },
+      {
+        "label": "apply update counters set n=n+? where name='applied'",
+        "calls": 2121,
+        "rows": 2121,
+        "ms": 8.339,
+        "meanUs": 3.932,
+        "maxSampleMs": 0.013,
+        "timed": 133
+      },
+      {
+        "label": "accept update counters set n=n+? where name='received'",
+        "calls": 1977,
+        "rows": 1977,
+        "ms": 6.795,
+        "meanUs": 3.437,
+        "maxSampleMs": 0.014,
+        "timed": 124
+      },
+      {
+        "label": "checkpoint update checkpoint set received=?,done=? where g=? and epoch=?",
+        "calls": 2001,
+        "rows": 2001,
+        "ms": 6.659,
+        "meanUs": 3.328,
+        "maxSampleMs": 0.012,
+        "timed": 126
+      },
+      {
+        "label": "archive BEGIN IMMEDIATE",
+        "calls": 507,
+        "rows": 0,
+        "ms": 6.654,
+        "meanUs": 13.125,
+        "maxSampleMs": 0.032,
+        "timed": 32
+      },
+      {
+        "label": "idle select count(*) n from terminal",
+        "calls": 112,
+        "rows": 112,
+        "ms": 6.222,
+        "meanUs": 55.557,
+        "maxSampleMs": 0.12,
+        "timed": 7
+      },
+      {
+        "label": "checkpoint insert or ignore into gap VALUES …",
+        "calls": 1966,
+        "rows": 1966,
+        "ms": 5.086,
+        "meanUs": 2.587,
+        "maxSampleMs": 0.018,
+        "timed": 123
+      },
+      {
+        "label": "receiveTx select seq,tries from gap where g=? and epoch=? and next<=? and tries<=5 order by seq limit 1",
+        "calls": 1966,
+        "rows": 0,
+        "ms": 3.922,
+        "meanUs": 1.995,
+        "maxSampleMs": 0.012,
+        "timed": 123
+      },
+      {
+        "label": "checkpoint select 1 from inbox where g=? and epoch=? and seq=?",
+        "calls": 1966,
+        "rows": 0,
+        "ms": 3.341,
+        "meanUs": 1.699,
+        "maxSampleMs": 0.012,
+        "timed": 123
+      },
+      {
+        "label": "project update relation set end=? where child=?",
+        "calls": 400,
+        "rows": 400,
+        "ms": 2.142,
+        "meanUs": 5.356,
+        "maxSampleMs": 0.016,
+        "timed": 25
+      },
+      {
+        "label": "apply update inbox set leftN=leftN-1 where id=? and leftN>0",
+        "calls": 563,
+        "rows": 563,
+        "ms": 1.548,
+        "meanUs": 2.75,
+        "maxSampleMs": 0.008,
+        "timed": 36
+      },
+      {
+        "label": "checkpoint select epoch from auth where g=?",
+        "calls": 2001,
+        "rows": 0,
+        "ms": 1.156,
+        "meanUs": 0.578,
+        "maxSampleMs": 0.003,
+        "timed": 126
+      },
+      {
+        "label": "idle select 1 from inbox where status='READY' limit 1 offset 1023",
+        "calls": 112,
+        "rows": 2,
+        "ms": 0.821,
+        "meanUs": 7.329,
+        "maxSampleMs": 0.014,
+        "timed": 7
+      },
+      {
+        "label": "project insert into replacement VALUES …",
+        "calls": 151,
+        "rows": 400,
+        "ms": 0.634,
+        "meanUs": 4.2,
+        "maxSampleMs": 0.006,
+        "timed": 10
+      },
+      {
+        "label": "idle select count(*) n from issue",
+        "calls": 112,
+        "rows": 112,
+        "ms": 0.43,
+        "meanUs": 3.843,
+        "maxSampleMs": 0.008,
+        "timed": 7
+      },
+      {
+        "label": "idle select 1 from inbox where status='READY' limit 1",
+        "calls": 11,
+        "rows": 9,
+        "ms": 0.059,
+        "meanUs": 5.4,
+        "maxSampleMs": 0.005,
+        "timed": 1
+      },
+      {
+        "label": "idle COMMIT",
+        "calls": 2,
+        "rows": 0,
+        "ms": 0.033,
+        "meanUs": 16.4,
+        "maxSampleMs": 0.018,
+        "timed": 2
+      },
+      {
+        "label": "idle update inbox set status='READY' where status in ('PROCESSING','RETRY') and lease<=?",
+        "calls": 2,
+        "rows": 0,
+        "ms": 0.031,
+        "meanUs": 15.6,
+        "maxSampleMs": 0.016,
+        "timed": 1
+      },
+      {
+        "label": "idle BEGIN IMMEDIATE",
+        "calls": 2,
+        "rows": 0,
+        "ms": 0.011,
+        "meanUs": 5.5,
+        "maxSampleMs": 0.005,
+        "timed": 1
+      }
+    ],
+    "series": [
+      {
+        "ms": 529,
+        "pending": 1026,
+        "queued": 512,
+        "readyAgeMs": 114,
+        "writerCpuMs": 343,
+        "rss": 109768704,
+        "heap": 12707440,
+        "wal": 5327192
+      },
+      {
+        "ms": 1033,
+        "pending": 1077,
+        "queued": 512,
+        "readyAgeMs": 104,
+        "writerCpuMs": 828,
+        "rss": 138285056,
+        "heap": 13189384,
+        "wal": 6212992
+      },
+      {
+        "ms": 1558,
+        "pending": 1077,
+        "queued": 768,
+        "readyAgeMs": 115,
+        "writerCpuMs": 1343,
+        "rss": 167858176,
+        "heap": 27116112,
+        "wal": 6212992
+      },
+      {
+        "ms": 2066,
+        "pending": 1077,
+        "queued": 768,
+        "readyAgeMs": 109,
+        "writerCpuMs": 1750,
+        "rss": 184225792,
+        "heap": 26487304,
+        "wal": 6212992
+      },
+      {
+        "ms": 2587,
+        "pending": 1077,
+        "queued": 768,
+        "readyAgeMs": 110,
+        "writerCpuMs": 2171,
+        "rss": 190525440,
+        "heap": 22095752,
+        "wal": 6212992
+      },
+      {
+        "ms": 3112,
+        "pending": 1077,
+        "queued": 1024,
+        "readyAgeMs": 234,
+        "writerCpuMs": 2624,
+        "rss": 223182848,
+        "heap": 16634232,
+        "wal": 7107032
+      },
+      {
+        "ms": 3642,
+        "pending": 1077,
+        "queued": 768,
+        "readyAgeMs": 481,
+        "writerCpuMs": 3093,
+        "rss": 254091264,
+        "heap": 32414112,
+        "wal": 7107032
+      },
+      {
+        "ms": 4187,
+        "pending": 1077,
+        "queued": 512,
+        "readyAgeMs": 376,
+        "writerCpuMs": 3578,
+        "rss": 261234688,
+        "heap": 25377216,
+        "wal": 7107032
+      },
+      {
+        "ms": 4728,
+        "pending": 1144,
+        "queued": 512,
+        "readyAgeMs": 67,
+        "writerCpuMs": 4046,
+        "rss": 273145856,
+        "heap": 44893496,
+        "wal": 7107032
+      },
+      {
+        "ms": 5262,
+        "pending": 1144,
+        "queued": 768,
+        "readyAgeMs": 48,
+        "writerCpuMs": 4499,
+        "rss": 287358976,
+        "heap": 42249688,
+        "wal": 7107032
+      },
+      {
+        "ms": 5769,
+        "pending": 1144,
+        "queued": 512,
+        "readyAgeMs": 30,
+        "writerCpuMs": 4937,
+        "rss": 296128512,
+        "heap": 15822192,
+        "wal": 7107032
+      },
+      {
+        "ms": 6299,
+        "pending": 1144,
+        "queued": 1024,
+        "readyAgeMs": 20,
+        "writerCpuMs": 5421,
+        "rss": 327970816,
+        "heap": 17917720,
+        "wal": 7107032
+      },
+      {
+        "ms": 6820,
+        "pending": 1400,
+        "queued": 768,
+        "readyAgeMs": 31,
+        "writerCpuMs": 5890,
+        "rss": 341164032,
+        "heap": 43814280,
+        "wal": 7107032
+      },
+      {
+        "ms": 7341,
+        "pending": 1400,
+        "queued": 512,
+        "readyAgeMs": 0,
+        "writerCpuMs": 6359,
+        "rss": 365776896,
+        "heap": 36809024,
+        "wal": 7107032
+      },
+      {
+        "ms": 7850,
+        "pending": 1656,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 6844,
+        "rss": 379666432,
+        "heap": 32849952,
+        "wal": 7107032
+      },
+      {
+        "ms": 8388,
+        "pending": 1912,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 7328,
+        "rss": 391987200,
+        "heap": 28762648,
+        "wal": 7107032
+      },
+      {
+        "ms": 8915,
+        "pending": 1912,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 7797,
+        "rss": 409108480,
+        "heap": 49994504,
+        "wal": 7107032
+      },
+      {
+        "ms": 9435,
+        "pending": 2168,
+        "queued": 768,
+        "readyAgeMs": 26,
+        "writerCpuMs": 8265,
+        "rss": 411643904,
+        "heap": 43034184,
+        "wal": 7107032
+      },
+      {
+        "ms": 9956,
+        "pending": 2168,
+        "queued": 1024,
+        "readyAgeMs": 35,
+        "writerCpuMs": 8750,
+        "rss": 439431168,
+        "heap": 33791800,
+        "wal": 7107032
+      },
+      {
+        "ms": 10485,
+        "pending": 2168,
+        "queued": 768,
+        "readyAgeMs": 24,
+        "writerCpuMs": 9202,
+        "rss": 439971840,
+        "heap": 24637008,
+        "wal": 7107032
+      },
+      {
+        "ms": 10987,
+        "pending": 2168,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 9608,
+        "rss": 444506112,
+        "heap": 71956752,
+        "wal": 7107032
+      },
+      {
+        "ms": 11507,
+        "pending": 2424,
+        "queued": 768,
+        "readyAgeMs": 46,
+        "writerCpuMs": 10108,
+        "rss": 444264448,
+        "heap": 25445872,
+        "wal": 7107032
+      },
+      {
+        "ms": 12013,
+        "pending": 2680,
+        "queued": 768,
+        "readyAgeMs": 18,
+        "writerCpuMs": 10530,
+        "rss": 450166784,
+        "heap": 24161480,
+        "wal": 7107032
+      },
+      {
+        "ms": 12526,
+        "pending": 2680,
+        "queued": 512,
+        "readyAgeMs": 0,
+        "writerCpuMs": 10968,
+        "rss": 440659968,
+        "heap": 18699328,
+        "wal": 7107032
+      },
+      {
+        "ms": 13032,
+        "pending": 2936,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 11421,
+        "rss": 450093056,
+        "heap": 69505112,
+        "wal": 7107032
+      },
+      {
+        "ms": 13537,
+        "pending": 3192,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 11858,
+        "rss": 477806592,
+        "heap": 67895584,
+        "wal": 7107032
+      },
+      {
+        "ms": 14081,
+        "pending": 3448,
+        "queued": 1024,
+        "readyAgeMs": 37,
+        "writerCpuMs": 12327,
+        "rss": 464797696,
+        "heap": 12135408,
+        "wal": 7107032
+      },
+      {
+        "ms": 14597,
+        "pending": 3448,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 12781,
+        "rss": 473726976,
+        "heap": 63712344,
+        "wal": 7107032
+      },
+      {
+        "ms": 15138,
+        "pending": 3704,
+        "queued": 1024,
+        "readyAgeMs": 38,
+        "writerCpuMs": 13233,
+        "rss": 481128448,
+        "heap": 63257120,
+        "wal": 7107032
+      },
+      {
+        "ms": 15652,
+        "pending": 3704,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 13656,
+        "rss": 471048192,
+        "heap": 59797216,
+        "wal": 7107032
+      },
+      {
+        "ms": 16176,
+        "pending": 3960,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 14125,
+        "rss": 480935936,
+        "heap": 55229288,
+        "wal": 7107032
+      },
+      {
+        "ms": 16684,
+        "pending": 3960,
+        "queued": 1024,
+        "readyAgeMs": 49,
+        "writerCpuMs": 14562,
+        "rss": 495083520,
+        "heap": 47136456,
+        "wal": 7107032
+      },
+      {
+        "ms": 17197,
+        "pending": 3960,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 15031,
+        "rss": 516349952,
+        "heap": 43861696,
+        "wal": 7107032
+      },
+      {
+        "ms": 17726,
+        "pending": 4216,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 15515,
+        "rss": 493002752,
+        "heap": 38009888,
+        "wal": 7107032
+      },
+      {
+        "ms": 18226,
+        "pending": 4216,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 15952,
+        "rss": 503259136,
+        "heap": 28094488,
+        "wal": 7107032
+      },
+      {
+        "ms": 18732,
+        "pending": 4472,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 16405,
+        "rss": 513052672,
+        "heap": 21715312,
+        "wal": 7107032
+      },
+      {
+        "ms": 19235,
+        "pending": 4728,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 16827,
+        "rss": 520691712,
+        "heap": 71331976,
+        "wal": 7107032
+      },
+      {
+        "ms": 19752,
+        "pending": 4728,
+        "queued": 768,
+        "readyAgeMs": 38,
+        "writerCpuMs": 17265,
+        "rss": 500862976,
+        "heap": 68239328,
+        "wal": 7107032
+      },
+      {
+        "ms": 20265,
+        "pending": 4728,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 17718,
+        "rss": 509673472,
+        "heap": 59896200,
+        "wal": 7107032
+      },
+      {
+        "ms": 20784,
+        "pending": 4728,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 18171,
+        "rss": 517566464,
+        "heap": 60051696,
+        "wal": 7107032
+      },
+      {
+        "ms": 21293,
+        "pending": 4984,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 18640,
+        "rss": 493445120,
+        "heap": 56649072,
+        "wal": 7107032
+      },
+      {
+        "ms": 21804,
+        "pending": 4984,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 19125,
+        "rss": 504094720,
+        "heap": 50162528,
+        "wal": 7107032
+      },
+      {
+        "ms": 22303,
+        "pending": 5240,
+        "queued": 768,
+        "readyAgeMs": 18,
+        "writerCpuMs": 19624,
+        "rss": 511135744,
+        "heap": 45670032,
+        "wal": 7107032
+      },
+      {
+        "ms": 22824,
+        "pending": 5240,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 20077,
+        "rss": 519200768,
+        "heap": 41813256,
+        "wal": 7107032
+      },
+      {
+        "ms": 23347,
+        "pending": 5496,
+        "queued": 1024,
+        "readyAgeMs": 27,
+        "writerCpuMs": 20561,
+        "rss": 501563392,
+        "heap": 41105144,
+        "wal": 7107032
+      },
+      {
+        "ms": 23857,
+        "pending": 5496,
+        "queued": 1024,
+        "readyAgeMs": 40,
+        "writerCpuMs": 20984,
+        "rss": 510763008,
+        "heap": 36144840,
+        "wal": 7107032
+      },
+      {
+        "ms": 24367,
+        "pending": 5752,
+        "queued": 768,
+        "readyAgeMs": 36,
+        "writerCpuMs": 21421,
+        "rss": 517967872,
+        "heap": 29783144,
+        "wal": 7107032
+      },
+      {
+        "ms": 24888,
+        "pending": 5752,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 21922,
+        "rss": 493752320,
+        "heap": 28640048,
+        "wal": 7107032
+      },
+      {
+        "ms": 25397,
+        "pending": 6008,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 22312,
+        "rss": 505438208,
+        "heap": 22885016,
+        "wal": 7107032
+      },
+      {
+        "ms": 25922,
+        "pending": 6008,
+        "queued": 768,
+        "readyAgeMs": 41,
+        "writerCpuMs": 22796,
+        "rss": 513384448,
+        "heap": 20046376,
+        "wal": 7107032
+      },
+      {
+        "ms": 26440,
+        "pending": 6008,
+        "queued": 768,
+        "readyAgeMs": 20,
+        "writerCpuMs": 23233,
+        "rss": 523857920,
+        "heap": 22009744,
+        "wal": 7107032
+      },
+      {
+        "ms": 26973,
+        "pending": 6008,
+        "queued": 1024,
+        "readyAgeMs": 36,
+        "writerCpuMs": 23703,
+        "rss": 499875840,
+        "heap": 69881680,
+        "wal": 7107032
+      },
+      {
+        "ms": 27494,
+        "pending": 6008,
+        "queued": 768,
+        "readyAgeMs": 34,
+        "writerCpuMs": 24124,
+        "rss": 510267392,
+        "heap": 69798016,
+        "wal": 7107032
+      },
+      {
+        "ms": 28019,
+        "pending": 6264,
+        "queued": 1024,
+        "readyAgeMs": 31,
+        "writerCpuMs": 24625,
+        "rss": 518582272,
+        "heap": 11783552,
+        "wal": 7107032
+      },
+      {
+        "ms": 28520,
+        "pending": 6264,
+        "queued": 768,
+        "readyAgeMs": 33,
+        "writerCpuMs": 25078,
+        "rss": 526753792,
+        "heap": 65556456,
+        "wal": 7107032
+      },
+      {
+        "ms": 29055,
+        "pending": 6264,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 25593,
+        "rss": 505630720,
+        "heap": 61324912,
+        "wal": 7107032
+      },
+      {
+        "ms": 29561,
+        "pending": 6520,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 26046,
+        "rss": 520232960,
+        "heap": 67435592,
+        "wal": 7107032
+      },
+      {
+        "ms": 30105,
+        "pending": 6520,
+        "queued": 768,
+        "readyAgeMs": 41,
+        "writerCpuMs": 26515,
+        "rss": 526893056,
+        "heap": 62534048,
+        "wal": 7107032
+      },
+      {
+        "ms": 30626,
+        "pending": 6776,
+        "queued": 768,
+        "readyAgeMs": 32,
+        "writerCpuMs": 26999,
+        "rss": 505176064,
+        "heap": 18006432,
+        "wal": 7107032
+      },
+      {
+        "ms": 31166,
+        "pending": 6776,
+        "queued": 1024,
+        "readyAgeMs": 46,
+        "writerCpuMs": 27500,
+        "rss": 515162112,
+        "heap": 66056288,
+        "wal": 7107032
+      },
+      {
+        "ms": 31703,
+        "pending": 7032,
+        "queued": 768,
+        "readyAgeMs": 19,
+        "writerCpuMs": 27999,
+        "rss": 525180928,
+        "heap": 20276024,
+        "wal": 7107032
+      },
+      {
+        "ms": 32220,
+        "pending": 7032,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 28452,
+        "rss": 501858304,
+        "heap": 69355008,
+        "wal": 7107032
+      },
+      {
+        "ms": 32747,
+        "pending": 7288,
+        "queued": 512,
+        "readyAgeMs": 44,
+        "writerCpuMs": 28921,
+        "rss": 514732032,
+        "heap": 18321200,
+        "wal": 7107032
+      },
+      {
+        "ms": 33263,
+        "pending": 7288,
+        "queued": 768,
+        "readyAgeMs": 33,
+        "writerCpuMs": 29343,
+        "rss": 523579392,
+        "heap": 15755176,
+        "wal": 7107032
+      },
+      {
+        "ms": 33814,
+        "pending": 7288,
+        "queued": 1024,
+        "readyAgeMs": 40,
+        "writerCpuMs": 29828,
+        "rss": 532148224,
+        "heap": 19434528,
+        "wal": 7107032
+      },
+      {
+        "ms": 34349,
+        "pending": 7291,
+        "queued": 768,
+        "readyAgeMs": 75,
+        "writerCpuMs": 30312,
+        "rss": 519585792,
+        "heap": 60204800,
+        "wal": 7107032
+      },
+      {
+        "ms": 34881,
+        "pending": 7291,
+        "queued": 1024,
+        "readyAgeMs": 4005,
+        "writerCpuMs": 30780,
+        "rss": 528683008,
+        "heap": 40820144,
+        "wal": 7107032
+      },
+      {
+        "ms": 35389,
+        "pending": 7302,
+        "queued": 768,
+        "readyAgeMs": 59,
+        "writerCpuMs": 31218,
+        "rss": 535576576,
+        "heap": 21570928,
+        "wal": 7107032
+      },
+      {
+        "ms": 35908,
+        "pending": 7302,
+        "queued": 1024,
+        "readyAgeMs": 60,
+        "writerCpuMs": 31655,
+        "rss": 542388224,
+        "heap": 70586176,
+        "wal": 7107032
+      },
+      {
+        "ms": 36427,
+        "pending": 7302,
+        "queued": 1024,
+        "readyAgeMs": 69,
+        "writerCpuMs": 32124,
+        "rss": 507101184,
+        "heap": 51616008,
+        "wal": 7107032
+      },
+      {
+        "ms": 36960,
+        "pending": 7303,
+        "queued": 1024,
+        "readyAgeMs": 4644,
+        "writerCpuMs": 32624,
+        "rss": 514957312,
+        "heap": 37631920,
+        "wal": 7107032
+      },
+      {
+        "ms": 37504,
+        "pending": 7318,
+        "queued": 768,
+        "readyAgeMs": 62,
+        "writerCpuMs": 33108,
+        "rss": 521506816,
+        "heap": 22725192,
+        "wal": 7107032
+      },
+      {
+        "ms": 38038,
+        "pending": 7318,
+        "queued": 768,
+        "readyAgeMs": 32,
+        "writerCpuMs": 33547,
+        "rss": 527945728,
+        "heap": 65274512,
+        "wal": 7107032
+      },
+      {
+        "ms": 38561,
+        "pending": 7318,
+        "queued": 768,
+        "readyAgeMs": 39,
+        "writerCpuMs": 33999,
+        "rss": 536584192,
+        "heap": 52053144,
+        "wal": 7107032
+      },
+      {
+        "ms": 39064,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 63,
+        "writerCpuMs": 34468,
+        "rss": 513404928,
+        "heap": 34214288,
+        "wal": 7107032
+      },
+      {
+        "ms": 39584,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 5286,
+        "writerCpuMs": 34937,
+        "rss": 520368128,
+        "heap": 71291896,
+        "wal": 7107032
+      },
+      {
+        "ms": 40090,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 47,
+        "writerCpuMs": 35421,
+        "rss": 528121856,
+        "heap": 13990992,
+        "wal": 7107032
+      },
+      {
+        "ms": 40619,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 50,
+        "writerCpuMs": 35890,
+        "rss": 535498752,
+        "heap": 59434512,
+        "wal": 7107032
+      },
+      {
+        "ms": 41142,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 92,
+        "writerCpuMs": 36406,
+        "rss": 510136320,
+        "heap": 48620176,
+        "wal": 7107032
+      },
+      {
+        "ms": 41661,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 53,
+        "writerCpuMs": 36812,
+        "rss": 519557120,
+        "heap": 32997352,
+        "wal": 7107032
+      },
+      {
+        "ms": 42167,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 12,
+        "writerCpuMs": 37218,
+        "rss": 526049280,
+        "heap": 23124296,
+        "wal": 7107032
+      },
+      {
+        "ms": 42700,
+        "pending": 7323,
+        "queued": 512,
+        "readyAgeMs": 49,
+        "writerCpuMs": 37671,
+        "rss": 534208512,
+        "heap": 64343080,
+        "wal": 7107032
+      },
+      {
+        "ms": 43224,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 43,
+        "writerCpuMs": 38140,
+        "rss": 539504640,
+        "heap": 50183736,
+        "wal": 7107032
+      },
+      {
+        "ms": 43726,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 16,
+        "writerCpuMs": 38608,
+        "rss": 514273280,
+        "heap": 42774184,
+        "wal": 7107032
+      },
+      {
+        "ms": 44249,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 51,
+        "writerCpuMs": 39030,
+        "rss": 523993088,
+        "heap": 43820424,
+        "wal": 7107032
+      },
+      {
+        "ms": 44753,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 4661,
+        "writerCpuMs": 39453,
+        "rss": 532217856,
+        "heap": 28217720,
+        "wal": 7107032
+      },
+      {
+        "ms": 45306,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 4703,
+        "writerCpuMs": 39968,
+        "rss": 538599424,
+        "heap": 66641456,
+        "wal": 7107032
+      },
+      {
+        "ms": 45816,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 4908,
+        "writerCpuMs": 40453,
+        "rss": 514543616,
+        "heap": 54551176,
+        "wal": 7107032
+      },
+      {
+        "ms": 46325,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 58,
+        "writerCpuMs": 40905,
+        "rss": 523329536,
+        "heap": 47802448,
+        "wal": 7107032
+      },
+      {
+        "ms": 46833,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 54,
+        "writerCpuMs": 41406,
+        "rss": 530624512,
+        "heap": 34355048,
+        "wal": 7107032
+      },
+      {
+        "ms": 47335,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 67,
+        "writerCpuMs": 41843,
+        "rss": 537772032,
+        "heap": 23469064,
+        "wal": 7107032
+      },
+      {
+        "ms": 47859,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 95,
+        "writerCpuMs": 42265,
+        "rss": 512499712,
+        "heap": 66669192,
+        "wal": 7107032
+      },
+      {
+        "ms": 48372,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 57,
+        "writerCpuMs": 42749,
+        "rss": 521142272,
+        "heap": 55228960,
+        "wal": 7107032
+      },
+      {
+        "ms": 48908,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 43,
+        "writerCpuMs": 43219,
+        "rss": 528244736,
+        "heap": 45436936,
+        "wal": 7107032
+      },
+      {
+        "ms": 49412,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 13,
+        "writerCpuMs": 43687,
+        "rss": 537772032,
+        "heap": 48953960,
+        "wal": 7107032
+      },
+      {
+        "ms": 49927,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 4226,
+        "writerCpuMs": 44124,
+        "rss": 516276224,
+        "heap": 63079024,
+        "wal": 7107032
+      },
+      {
+        "ms": 50440,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 23,
+        "writerCpuMs": 44593,
+        "rss": 529051648,
+        "heap": 20330672,
+        "wal": 7107032
+      },
+      {
+        "ms": 50949,
+        "pending": 7323,
+        "queued": 1024,
+        "readyAgeMs": 12,
+        "writerCpuMs": 45031,
+        "rss": 537722880,
+        "heap": 31424536,
+        "wal": 7107032
+      },
+      {
+        "ms": 51466,
+        "pending": 7323,
+        "queued": 768,
+        "readyAgeMs": 22,
+        "writerCpuMs": 45483,
+        "rss": 518230016,
+        "heap": 34963640,
+        "wal": 7107032
+      },
+      {
+        "ms": 51979,
+        "pending": 7544,
+        "queued": 1024,
+        "readyAgeMs": 15,
+        "writerCpuMs": 45922,
+        "rss": 529506304,
+        "heap": 43199688,
+        "wal": 7107032
+      },
+      {
+        "ms": 52509,
+        "pending": 7544,
+        "queued": 768,
+        "readyAgeMs": 35,
+        "writerCpuMs": 46390,
+        "rss": 540135424,
+        "heap": 59956480,
+        "wal": 7107032
+      },
+      {
+        "ms": 53014,
+        "pending": 7544,
+        "queued": 768,
+        "readyAgeMs": 25,
+        "writerCpuMs": 46890,
+        "rss": 520962048,
+        "heap": 20047960,
+        "wal": 7107032
+      },
+      {
+        "ms": 53534,
+        "pending": 7544,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 47359,
+        "rss": 532463616,
+        "heap": 32925032,
+        "wal": 7107032
+      },
+      {
+        "ms": 54045,
+        "pending": 7544,
+        "queued": 768,
+        "readyAgeMs": 13,
+        "writerCpuMs": 47781,
+        "rss": 510480384,
+        "heap": 46036264,
+        "wal": 7107032
+      },
+      {
+        "ms": 54550,
+        "pending": 7544,
+        "queued": 1024,
+        "readyAgeMs": 19,
+        "writerCpuMs": 48171,
+        "rss": 523649024,
+        "heap": 60670096,
+        "wal": 7107032
+      },
+      {
+        "ms": 55066,
+        "pending": 7544,
+        "queued": 256,
+        "readyAgeMs": 27,
+        "writerCpuMs": 48625,
+        "rss": 534450176,
+        "heap": 22011056,
+        "wal": 7107032
+      },
+      {
+        "ms": 55978,
+        "pending": 7544,
+        "queued": 256,
+        "readyAgeMs": 50,
+        "writerCpuMs": 49515,
+        "rss": 537157632,
+        "heap": 43552928,
+        "wal": 7107032
+      },
+      {
+        "ms": 56510,
+        "pending": 6010,
+        "queued": 0,
+        "readyAgeMs": 45,
+        "writerCpuMs": 49968,
+        "rss": 522063872,
+        "heap": 45944400,
+        "wal": 7107032
+      },
+      {
+        "ms": 57044,
+        "pending": 3458,
+        "queued": 0,
+        "readyAgeMs": 36,
+        "writerCpuMs": 50452,
+        "rss": 529723392,
+        "heap": 52590592,
+        "wal": 7107032
+      },
+      {
+        "ms": 57579,
+        "pending": 898,
+        "queued": 0,
+        "readyAgeMs": 37,
+        "writerCpuMs": 50890,
+        "rss": 535425024,
+        "heap": 54781232,
+        "wal": 7107032
+      },
+      {
+        "ms": 58090,
+        "pending": 0,
+        "queued": 0,
+        "readyAgeMs": 0,
+        "writerCpuMs": 51015,
+        "rss": 538464256,
+        "heap": 17315280,
+        "wal": 7107032
+      },
+      {
+        "ms": 58597,
+        "pending": 0,
+        "queued": 0,
+        "readyAgeMs": 0,
+        "writerCpuMs": 51031,
+        "rss": 538464256,
+        "heap": 17532472,
+        "wal": 7107032
+      }
+    ],
+    "plans": [
+      {
+        "sql": "select n from counters where name=?",
+        "plan": [
+          "SEARCH counters USING INDEX sqlite_autoindex_counters_1 (name=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set status='READY' where status in ('PROCESSING','RETRY') and lease<=?",
+        "plan": [
+          "SEARCH inbox USING INDEX expired (lease<?)"
+        ]
+      },
+      {
+        "sql": "select id from inbox where status='READY' order by received,id limit ?",
+        "plan": [
+          "SCAN inbox USING COVERING INDEX ready"
+        ]
+      },
+      {
+        "sql": "update counters set n=n+? where name='applied'",
+        "plan": [
+          "SEARCH counters USING INDEX sqlite_autoindex_counters_1 (name=?)"
+        ]
+      },
+      {
+        "sql": "update counters set n=n+? where name='received'",
+        "plan": [
+          "SEARCH counters USING INDEX sqlite_autoindex_counters_1 (name=?)"
+        ]
+      },
+      {
+        "sql": "select epoch from auth where g=?",
+        "plan": [
+          "SEARCH auth USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select * from checkpoint where g=? and epoch=?",
+        "plan": [
+          "SEARCH checkpoint USING INDEX sqlite_autoindex_checkpoint_1 (g=? AND epoch=?)"
+        ]
+      },
+      {
+        "sql": "select seq from inbox where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "plan": [
+          "SEARCH inbox USING COVERING INDEX sqlite_autoindex_inbox_2 (g=? AND epoch=? AND seq>? AND seq<?)"
+        ]
+      },
+      {
+        "sql": "select seq from applied where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "plan": [
+          "SEARCH applied USING COVERING INDEX sqlite_autoindex_applied_2 (g=? AND epoch=? AND seq>? AND seq<?)"
+        ]
+      },
+      {
+        "sql": "update checkpoint set received=?,done=? where g=? and epoch=?",
+        "plan": [
+          "SEARCH checkpoint USING INDEX sqlite_autoindex_checkpoint_1 (g=? AND epoch=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set body=null where id in (select id from inbox where status='COMPLETED' and body is not null and finished<=? and exists(select 1 from applied a where a.id=inbox.id and a.hash=inbox.hash) order by finished,id limit ?)",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)",
+          "LIST SUBQUERY 2",
+          "SEARCH inbox USING INDEX retire (finished<?)",
+          "SEARCH a EXISTS USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select hash from inbox where id=? union all select hash from applied where id=? limit 1",
+        "plan": [
+          "COMPOUND QUERY",
+          "LEFT-MOST SUBQUERY",
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)",
+          "UNION ALL",
+          "SEARCH applied USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from applied where (entity=? and v=?) or (g=? and epoch=? and seq=?)",
+        "plan": [
+          "MULTI-INDEX OR",
+          "INDEX 1",
+          "SEARCH applied USING INDEX sqlite_autoindex_applied_1 (entity=? AND v=?)",
+          "INDEX 2",
+          "SEARCH applied USING INDEX sqlite_autoindex_applied_2 (g=? AND epoch=? AND seq=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set status='READY' where id=? and status='WAITING' and leftN=0\n and v=coalesce((select v from progress where entity=inbox.entity),0)+1",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH progress USING INDEX sqlite_autoindex_progress_1 (entity=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from inbox where g=? and epoch=? and seq=?",
+        "plan": [
+          "SEARCH inbox USING COVERING INDEX sqlite_autoindex_inbox_2 (g=? AND epoch=? AND seq=?)"
+        ]
+      },
+      {
+        "sql": "select seq,tries from gap where g=? and epoch=? and next<=? and tries<=5 order by seq limit 1",
+        "plan": [
+          "SEARCH gap USING INDEX sqlite_autoindex_gap_1 (g=? AND epoch=?)"
+        ]
+      },
+      {
+        "sql": "select * from inbox where id=?",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select v,last from progress where entity=?",
+        "plan": [
+          "SEARCH progress USING INDEX sqlite_autoindex_progress_1 (entity=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set status='COMPLETED',finished=?,reason=null where id=?",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "update dep set ok=1 where parent=? and ok=0 returning child",
+        "plan": [
+          "SEARCH dep USING INDEX reverseDep (parent=?)"
+        ]
+      },
+      {
+        "sql": "select id from inbox where entity=? and v=?",
+        "plan": [
+          "SEARCH inbox USING COVERING INDEX sqlite_autoindex_inbox_1 (entity=? AND v=?)"
+        ]
+      },
+      {
+        "sql": "select * from inbox where entity=? and v=? and status='READY'",
+        "plan": [
+          "SEARCH inbox USING INDEX sqlite_autoindex_inbox_1 (entity=? AND v=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set leftN=? where id=?",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select count(*) n from dep where child=? and ok=0",
+        "plan": [
+          "SEARCH dep USING PRIMARY KEY (child=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set leftN=leftN-1 where id=? and leftN>0",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from inbox where status='READY' limit 1 offset 1023",
+        "plan": [
+          "SCAN inbox USING COVERING INDEX ready"
+        ]
+      },
+      {
+        "sql": "select count(*) n from terminal",
+        "plan": [
+          "SCAN terminal"
+        ]
+      },
+      {
+        "sql": "select count(*) n from issue",
+        "plan": [
+          "SCAN issue"
+        ]
+      },
+      {
+        "sql": "update relation set end=? where child=?",
+        "plan": [
+          "SEARCH relation USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from inbox where status='READY' limit 1",
+        "plan": [
+          "SCAN inbox USING COVERING INDEX ready"
+        ]
+      },
+      {
+        "sql": "select count(*) n from inbox where status='WAITING'",
+        "plan": [
+          "SCAN inbox"
+        ]
+      }
+    ]
+  },
+  {
+    "run": "eaa258a7-e44d-4fb4-9fcb-d9a9b708ec7c",
+    "stride": 1,
+    "n": 100000,
+    "events": 500800,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 124,
+      "p95": 12.83,
+      "p99": 16.45
+    },
+    "ack": 100000,
+    "missing": 0,
+    "duplicate": 0,
+    "productionMs": 28864,
+    "syncMs": 53149,
+    "peakBacklog": 221188,
+    "peakPending": 6495,
+    "eventToApply": [
+      12599,
+      23549,
+      24699
+    ],
+    "inboxToApply": [
+      29,
+      3568,
+      3747
+    ],
+    "stages": {
+      "apply": {
+        "ms": 26967.803400000023,
+        "count": 2126,
+        "max": 36.69880000000012
+      },
+      "accept": {
+        "ms": 6691.787500000055,
+        "count": 1979,
+        "max": 9.45969999999943
+      },
+      "checkpoint": {
+        "ms": 684.5869000000104,
+        "count": 2000,
+        "max": 2.823499999998603
+      },
+      "receiveTx": {
+        "ms": 14667.020899999965,
+        "count": 1979,
+        "max": 34.413399999999456
+      },
+      "archive": {
+        "ms": 5462.866600000009,
+        "count": 441,
+        "max": 37.82519999999931
+      },
+      "project": {
+        "ms": 3317.676000000055,
+        "count": 1991,
+        "max": 3.6929999999993015
+      }
+    },
+    "sqlCalls": 8176506,
+    "groups": {
+      "idle": {
+        "calls": 12755,
+        "ms": 3489.543
+      },
+      "apply other": {
+        "calls": 8492,
+        "ms": 218.996
+      },
+      "apply commit": {
+        "calls": 2123,
+        "ms": 11108.749
+      },
+      "receiveTx": {
+        "calls": 3946,
+        "ms": 14.961
+      },
+      "accept": {
+        "calls": 3005979,
+        "ms": 4391.494
+      },
+      "checkpoint": {
+        "calls": 17934,
+        "ms": 639.921
+      },
+      "receiveTx commit": {
+        "calls": 1979,
+        "ms": 7226.027
+      },
+      "archive": {
+        "calls": 882,
+        "ms": 889.666
+      },
+      "archive commit": {
+        "calls": 441,
+        "ms": 4564.315
+      },
+      "accept JSON": {
+        "calls": 500800,
+        "ms": 588.087
+      },
+      "apply read": {
+        "calls": 488821,
+        "ms": 1447.753
+      },
+      "apply savepoints": {
+        "calls": 1001600,
+        "ms": 863.91
+      },
+      "apply version": {
+        "calls": 500800,
+        "ms": 442.605
+      },
+      "apply JSON": {
+        "calls": 500800,
+        "ms": 900.174
+      },
+      "apply progress": {
+        "calls": 500800,
+        "ms": 1163.206
+      },
+      "apply proof": {
+        "calls": 500800,
+        "ms": 1859.174
+      },
+      "apply complete": {
+        "calls": 500800,
+        "ms": 1522.663
+      },
+      "apply dependency": {
+        "calls": 500800,
+        "ms": 1306.975
+      },
+      "apply next": {
+        "calls": 1001600,
+        "ms": 1059.448
+      },
+      "project JSON": {
+        "calls": 500800,
+        "ms": 438.739
+      },
+      "project": {
+        "calls": 26892,
+        "ms": 2362.403
+      },
+      "apply wake": {
+        "calls": 99056,
+        "ms": 274.476
+      },
+      "idle commit": {
+        "calls": 6,
+        "ms": 0.092
+      }
+    },
+    "writerCpuMs": 45374,
+    "httpCpuMs": 5219,
+    "verifyMs": 2180.7483999999604,
+    "elapsedMs": 53163.216700000004,
+    "peakRssMiB": 521.52,
+    "peakHeapMiB": 68.679,
+    "peakWalMiB": 6.353,
+    "peakReadyAgeMs": 238,
+    "maxAppliedAgeMs": 3937,
+    "commitMs": {
+      "apply": [
+        2.7545000000027358,
+        16.109700000000885,
+        19.749299999999494
+      ],
+      "receiveTx": [
+        1.7762000000002445,
+        15.177799999999479,
+        19.035100000000966
+      ],
+      "archive": [
+        4.905499999998938,
+        22.01850000000195,
+        25.679900000002817
+      ],
+      "idle": [
+        0.015500000001338776,
+        0.018600000003061723,
+        0.018600000003061723
+      ]
+    },
+    "checkpoint": {
+      "busy": 0,
+      "log": 697,
+      "checkpointed": 697
+    },
+    "checkpointMs": 7.29660000000149,
+    "rows": [
+      {
+        "label": "apply COMMIT",
+        "calls": 2123,
+        "rows": 0,
+        "ms": 11108.749,
+        "meanUs": 5232.572,
+        "maxSampleMs": 26.723,
+        "timed": 2123
+      },
+      {
+        "label": "receiveTx COMMIT",
+        "calls": 1979,
+        "rows": 0,
+        "ms": 7226.027,
+        "meanUs": 3651.353,
+        "maxSampleMs": 26.882,
+        "timed": 1979
+      },
+      {
+        "label": "archive COMMIT",
+        "calls": 441,
+        "rows": 0,
+        "ms": 4564.315,
+        "meanUs": 10349.92,
+        "maxSampleMs": 34.543,
+        "timed": 441
+      },
+      {
+        "label": "apply insert into applied VALUES …",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 1859.174,
+        "meanUs": 3.712,
+        "maxSampleMs": 1.063,
+        "timed": 500800
+      },
+      {
+        "label": "idle update dep set ok=1 where ok=0 and exists(select 1 from applied a",
+        "calls": 6,
+        "rows": 0,
+        "ms": 1700.483,
+        "meanUs": 283413.917,
+        "maxSampleMs": 417.833,
+        "timed": 6
+      },
+      {
+        "label": "accept insert or ignore into inbox(id,entity,v,prev,g,epoch,seq,hash,body,received,status,leftN) VALUES …",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 1688.027,
+        "meanUs": 3.371,
+        "maxSampleMs": 1.028,
+        "timed": 500800
+      },
+      {
+        "label": "apply update inbox set status='COMPLETED',finished=?,reason=null where id=?",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 1522.663,
+        "meanUs": 3.04,
+        "maxSampleMs": 0.368,
+        "timed": 500800
+      },
+      {
+        "label": "apply select * from inbox where id=?",
+        "calls": 488821,
+        "rows": 488821,
+        "ms": 1447.753,
+        "meanUs": 2.962,
+        "maxSampleMs": 0.399,
+        "timed": 488821
+      },
+      {
+        "label": "apply update dep set ok=1 where parent=? and ok=0 returning child",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 1306.975,
+        "meanUs": 2.61,
+        "maxSampleMs": 0.362,
+        "timed": 500800
+      },
+      {
+        "label": "apply insert into progress VALUES …",
+        "calls": 500800,
+        "rows": 500800,
+        "ms": 1163.206,
+        "meanUs": 2.323,
+        "maxSampleMs": 0.433,
+        "timed": 500800
+      },
+      {
+        "label": "project insert into relation VALUES …",
+        "calls": 8661,
+        "rows": 1000400,
+        "ms": 966.287,
+        "meanUs": 111.568,
+        "maxSampleMs": 0.673,
+        "timed": 8661
+      },
+      {
+        "label": "accept update inbox set status='READY' where id=? and status='WAITING' and leftN=0 and v=coalesce((select v from progress where entity=inbox.entity),0)+1",
+        "calls": 500800,
+        "rows": 401744,
+        "ms": 944.792,
+        "meanUs": 1.887,
+        "maxSampleMs": 0.366,
+        "timed": 500800
+      },
+      {
+        "label": "apply JSON.parse",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 900.174,
+        "meanUs": 1.797,
+        "maxSampleMs": 0.327,
+        "timed": 500800
+      },
+      {
+        "label": "archive update inbox set body=null where id in (select id from inbox where status='COMPLETED' and body is not null and finished<=? and exists(select 1 from applied a where a.id=inbox.id and a.hash=inbox.hash) order by finished,id limit ?)",
+        "calls": 441,
+        "rows": 431392,
+        "ms": 884.747,
+        "meanUs": 2006.228,
+        "maxSampleMs": 5.29,
+        "timed": 441
+      },
+      {
+        "label": "project insert into inventory VALUES …",
+        "calls": 9877,
+        "rows": 1100400,
+        "ms": 857.307,
+        "meanUs": 86.798,
+        "maxSampleMs": 0.664,
+        "timed": 9877
+      },
+      {
+        "label": "idle with recursive links(child,parent) as ( select child,parent from dep where ok=0 union select id,prev from inbox where status='WAITING' and prev is not null), path(a,b) as (select * from links union select path.a,links.parent from path join links on links.child=path.b) select distinct a from path where a=b",
+        "calls": 6,
+        "rows": 0,
+        "ms": 843.948,
+        "meanUs": 140657.95,
+        "maxSampleMs": 210.188,
+        "timed": 6
+      },
+      {
+        "label": "idle select count(*) n from inbox where status='WAITING'",
+        "calls": 6,
+        "rows": 6,
+        "ms": 823.254,
+        "meanUs": 137208.983,
+        "maxSampleMs": 209.849,
+        "timed": 6
+      },
+      {
+        "label": "apply select * from inbox where entity=? and v=? and status='READY'",
+        "calls": 500800,
+        "rows": 99056,
+        "ms": 626.646,
+        "meanUs": 1.251,
+        "maxSampleMs": 0.316,
+        "timed": 500800
+      },
+      {
+        "label": "apply release single",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 590.684,
+        "meanUs": 1.179,
+        "maxSampleMs": 0.314,
+        "timed": 500800
+      },
+      {
+        "label": "accept JSON.stringify",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 588.087,
+        "meanUs": 1.174,
+        "maxSampleMs": 0.314,
+        "timed": 500800
+      },
+      {
+        "label": "accept select hash from inbox where id=? union all select hash from applied where id=? limit 1",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 528.9,
+        "meanUs": 1.056,
+        "maxSampleMs": 0.252,
+        "timed": 500800
+      },
+      {
+        "label": "accept select 1 from applied where (entity=? and v=?) or (g=? and epoch=? and seq=?)",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 491.394,
+        "meanUs": 0.981,
+        "maxSampleMs": 0.309,
+        "timed": 500800
+      },
+      {
+        "label": "project insert into history VALUES …",
+        "calls": 3955,
+        "rows": 500800,
+        "ms": 475.307,
+        "meanUs": 120.179,
+        "maxSampleMs": 1.049,
+        "timed": 3955
+      },
+      {
+        "label": "apply select v,last from progress where entity=?",
+        "calls": 500800,
+        "rows": 100800,
+        "ms": 442.605,
+        "meanUs": 0.884,
+        "maxSampleMs": 0.327,
+        "timed": 500800
+      },
+      {
+        "label": "project JSON.stringify",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 438.739,
+        "meanUs": 0.876,
+        "maxSampleMs": 0.592,
+        "timed": 500800
+      },
+      {
+        "label": "apply select id from inbox where entity=? and v=?",
+        "calls": 500800,
+        "rows": 99056,
+        "ms": 432.803,
+        "meanUs": 0.864,
+        "maxSampleMs": 0.317,
+        "timed": 500800
+      },
+      {
+        "label": "accept insert into dep VALUES …",
+        "calls": 300000,
+        "rows": 300000,
+        "ms": 380.91,
+        "meanUs": 1.27,
+        "maxSampleMs": 0.318,
+        "timed": 300000
+      },
+      {
+        "label": "checkpoint select seq from inbox where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "calls": 2000,
+        "rows": 500800,
+        "ms": 314.056,
+        "meanUs": 157.028,
+        "maxSampleMs": 0.586,
+        "timed": 2000
+      },
+      {
+        "label": "checkpoint select seq from applied where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "calls": 2000,
+        "rows": 501166,
+        "ms": 281.355,
+        "meanUs": 140.678,
+        "maxSampleMs": 2.764,
+        "timed": 2000
+      },
+      {
+        "label": "apply update inbox set status='READY' where id=? and status='WAITING' and leftN=0 and v=coalesce((select v from progress where entity=inbox.entity),0)+1",
+        "calls": 99056,
+        "rows": 99056,
+        "ms": 274.476,
+        "meanUs": 2.771,
+        "maxSampleMs": 0.354,
+        "timed": 99056
+      },
+      {
+        "label": "apply savepoint single",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 273.226,
+        "meanUs": 0.546,
+        "maxSampleMs": 0.361,
+        "timed": 500800
+      },
+      {
+        "label": "apply select id from inbox where status='READY' order by received,id limit ?",
+        "calls": 2123,
+        "rows": 488821,
+        "ms": 172.752,
+        "meanUs": 81.372,
+        "maxSampleMs": 0.427,
+        "timed": 2123
+      },
+      {
+        "label": "accept select epoch from auth where g=?",
+        "calls": 500800,
+        "rows": 0,
+        "ms": 135.478,
+        "meanUs": 0.271,
+        "maxSampleMs": 0.214,
+        "timed": 500800
+      },
+      {
+        "label": "accept update inbox set leftN=? where id=?",
+        "calls": 100000,
+        "rows": 100000,
+        "ms": 117.901,
+        "meanUs": 1.179,
+        "maxSampleMs": 0.322,
+        "timed": 100000
+      },
+      {
+        "label": "idle select n from counters where name=?",
+        "calls": 12421,
+        "rows": 12421,
+        "ms": 108.907,
+        "meanUs": 8.768,
+        "maxSampleMs": 0.256,
+        "timed": 12421
+      },
+      {
+        "label": "accept select count(*) n from dep where child=? and ok=0",
+        "calls": 100000,
+        "rows": 100000,
+        "ms": 97.98,
+        "meanUs": 0.98,
+        "maxSampleMs": 0.116,
+        "timed": 100000
+      },
+      {
+        "label": "project insert into dispatch VALUES …",
+        "calls": 1912,
+        "rows": 100000,
+        "ms": 32.633,
+        "meanUs": 17.068,
+        "maxSampleMs": 0.13,
+        "timed": 1912
+      },
+      {
+        "label": "project insert into terminal VALUES …",
+        "calls": 1912,
+        "rows": 100000,
+        "ms": 28.76,
+        "meanUs": 15.042,
+        "maxSampleMs": 0.99,
+        "timed": 1912
+      },
+      {
+        "label": "apply update inbox set status='READY' where status in ('PROCESSING','RETRY') and lease<=?",
+        "calls": 2123,
+        "rows": 0,
+        "ms": 27.818,
+        "meanUs": 13.103,
+        "maxSampleMs": 0.247,
+        "timed": 2123
+      },
+      {
+        "label": "idle select count(*) n from terminal",
+        "calls": 98,
+        "rows": 98,
+        "ms": 11.912,
+        "meanUs": 121.554,
+        "maxSampleMs": 1.536,
+        "timed": 98
+      },
+      {
+        "label": "checkpoint select * from checkpoint where g=? and epoch=?",
+        "calls": 2000,
+        "rows": 2000,
+        "ms": 11.199,
+        "meanUs": 5.6,
+        "maxSampleMs": 0.038,
+        "timed": 2000
+      },
+      {
+        "label": "receiveTx BEGIN IMMEDIATE",
+        "calls": 1979,
+        "rows": 0,
+        "ms": 11.108,
+        "meanUs": 5.613,
+        "maxSampleMs": 0.036,
+        "timed": 1979
+      },
+      {
+        "label": "checkpoint insert into checkpoint VALUES …",
+        "calls": 2000,
+        "rows": 2000,
+        "ms": 11.007,
+        "meanUs": 5.504,
+        "maxSampleMs": 0.109,
+        "timed": 2000
+      },
+      {
+        "label": "apply BEGIN IMMEDIATE",
+        "calls": 2123,
+        "rows": 0,
+        "ms": 11.002,
+        "meanUs": 5.182,
+        "maxSampleMs": 0.075,
+        "timed": 2123
+      },
+      {
+        "label": "checkpoint delete from gap where g=? and epoch=? and seq<=?",
+        "calls": 2000,
+        "rows": 1967,
+        "ms": 7.857,
+        "meanUs": 3.929,
+        "maxSampleMs": 0.061,
+        "timed": 2000
+      },
+      {
+        "label": "apply update counters set n=n+? where name='applied'",
+        "calls": 2123,
+        "rows": 2123,
+        "ms": 7.425,
+        "meanUs": 3.498,
+        "maxSampleMs": 0.067,
+        "timed": 2123
+      },
+      {
+        "label": "accept update counters set n=n+? where name='received'",
+        "calls": 1979,
+        "rows": 1979,
+        "ms": 6.112,
+        "meanUs": 3.088,
+        "maxSampleMs": 0.039,
+        "timed": 1979
+      },
+      {
+        "label": "checkpoint update checkpoint set received=?,done=? where g=? and epoch=?",
+        "calls": 2000,
+        "rows": 2000,
+        "ms": 5.743,
+        "meanUs": 2.871,
+        "maxSampleMs": 0.226,
+        "timed": 2000
+      },
+      {
+        "label": "checkpoint insert or ignore into gap VALUES …",
+        "calls": 1967,
+        "rows": 1967,
+        "ms": 4.985,
+        "meanUs": 2.534,
+        "maxSampleMs": 0.05,
+        "timed": 1967
+      },
+      {
+        "label": "archive BEGIN IMMEDIATE",
+        "calls": 441,
+        "rows": 0,
+        "ms": 4.919,
+        "meanUs": 11.155,
+        "maxSampleMs": 0.159,
+        "timed": 441
+      },
+      {
+        "label": "receiveTx select seq,tries from gap where g=? and epoch=? and next<=? and tries<=5 order by seq limit 1",
+        "calls": 1967,
+        "rows": 0,
+        "ms": 3.853,
+        "meanUs": 1.959,
+        "maxSampleMs": 0.023,
+        "timed": 1967
+      },
+      {
+        "label": "checkpoint select 1 from inbox where g=? and epoch=? and seq=?",
+        "calls": 1967,
+        "rows": 0,
+        "ms": 2.919,
+        "meanUs": 1.484,
+        "maxSampleMs": 0.024,
+        "timed": 1967
+      },
+      {
+        "label": "project update relation set end=? where child=?",
+        "calls": 400,
+        "rows": 400,
+        "ms": 1.434,
+        "meanUs": 3.585,
+        "maxSampleMs": 0.019,
+        "timed": 400
+      },
+      {
+        "label": "checkpoint select epoch from auth where g=?",
+        "calls": 2000,
+        "rows": 0,
+        "ms": 0.799,
+        "meanUs": 0.4,
+        "maxSampleMs": 0.015,
+        "timed": 2000
+      },
+      {
+        "label": "project insert into replacement VALUES …",
+        "calls": 175,
+        "rows": 400,
+        "ms": 0.675,
+        "meanUs": 3.855,
+        "maxSampleMs": 0.01,
+        "timed": 175
+      },
+      {
+        "label": "idle select 1 from inbox where status='READY' limit 1 offset 1023",
+        "calls": 98,
+        "rows": 0,
+        "ms": 0.561,
+        "meanUs": 5.729,
+        "maxSampleMs": 0.016,
+        "timed": 98
+      },
+      {
+        "label": "idle select count(*) n from issue",
+        "calls": 98,
+        "rows": 98,
+        "ms": 0.321,
+        "meanUs": 3.276,
+        "maxSampleMs": 0.011,
+        "timed": 98
+      },
+      {
+        "label": "idle COMMIT",
+        "calls": 6,
+        "rows": 0,
+        "ms": 0.092,
+        "meanUs": 15.367,
+        "maxSampleMs": 0.019,
+        "timed": 6
+      },
+      {
+        "label": "idle update inbox set status='READY' where status in ('PROCESSING','RETRY') and lease<=?",
+        "calls": 6,
+        "rows": 0,
+        "ms": 0.072,
+        "meanUs": 12.033,
+        "maxSampleMs": 0.016,
+        "timed": 6
+      },
+      {
+        "label": "idle select 1 from inbox where status='READY' limit 1",
+        "calls": 10,
+        "rows": 4,
+        "ms": 0.049,
+        "meanUs": 4.92,
+        "maxSampleMs": 0.007,
+        "timed": 10
+      },
+      {
+        "label": "idle BEGIN IMMEDIATE",
+        "calls": 6,
+        "rows": 0,
+        "ms": 0.035,
+        "meanUs": 5.85,
+        "maxSampleMs": 0.009,
+        "timed": 6
+      }
+    ],
+    "series": [
+      {
+        "ms": 508,
+        "pending": 1010,
+        "queued": 654,
+        "readyAgeMs": 86,
+        "writerCpuMs": 312,
+        "rss": 119312384,
+        "heap": 11885920,
+        "wal": 5112952
+      },
+      {
+        "ms": 1021,
+        "pending": 1088,
+        "queued": 768,
+        "readyAgeMs": 97,
+        "writerCpuMs": 780,
+        "rss": 160366592,
+        "heap": 17346464,
+        "wal": 5174752
+      },
+      {
+        "ms": 1524,
+        "pending": 1088,
+        "queued": 512,
+        "readyAgeMs": 58,
+        "writerCpuMs": 1187,
+        "rss": 179916800,
+        "heap": 16659096,
+        "wal": 5483752
+      },
+      {
+        "ms": 2028,
+        "pending": 1088,
+        "queued": 768,
+        "readyAgeMs": 238,
+        "writerCpuMs": 1625,
+        "rss": 196710400,
+        "heap": 32446664,
+        "wal": 5483752
+      },
+      {
+        "ms": 2555,
+        "pending": 1088,
+        "queued": 1024,
+        "readyAgeMs": 42,
+        "writerCpuMs": 2124,
+        "rss": 247107584,
+        "heap": 19473976,
+        "wal": 5483752
+      },
+      {
+        "ms": 3074,
+        "pending": 1119,
+        "queued": 768,
+        "readyAgeMs": 5,
+        "writerCpuMs": 2562,
+        "rss": 257372160,
+        "heap": 28950576,
+        "wal": 5483752
+      },
+      {
+        "ms": 3587,
+        "pending": 1119,
+        "queued": 768,
+        "readyAgeMs": 5,
+        "writerCpuMs": 3015,
+        "rss": 273403904,
+        "heap": 32548352,
+        "wal": 6151192
+      },
+      {
+        "ms": 4088,
+        "pending": 1119,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 3405,
+        "rss": 289456128,
+        "heap": 42150720,
+        "wal": 6151192
+      },
+      {
+        "ms": 4595,
+        "pending": 1119,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 3890,
+        "rss": 298819584,
+        "heap": 22822816,
+        "wal": 6151192
+      },
+      {
+        "ms": 5099,
+        "pending": 1375,
+        "queued": 768,
+        "readyAgeMs": 20,
+        "writerCpuMs": 4343,
+        "rss": 332185600,
+        "heap": 22966256,
+        "wal": 6151192
+      },
+      {
+        "ms": 5609,
+        "pending": 1631,
+        "queued": 768,
+        "readyAgeMs": 38,
+        "writerCpuMs": 4812,
+        "rss": 342315008,
+        "heap": 26580056,
+        "wal": 6151192
+      },
+      {
+        "ms": 6124,
+        "pending": 1631,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 5265,
+        "rss": 356913152,
+        "heap": 24870960,
+        "wal": 6151192
+      },
+      {
+        "ms": 6646,
+        "pending": 1887,
+        "queued": 768,
+        "readyAgeMs": 37,
+        "writerCpuMs": 5765,
+        "rss": 380760064,
+        "heap": 25791304,
+        "wal": 6151192
+      },
+      {
+        "ms": 7176,
+        "pending": 1887,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 6218,
+        "rss": 392323072,
+        "heap": 20138672,
+        "wal": 6151192
+      },
+      {
+        "ms": 7731,
+        "pending": 2143,
+        "queued": 768,
+        "readyAgeMs": 50,
+        "writerCpuMs": 6703,
+        "rss": 419573760,
+        "heap": 22763232,
+        "wal": 6151192
+      },
+      {
+        "ms": 8252,
+        "pending": 2143,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 7187,
+        "rss": 448782336,
+        "heap": 18467704,
+        "wal": 6151192
+      },
+      {
+        "ms": 8760,
+        "pending": 2399,
+        "queued": 1024,
+        "readyAgeMs": 40,
+        "writerCpuMs": 7609,
+        "rss": 432545792,
+        "heap": 70959544,
+        "wal": 6151192
+      },
+      {
+        "ms": 9265,
+        "pending": 2399,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 8046,
+        "rss": 438235136,
+        "heap": 67419848,
+        "wal": 6151192
+      },
+      {
+        "ms": 9786,
+        "pending": 2655,
+        "queued": 768,
+        "readyAgeMs": 25,
+        "writerCpuMs": 8499,
+        "rss": 439169024,
+        "heap": 14474912,
+        "wal": 6151192
+      },
+      {
+        "ms": 10324,
+        "pending": 2655,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 8984,
+        "rss": 448737280,
+        "heap": 23494904,
+        "wal": 6163552
+      },
+      {
+        "ms": 10832,
+        "pending": 2911,
+        "queued": 1024,
+        "readyAgeMs": 21,
+        "writerCpuMs": 9453,
+        "rss": 477511680,
+        "heap": 27403344,
+        "wal": 6163552
+      },
+      {
+        "ms": 11353,
+        "pending": 2911,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 9937,
+        "rss": 474238976,
+        "heap": 25805872,
+        "wal": 6163552
+      },
+      {
+        "ms": 11875,
+        "pending": 3167,
+        "queued": 768,
+        "readyAgeMs": 39,
+        "writerCpuMs": 10406,
+        "rss": 485445632,
+        "heap": 27326360,
+        "wal": 6163552
+      },
+      {
+        "ms": 12385,
+        "pending": 3167,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 10843,
+        "rss": 506449920,
+        "heap": 20074056,
+        "wal": 6163552
+      },
+      {
+        "ms": 12887,
+        "pending": 3167,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 11296,
+        "rss": 487546880,
+        "heap": 20949376,
+        "wal": 6163552
+      },
+      {
+        "ms": 13398,
+        "pending": 3423,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 11734,
+        "rss": 499716096,
+        "heap": 18728408,
+        "wal": 6163552
+      },
+      {
+        "ms": 13913,
+        "pending": 3423,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 12156,
+        "rss": 507957248,
+        "heap": 20485976,
+        "wal": 6163552
+      },
+      {
+        "ms": 14451,
+        "pending": 3679,
+        "queued": 768,
+        "readyAgeMs": 37,
+        "writerCpuMs": 12640,
+        "rss": 516722688,
+        "heap": 20440680,
+        "wal": 6163552
+      },
+      {
+        "ms": 14955,
+        "pending": 3679,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 13094,
+        "rss": 496177152,
+        "heap": 15212632,
+        "wal": 6307752
+      },
+      {
+        "ms": 15466,
+        "pending": 3935,
+        "queued": 768,
+        "readyAgeMs": 14,
+        "writerCpuMs": 13546,
+        "rss": 507658240,
+        "heap": 20999064,
+        "wal": 6456072
+      },
+      {
+        "ms": 15980,
+        "pending": 3935,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 13984,
+        "rss": 518942720,
+        "heap": 19187144,
+        "wal": 6456072
+      },
+      {
+        "ms": 16498,
+        "pending": 3935,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 14452,
+        "rss": 505462784,
+        "heap": 20978664,
+        "wal": 6456072
+      },
+      {
+        "ms": 17010,
+        "pending": 4191,
+        "queued": 768,
+        "readyAgeMs": 42,
+        "writerCpuMs": 14906,
+        "rss": 515915776,
+        "heap": 20540392,
+        "wal": 6456072
+      },
+      {
+        "ms": 17513,
+        "pending": 4191,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 15390,
+        "rss": 525570048,
+        "heap": 19209800,
+        "wal": 6456072
+      },
+      {
+        "ms": 18020,
+        "pending": 4447,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 15827,
+        "rss": 515047424,
+        "heap": 19363648,
+        "wal": 6456072
+      },
+      {
+        "ms": 18544,
+        "pending": 4703,
+        "queued": 768,
+        "readyAgeMs": 29,
+        "writerCpuMs": 16281,
+        "rss": 505606144,
+        "heap": 18619768,
+        "wal": 6456072
+      },
+      {
+        "ms": 19053,
+        "pending": 4703,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 16718,
+        "rss": 514588672,
+        "heap": 19866920,
+        "wal": 6456072
+      },
+      {
+        "ms": 19565,
+        "pending": 4959,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 17140,
+        "rss": 522190848,
+        "heap": 72014792,
+        "wal": 6456072
+      },
+      {
+        "ms": 20082,
+        "pending": 5215,
+        "queued": 768,
+        "readyAgeMs": 19,
+        "writerCpuMs": 17546,
+        "rss": 511033344,
+        "heap": 70718256,
+        "wal": 6456072
+      },
+      {
+        "ms": 20592,
+        "pending": 5215,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 17984,
+        "rss": 521838592,
+        "heap": 61440608,
+        "wal": 6456072
+      },
+      {
+        "ms": 21097,
+        "pending": 5215,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 18452,
+        "rss": 532525056,
+        "heap": 56026736,
+        "wal": 6456072
+      },
+      {
+        "ms": 21613,
+        "pending": 5471,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 18859,
+        "rss": 540368896,
+        "heap": 55725000,
+        "wal": 6456072
+      },
+      {
+        "ms": 22130,
+        "pending": 5727,
+        "queued": 768,
+        "readyAgeMs": 40,
+        "writerCpuMs": 19265,
+        "rss": 511766528,
+        "heap": 54516584,
+        "wal": 6456072
+      },
+      {
+        "ms": 22657,
+        "pending": 5727,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 19687,
+        "rss": 522850304,
+        "heap": 54668672,
+        "wal": 6456072
+      },
+      {
+        "ms": 23197,
+        "pending": 5983,
+        "queued": 768,
+        "readyAgeMs": 48,
+        "writerCpuMs": 20155,
+        "rss": 530944000,
+        "heap": 61035400,
+        "wal": 6456072
+      },
+      {
+        "ms": 23702,
+        "pending": 5983,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 20578,
+        "rss": 519884800,
+        "heap": 59814656,
+        "wal": 6456072
+      },
+      {
+        "ms": 24227,
+        "pending": 6239,
+        "queued": 1024,
+        "readyAgeMs": 23,
+        "writerCpuMs": 21015,
+        "rss": 530694144,
+        "heap": 58561024,
+        "wal": 6456072
+      },
+      {
+        "ms": 24734,
+        "pending": 6239,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 21453,
+        "rss": 539508736,
+        "heap": 59059408,
+        "wal": 6456072
+      },
+      {
+        "ms": 25630,
+        "pending": 6239,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 22280,
+        "rss": 502771712,
+        "heap": 44680248,
+        "wal": 6456072
+      },
+      {
+        "ms": 26143,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 17,
+        "writerCpuMs": 22687,
+        "rss": 512950272,
+        "heap": 37699720,
+        "wal": 6456072
+      },
+      {
+        "ms": 26651,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 16,
+        "writerCpuMs": 23109,
+        "rss": 521994240,
+        "heap": 39909296,
+        "wal": 6456072
+      },
+      {
+        "ms": 27166,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 27,
+        "writerCpuMs": 23577,
+        "rss": 533737472,
+        "heap": 46321736,
+        "wal": 6456072
+      },
+      {
+        "ms": 27685,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 24030,
+        "rss": 523513856,
+        "heap": 50209616,
+        "wal": 6456072
+      },
+      {
+        "ms": 28203,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 24531,
+        "rss": 534388736,
+        "heap": 10883432,
+        "wal": 6456072
+      },
+      {
+        "ms": 28729,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 17,
+        "writerCpuMs": 24952,
+        "rss": 544178176,
+        "heap": 21927104,
+        "wal": 6456072
+      },
+      {
+        "ms": 29229,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 25343,
+        "rss": 518979584,
+        "heap": 32257544,
+        "wal": 6456072
+      },
+      {
+        "ms": 29748,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 30,
+        "writerCpuMs": 25827,
+        "rss": 528719872,
+        "heap": 41262728,
+        "wal": 6456072
+      },
+      {
+        "ms": 30701,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 26656,
+        "rss": 536252416,
+        "heap": 33464136,
+        "wal": 6456072
+      },
+      {
+        "ms": 31222,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 23,
+        "writerCpuMs": 27078,
+        "rss": 517808128,
+        "heap": 40432720,
+        "wal": 6456072
+      },
+      {
+        "ms": 31728,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 35,
+        "writerCpuMs": 27546,
+        "rss": 527630336,
+        "heap": 46604168,
+        "wal": 6456072
+      },
+      {
+        "ms": 32230,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 28000,
+        "rss": 538071040,
+        "heap": 50319400,
+        "wal": 6456072
+      },
+      {
+        "ms": 32744,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 28421,
+        "rss": 526868480,
+        "heap": 56908352,
+        "wal": 6456072
+      },
+      {
+        "ms": 33260,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 21,
+        "writerCpuMs": 28859,
+        "rss": 538697728,
+        "heap": 14774496,
+        "wal": 6456072
+      },
+      {
+        "ms": 33766,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 17,
+        "writerCpuMs": 29265,
+        "rss": 546852864,
+        "heap": 21572088,
+        "wal": 6456072
+      },
+      {
+        "ms": 34266,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 29733,
+        "rss": 518803456,
+        "heap": 28091832,
+        "wal": 6456072
+      },
+      {
+        "ms": 34778,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 30218,
+        "rss": 527872000,
+        "heap": 34094768,
+        "wal": 6456072
+      },
+      {
+        "ms": 35827,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 31187,
+        "rss": 535281664,
+        "heap": 22497712,
+        "wal": 6456072
+      },
+      {
+        "ms": 36333,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 20,
+        "writerCpuMs": 31687,
+        "rss": 523227136,
+        "heap": 26853688,
+        "wal": 6456072
+      },
+      {
+        "ms": 36850,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 32156,
+        "rss": 534650880,
+        "heap": 35129504,
+        "wal": 6456072
+      },
+      {
+        "ms": 37366,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 37,
+        "writerCpuMs": 32609,
+        "rss": 545751040,
+        "heap": 47114056,
+        "wal": 6456072
+      },
+      {
+        "ms": 37886,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 33031,
+        "rss": 513777664,
+        "heap": 57057256,
+        "wal": 6456072
+      },
+      {
+        "ms": 38408,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 40,
+        "writerCpuMs": 33515,
+        "rss": 527650816,
+        "heap": 13991208,
+        "wal": 6456072
+      },
+      {
+        "ms": 38929,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 33921,
+        "rss": 537997312,
+        "heap": 24425000,
+        "wal": 6456072
+      },
+      {
+        "ms": 39451,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 29,
+        "writerCpuMs": 34406,
+        "rss": 519524352,
+        "heap": 32447368,
+        "wal": 6456072
+      },
+      {
+        "ms": 39953,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 28,
+        "writerCpuMs": 34827,
+        "rss": 529104896,
+        "heap": 38007656,
+        "wal": 6456072
+      },
+      {
+        "ms": 40906,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 56,
+        "writerCpuMs": 35703,
+        "rss": 532676608,
+        "heap": 62548560,
+        "wal": 6456072
+      },
+      {
+        "ms": 41410,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 17,
+        "writerCpuMs": 36093,
+        "rss": 540938240,
+        "heap": 66542904,
+        "wal": 6456072
+      },
+      {
+        "ms": 41935,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 36577,
+        "rss": 531111936,
+        "heap": 19328920,
+        "wal": 6456072
+      },
+      {
+        "ms": 42447,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 14,
+        "writerCpuMs": 37031,
+        "rss": 544276480,
+        "heap": 30473704,
+        "wal": 6456072
+      },
+      {
+        "ms": 42954,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 37515,
+        "rss": 510935040,
+        "heap": 36732224,
+        "wal": 6456072
+      },
+      {
+        "ms": 43457,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 28,
+        "writerCpuMs": 37905,
+        "rss": 524271616,
+        "heap": 44567536,
+        "wal": 6456072
+      },
+      {
+        "ms": 43986,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 38312,
+        "rss": 534306816,
+        "heap": 56639784,
+        "wal": 6662072
+      },
+      {
+        "ms": 44494,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 31,
+        "writerCpuMs": 38749,
+        "rss": 546344960,
+        "heap": 65653760,
+        "wal": 6662072
+      },
+      {
+        "ms": 45021,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 39249,
+        "rss": 534663168,
+        "heap": 21068552,
+        "wal": 6662072
+      },
+      {
+        "ms": 46006,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 40203,
+        "rss": 537702400,
+        "heap": 37496304,
+        "wal": 6662072
+      },
+      {
+        "ms": 46514,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 21,
+        "writerCpuMs": 40655,
+        "rss": 546496512,
+        "heap": 45600872,
+        "wal": 6662072
+      },
+      {
+        "ms": 47020,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 41046,
+        "rss": 516399104,
+        "heap": 56513448,
+        "wal": 6662072
+      },
+      {
+        "ms": 47538,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 21,
+        "writerCpuMs": 41500,
+        "rss": 529444864,
+        "heap": 65742640,
+        "wal": 6662072
+      },
+      {
+        "ms": 48047,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 41921,
+        "rss": 536903680,
+        "heap": 17981432,
+        "wal": 6662072
+      },
+      {
+        "ms": 48546,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 0,
+        "writerCpuMs": 42312,
+        "rss": 516718592,
+        "heap": 24710312,
+        "wal": 6662072
+      },
+      {
+        "ms": 49049,
+        "pending": 6495,
+        "queued": 768,
+        "readyAgeMs": 30,
+        "writerCpuMs": 42765,
+        "rss": 529256448,
+        "heap": 36936944,
+        "wal": 6662072
+      },
+      {
+        "ms": 49552,
+        "pending": 6495,
+        "queued": 1024,
+        "readyAgeMs": 0,
+        "writerCpuMs": 43187,
+        "rss": 537550848,
+        "heap": 43321368,
+        "wal": 6662072
+      },
+      {
+        "ms": 50053,
+        "pending": 6495,
+        "queued": 612,
+        "readyAgeMs": 0,
+        "writerCpuMs": 43609,
+        "rss": 515497984,
+        "heap": 48318216,
+        "wal": 6662072
+      },
+      {
+        "ms": 50552,
+        "pending": 6495,
+        "queued": 256,
+        "readyAgeMs": 0,
+        "writerCpuMs": 44046,
+        "rss": 523243520,
+        "heap": 43889528,
+        "wal": 6662072
+      },
+      {
+        "ms": 51093,
+        "pending": 4420,
+        "queued": 0,
+        "readyAgeMs": 0,
+        "writerCpuMs": 44468,
+        "rss": 529387520,
+        "heap": 38477088,
+        "wal": 6662072
+      },
+      {
+        "ms": 51624,
+        "pending": 2116,
+        "queued": 0,
+        "readyAgeMs": 21,
+        "writerCpuMs": 44874,
+        "rss": 534773760,
+        "heap": 59861672,
+        "wal": 6662072
+      },
+      {
+        "ms": 52159,
+        "pending": 0,
+        "queued": 0,
+        "readyAgeMs": 0,
+        "writerCpuMs": 45234,
+        "rss": 538116096,
+        "heap": 45458520,
+        "wal": 6662072
+      },
+      {
+        "ms": 52689,
+        "pending": 0,
+        "queued": 0,
+        "readyAgeMs": 0,
+        "writerCpuMs": 45312,
+        "rss": 538116096,
+        "heap": 46540384,
+        "wal": 6662072
+      }
+    ],
+    "plans": [
+      {
+        "sql": "select n from counters where name=?",
+        "plan": [
+          "SEARCH counters USING INDEX sqlite_autoindex_counters_1 (name=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set status='READY' where status in ('PROCESSING','RETRY') and lease<=?",
+        "plan": [
+          "SEARCH inbox USING INDEX expired (lease<?)"
+        ]
+      },
+      {
+        "sql": "select id from inbox where status='READY' order by received,id limit ?",
+        "plan": [
+          "SCAN inbox USING COVERING INDEX ready"
+        ]
+      },
+      {
+        "sql": "update counters set n=n+? where name='applied'",
+        "plan": [
+          "SEARCH counters USING INDEX sqlite_autoindex_counters_1 (name=?)"
+        ]
+      },
+      {
+        "sql": "update counters set n=n+? where name='received'",
+        "plan": [
+          "SEARCH counters USING INDEX sqlite_autoindex_counters_1 (name=?)"
+        ]
+      },
+      {
+        "sql": "select epoch from auth where g=?",
+        "plan": [
+          "SEARCH auth USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select * from checkpoint where g=? and epoch=?",
+        "plan": [
+          "SEARCH checkpoint USING INDEX sqlite_autoindex_checkpoint_1 (g=? AND epoch=?)"
+        ]
+      },
+      {
+        "sql": "select seq from inbox where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "plan": [
+          "SEARCH inbox USING COVERING INDEX sqlite_autoindex_inbox_2 (g=? AND epoch=? AND seq>? AND seq<?)"
+        ]
+      },
+      {
+        "sql": "select seq from applied where g=? and epoch=? and seq>? and seq<=? order by seq limit 8192",
+        "plan": [
+          "SEARCH applied USING COVERING INDEX sqlite_autoindex_applied_2 (g=? AND epoch=? AND seq>? AND seq<?)"
+        ]
+      },
+      {
+        "sql": "update checkpoint set received=?,done=? where g=? and epoch=?",
+        "plan": [
+          "SEARCH checkpoint USING INDEX sqlite_autoindex_checkpoint_1 (g=? AND epoch=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set body=null where id in (select id from inbox where status='COMPLETED' and body is not null and finished<=? and exists(select 1 from applied a where a.id=inbox.id and a.hash=inbox.hash) order by finished,id limit ?)",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)",
+          "LIST SUBQUERY 2",
+          "SEARCH inbox USING INDEX retire (finished<?)",
+          "SEARCH a EXISTS USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select hash from inbox where id=? union all select hash from applied where id=? limit 1",
+        "plan": [
+          "COMPOUND QUERY",
+          "LEFT-MOST SUBQUERY",
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)",
+          "UNION ALL",
+          "SEARCH applied USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from applied where (entity=? and v=?) or (g=? and epoch=? and seq=?)",
+        "plan": [
+          "MULTI-INDEX OR",
+          "INDEX 1",
+          "SEARCH applied USING INDEX sqlite_autoindex_applied_1 (entity=? AND v=?)",
+          "INDEX 2",
+          "SEARCH applied USING INDEX sqlite_autoindex_applied_2 (g=? AND epoch=? AND seq=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set status='READY' where id=? and status='WAITING' and leftN=0\n and v=coalesce((select v from progress where entity=inbox.entity),0)+1",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH progress USING INDEX sqlite_autoindex_progress_1 (entity=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from inbox where g=? and epoch=? and seq=?",
+        "plan": [
+          "SEARCH inbox USING COVERING INDEX sqlite_autoindex_inbox_2 (g=? AND epoch=? AND seq=?)"
+        ]
+      },
+      {
+        "sql": "select seq,tries from gap where g=? and epoch=? and next<=? and tries<=5 order by seq limit 1",
+        "plan": [
+          "SEARCH gap USING INDEX sqlite_autoindex_gap_1 (g=? AND epoch=?)"
+        ]
+      },
+      {
+        "sql": "select * from inbox where id=?",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select v,last from progress where entity=?",
+        "plan": [
+          "SEARCH progress USING INDEX sqlite_autoindex_progress_1 (entity=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set status='COMPLETED',finished=?,reason=null where id=?",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "update dep set ok=1 where parent=? and ok=0 returning child",
+        "plan": [
+          "SEARCH dep USING INDEX reverseDep (parent=?)"
+        ]
+      },
+      {
+        "sql": "select id from inbox where entity=? and v=?",
+        "plan": [
+          "SEARCH inbox USING COVERING INDEX sqlite_autoindex_inbox_1 (entity=? AND v=?)"
+        ]
+      },
+      {
+        "sql": "select * from inbox where entity=? and v=? and status='READY'",
+        "plan": [
+          "SEARCH inbox USING INDEX sqlite_autoindex_inbox_1 (entity=? AND v=?)"
+        ]
+      },
+      {
+        "sql": "update inbox set leftN=? where id=?",
+        "plan": [
+          "SEARCH inbox USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select count(*) n from dep where child=? and ok=0",
+        "plan": [
+          "SEARCH dep USING PRIMARY KEY (child=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from inbox where status='READY' limit 1 offset 1023",
+        "plan": [
+          "SCAN inbox USING COVERING INDEX ready"
+        ]
+      },
+      {
+        "sql": "select count(*) n from terminal",
+        "plan": [
+          "SCAN terminal"
+        ]
+      },
+      {
+        "sql": "select count(*) n from issue",
+        "plan": [
+          "SCAN issue"
+        ]
+      },
+      {
+        "sql": "update relation set end=? where child=?",
+        "plan": [
+          "SEARCH relation USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      },
+      {
+        "sql": "select 1 from inbox where status='READY' limit 1",
+        "plan": [
+          "SCAN inbox USING COVERING INDEX ready"
+        ]
+      },
+      {
+        "sql": "select count(*) n from inbox where status='WAITING'",
+        "plan": [
+          "SCAN inbox"
+        ]
+      }
+    ]
+  }
+]

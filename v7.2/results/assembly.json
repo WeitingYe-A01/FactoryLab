@@ -1,0 +1,4169 @@
+[
+  {
+    "run": "f27dd9ee-8c48-4c05-bfe8-f524521d0915",
+    "profile": "A",
+    "peakPending": 2853,
+    "n": 10000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 30232,
+    "feedMs": 2501,
+    "productionMs": 3609,
+    "syncMs": 7753,
+    "load": {
+      "rps": 3998,
+      "ackRate": 3920,
+      "peak": 120,
+      "p95": 13.14,
+      "p99": 21.16
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 14054,
+      "late": 26026,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 97,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 117.57,
+        "closureMs": 45.7,
+        "redisBuildMs": 111.09,
+        "redisMs": 92.61,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 0,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "stages": {
+        "apply": {
+          "ms": 2613.6458000000016,
+          "count": 233,
+          "max": 25.304599999999937
+        },
+        "accept": {
+          "ms": 1169.0702000000017,
+          "count": 313,
+          "max": 17.07880000000023
+        },
+        "checkpoint": {
+          "ms": 360.0569000000042,
+          "count": 799,
+          "max": 2.964100000000144
+        }
+      },
+      "queued": 0,
+      "paused": false,
+      "duplicates": 0,
+      "issues": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      2365,
+      3617,
+      3835
+    ],
+    "receiptToAppliedMs": [
+      57,
+      1035,
+      1109
+    ]
+  },
+  {
+    "run": "bb4d8244-822b-4411-91af-0ff550fc39dc",
+    "profile": "B",
+    "peakPending": 2354,
+    "n": 10000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 29681,
+    "feedMs": 2500,
+    "productionMs": 3541,
+    "syncMs": 7639,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3920,
+      "peak": 83,
+      "p95": 11.26,
+      "p99": 14.16
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 11549,
+      "late": 28531,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 119,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 120.79,
+        "closureMs": 48.77,
+        "redisBuildMs": 93.49,
+        "redisMs": 88.73,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 0,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 2743.8975999999993,
+          "count": 230,
+          "max": 24.746999999999844
+        },
+        "accept": {
+          "ms": 1162.766600000004,
+          "count": 314,
+          "max": 16.85109999999986
+        },
+        "checkpoint": {
+          "ms": 395.7894999999964,
+          "count": 803,
+          "max": 17.921800000000076
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 256,
+      "compacted": 0,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": null,
+      "verifyMs": 253.94429999999795,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      2358,
+      3725,
+      3982
+    ],
+    "receiptToAppliedMs": [
+      60,
+      881,
+      986
+    ]
+  },
+  {
+    "run": "85266be4-f21c-45e5-98f0-419010805de5",
+    "profile": "C",
+    "peakPending": 2564,
+    "n": 10000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 28998,
+    "feedMs": 2502,
+    "productionMs": 3541,
+    "syncMs": 7109,
+    "load": {
+      "rps": 3997,
+      "ackRate": 3918,
+      "peak": 136,
+      "p95": 12.03,
+      "p99": 20.93
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 20040,
+      "late": 20040,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 115,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 115.15,
+        "closureMs": 45.75,
+        "redisBuildMs": 92.83,
+        "redisMs": 86.83,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 0,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 2906.1752000000015,
+          "count": 711,
+          "max": 19.836100000000442
+        },
+        "accept": {
+          "ms": 1187.7847000000013,
+          "count": 310,
+          "max": 15.466899999999896
+        },
+        "checkpoint": {
+          "ms": 365.5919999999905,
+          "count": 827,
+          "max": 16.333200000000033
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 64,
+      "compacted": 0,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": null,
+      "verifyMs": 262.79729999999824,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      2139,
+      3399,
+      3625
+    ],
+    "receiptToAppliedMs": [
+      17,
+      927,
+      1026
+    ]
+  },
+  {
+    "run": "3c97526d-8c02-41dd-8fb5-5c4eca5b6f94",
+    "profile": "D",
+    "peakPending": 2436,
+    "n": 10000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 27393,
+    "feedMs": 2502,
+    "productionMs": 3530,
+    "syncMs": 7116,
+    "load": {
+      "rps": 3997,
+      "ackRate": 3918,
+      "peak": 144,
+      "p95": 12.6,
+      "p99": 21.4
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 19992,
+      "late": 20088,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 97,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 121.07,
+        "closureMs": 47.81,
+        "redisBuildMs": 111.58,
+        "redisMs": 90.6,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 0,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 2627.4325,
+          "count": 766,
+          "max": 18.487999999999374
+        },
+        "accept": {
+          "ms": 1162.060799999999,
+          "count": 328,
+          "max": 14.63779999999997
+        },
+        "checkpoint": {
+          "ms": 439.76130000000455,
+          "count": 827,
+          "max": 18.226200000000063
+        },
+        "project": {
+          "ms": 328.31549999999845,
+          "count": 477,
+          "max": 2.5207000000000335
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 64,
+      "compacted": 0,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": null,
+      "verifyMs": 264.5453999999993,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      1952,
+      3190,
+      3413
+    ],
+    "receiptToAppliedMs": [
+      14,
+      780,
+      850
+    ]
+  },
+  {
+    "run": "f00ead64-cf12-4e26-b7db-c2bf6c15328c",
+    "profile": "E",
+    "samples": [
+      [
+        399,
+        0,
+        0,
+        0
+      ],
+      [
+        801,
+        2109,
+        1084,
+        4279
+      ],
+      [
+        1201,
+        5645,
+        1103,
+        10743
+      ],
+      [
+        1600,
+        8869,
+        1103,
+        17143
+      ],
+      [
+        2000,
+        10755,
+        1103,
+        17143
+      ],
+      [
+        2400,
+        12127,
+        1103,
+        23799
+      ],
+      [
+        2801,
+        15768,
+        1103,
+        30455
+      ],
+      [
+        3207,
+        11606,
+        1157,
+        37825
+      ],
+      [
+        3618,
+        4442,
+        1049,
+        45249
+      ],
+      [
+        4023,
+        4158,
+        1049,
+        45249
+      ],
+      [
+        4427,
+        0,
+        0,
+        50080
+      ],
+      [
+        4832,
+        0,
+        0,
+        50080
+      ]
+    ],
+    "peakPending": 1157,
+    "n": 10000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 15768,
+    "feedMs": 2502,
+    "productionMs": 3557,
+    "syncMs": 5079,
+    "load": {
+      "rps": 3997,
+      "ackRate": 3918,
+      "peak": 150,
+      "p95": 12.96,
+      "p99": 22.99
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 13469,
+      "late": 26611,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 105,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 118.39,
+        "closureMs": 47.45,
+        "redisBuildMs": 104.63,
+        "redisMs": 85.5,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 0,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 2331.374699999996,
+          "count": 333,
+          "max": 23.282500000000255
+        },
+        "accept": {
+          "ms": 1153.1280999999983,
+          "count": 215,
+          "max": 18.27669999999989
+        },
+        "checkpoint": {
+          "ms": 175.95250000000362,
+          "count": 231,
+          "max": 9.415099999999939
+        },
+        "project": {
+          "ms": 310.95599999999973,
+          "count": 240,
+          "max": 3.098100000000045
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 64,
+      "compacted": 0,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 226.0094000000019,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      690,
+      1215,
+      1275
+    ],
+    "receiptToAppliedMs": [
+      61,
+      238,
+      317
+    ]
+  },
+  {
+    "run": "be55f08d-e3c6-4b66-af34-95e53c54a556",
+    "profile": "F",
+    "samples": [
+      [
+        403,
+        0,
+        0,
+        0
+      ],
+      [
+        803,
+        3011,
+        1120,
+        3569
+      ],
+      [
+        1205,
+        6867,
+        1057,
+        9521
+      ],
+      [
+        1605,
+        10491,
+        1057,
+        15921
+      ],
+      [
+        2005,
+        12351,
+        1057,
+        15921
+      ],
+      [
+        2405,
+        13064,
+        1057,
+        22833
+      ],
+      [
+        2805,
+        16274,
+        1057,
+        29233
+      ],
+      [
+        3209,
+        13994,
+        1057,
+        35377
+      ],
+      [
+        3610,
+        7758,
+        1057,
+        42033
+      ],
+      [
+        4020,
+        3009,
+        1057,
+        42033
+      ],
+      [
+        4427,
+        1217,
+        909,
+        48210
+      ],
+      [
+        4831,
+        0,
+        0,
+        50080
+      ]
+    ],
+    "peakPending": 1120,
+    "n": 10000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 16274,
+    "feedMs": 2502,
+    "productionMs": 3522,
+    "syncMs": 5096,
+    "load": {
+      "rps": 3997,
+      "ackRate": 3917,
+      "peak": 160,
+      "p95": 12.3,
+      "p99": 26.95
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 13138,
+      "late": 26942,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 97,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 120.13,
+        "closureMs": 46.06,
+        "redisBuildMs": 94.89,
+        "redisMs": 99.47,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 27249,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 2350.8244999999984,
+          "count": 308,
+          "max": 29.517299999999977
+        },
+        "accept": {
+          "ms": 1236.4806999999992,
+          "count": 211,
+          "max": 19.547199999999975
+        },
+        "checkpoint": {
+          "ms": 167.65819999999863,
+          "count": 230,
+          "max": 9.739199999999983
+        },
+        "archive": {
+          "ms": 214.25309999999826,
+          "count": 46,
+          "max": 19.25540000000001
+        },
+        "project": {
+          "ms": 309.37690000000424,
+          "count": 232,
+          "max": 3.3070000000000164
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 64,
+      "compacted": 26225,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 239.4604000000004,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      786,
+      1330,
+      1405
+    ],
+    "receiptToAppliedMs": [
+      61,
+      231,
+      312
+    ]
+  },
+  {
+    "run": "b4b529af-8b1e-4bb6-8963-b0c1cd6bdcc8",
+    "profile": "G",
+    "samples": [
+      [
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        800,
+        2282,
+        1104,
+        4022
+      ],
+      [
+        1202,
+        6354,
+        1124,
+        9718
+      ],
+      [
+        1602,
+        10800,
+        1124,
+        15862
+      ],
+      [
+        2002,
+        13610,
+        1124,
+        15862
+      ],
+      [
+        2402,
+        14634,
+        1124,
+        22262
+      ],
+      [
+        2803,
+        18434,
+        1124,
+        28662
+      ],
+      [
+        3204,
+        15428,
+        1124,
+        35062
+      ],
+      [
+        3612,
+        8006,
+        1124,
+        41974
+      ],
+      [
+        4017,
+        5871,
+        1124,
+        41974
+      ],
+      [
+        4423,
+        1681,
+        1105,
+        48310
+      ],
+      [
+        4827,
+        0,
+        0,
+        50080
+      ]
+    ],
+    "peakPending": 1124,
+    "n": 10000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 18434,
+    "feedMs": 2502,
+    "productionMs": 3549,
+    "syncMs": 5108,
+    "load": {
+      "rps": 3997,
+      "ackRate": 3914,
+      "peak": 136,
+      "p95": 11.79,
+      "p99": 24.06
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 20040,
+      "late": 20040,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 101,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 119.87,
+        "closureMs": 47.11,
+        "redisBuildMs": 115.17,
+        "redisMs": 86.69,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 27830,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 2500.681400000001,
+          "count": 313,
+          "max": 35.52500000000009
+        },
+        "accept": {
+          "ms": 575.8703000000002,
+          "count": 214,
+          "max": 6.810899999999947
+        },
+        "checkpoint": {
+          "ms": 64.20630000000185,
+          "count": 231,
+          "max": 0.5843999999997322
+        },
+        "receiveTx": {
+          "ms": 1273.5401,
+          "count": 214,
+          "max": 18.470100000000002
+        },
+        "archive": {
+          "ms": 241.43310000000037,
+          "count": 46,
+          "max": 18.294799999999668
+        },
+        "project": {
+          "ms": 307.3611999999971,
+          "count": 235,
+          "max": 3.435699999999997
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 64,
+      "compacted": 26806,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 236.37859999999884,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      844,
+      1499,
+      1616
+    ],
+    "receiptToAppliedMs": [
+      78,
+      114,
+      182
+    ]
+  },
+  {
+    "run": "09797493-8860-44e9-87b6-9e2ed21abc9e",
+    "profile": "A",
+    "n": 100000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 100000,
+    "ack": 100000,
+    "errors": 0,
+    "peakBacklog": 315040,
+    "feedMs": 25002,
+    "productionMs": 27342,
+    "syncMs": 65926,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 128,
+      "p95": 12.25,
+      "p99": 15.73
+    },
+    "audit": {
+      "motors": 100000,
+      "rework": 400,
+      "history": 500800,
+      "inventory": 1100400,
+      "relations": 1000400,
+      "active": 1000000,
+      "early": 121300,
+      "late": 279500,
+      "devices": 0,
+      "received": 500800,
+      "applied": 500800,
+      "dependencies": 300000,
+      "distribution": {
+        "shipped": 2500,
+        "warehouse": 1000,
+        "wip": 500,
+        "removed": 400,
+        "scrap": 100,
+        "unused": 500
+      },
+      "recall": {
+        "current": 4000,
+        "removed": 400
+      },
+      "closureBuildMs": 1090,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 118.5,
+        "closureMs": 70.36,
+        "redisBuildMs": 93.27,
+        "redisMs": 89.01,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      }
+    ],
+    "issues": 0,
+    "compacted": 0,
+    "hub": {
+      "g": 6,
+      "done": 100000,
+      "received": 500800,
+      "applied": 500800,
+      "pending": 0,
+      "stages": {
+        "apply": {
+          "ms": 28059.9612999999,
+          "count": 2119,
+          "max": 35.370999999999185
+        },
+        "accept": {
+          "ms": 13600.731899999799,
+          "count": 2914,
+          "max": 23.947299999999814
+        },
+        "checkpoint": {
+          "ms": 3452.2355000001885,
+          "count": 7489,
+          "max": 14.493099999999686
+        }
+      },
+      "queued": 0,
+      "paused": false,
+      "duplicates": 0,
+      "issues": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      23882,
+      37555,
+      39112
+    ],
+    "receiptToAppliedMs": [
+      64,
+      8849,
+      9106
+    ]
+  },
+  {
+    "run": "4c7dde16-a629-4b70-b8b8-28f16e1de41e",
+    "profile": "A",
+    "downMs": 5558,
+    "upMs": 22017,
+    "peakPending": 12261,
+    "n": 100000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": true,
+    "sent": 100000,
+    "ack": 100000,
+    "errors": 0,
+    "peakBacklog": 431274,
+    "feedMs": 25002,
+    "productionMs": 27309,
+    "syncMs": 78562,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 768,
+      "p95": 35.32,
+      "p99": 63.79
+    },
+    "audit": {
+      "motors": 100000,
+      "rework": 400,
+      "history": 500800,
+      "inventory": 1100400,
+      "relations": 1000400,
+      "active": 1000000,
+      "early": 87450,
+      "late": 313350,
+      "devices": 0,
+      "received": 500800,
+      "applied": 500800,
+      "dependencies": 300000,
+      "distribution": {
+        "shipped": 2500,
+        "warehouse": 1000,
+        "wip": 500,
+        "removed": 400,
+        "scrap": 100,
+        "unused": 500
+      },
+      "recall": {
+        "current": 4000,
+        "removed": 400
+      },
+      "closureBuildMs": 1042,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 116.68,
+        "closureMs": 57.18,
+        "redisBuildMs": 93.01,
+        "redisMs": 92.77,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      }
+    ],
+    "issues": 0,
+    "compacted": 0,
+    "hub": {
+      "g": 6,
+      "done": 100000,
+      "received": 500800,
+      "applied": 500800,
+      "pending": 0,
+      "stages": {
+        "apply": {
+          "ms": 25374.515100000088,
+          "count": 1961,
+          "max": 31.976200000000972
+        },
+        "accept": {
+          "ms": 12372.18180000005,
+          "count": 2644,
+          "max": 21.469199999999546
+        },
+        "checkpoint": {
+          "ms": 2876.0924000000996,
+          "count": 6235,
+          "max": 14.049600000002101
+        }
+      },
+      "queued": 0,
+      "paused": false,
+      "duplicates": 0,
+      "issues": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      35812,
+      49691,
+      51264
+    ],
+    "receiptToAppliedMs": [
+      67,
+      4339,
+      19709
+    ]
+  },
+  {
+    "run": "bbf612c9-578e-40cb-a087-abc731755c2e",
+    "profile": "G",
+    "peakPending": 5609,
+    "n": 100000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": false,
+    "sent": 100000,
+    "ack": 100000,
+    "errors": 0,
+    "peakBacklog": 221700,
+    "feedMs": 25000,
+    "productionMs": 28335,
+    "syncMs": 49981,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 140,
+      "p95": 12.84,
+      "p99": 16.17
+    },
+    "audit": {
+      "motors": 100000,
+      "rework": 400,
+      "history": 500800,
+      "inventory": 1100400,
+      "relations": 1000400,
+      "active": 1000000,
+      "early": 60953,
+      "late": 339847,
+      "devices": 0,
+      "received": 500800,
+      "applied": 500800,
+      "dependencies": 300000,
+      "distribution": {
+        "shipped": 2500,
+        "warehouse": 1000,
+        "wip": 500,
+        "removed": 400,
+        "scrap": 100,
+        "unused": 500
+      },
+      "recall": {
+        "current": 4000,
+        "removed": 400
+      },
+      "closureBuildMs": 1092,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 116.29,
+        "closureMs": 53.07,
+        "redisBuildMs": 115.04,
+        "redisMs": 109.74,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      }
+    ],
+    "issues": 0,
+    "compacted": 414758,
+    "hub": {
+      "g": 6,
+      "done": 100000,
+      "received": 500800,
+      "applied": 500800,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 25887.53260000012,
+          "count": 2111,
+          "max": 36.719600000000355
+        },
+        "accept": {
+          "ms": 6108.878499999916,
+          "count": 1981,
+          "max": 8.605100000000675
+        },
+        "checkpoint": {
+          "ms": 633.709199999937,
+          "count": 2004,
+          "max": 1.9089999999996508
+        },
+        "receiveTx": {
+          "ms": 14596.647600000066,
+          "count": 1981,
+          "max": 29.293400000002293
+        },
+        "project": {
+          "ms": 3273.827699999953,
+          "count": 2002,
+          "max": 4.498700000000099
+        },
+        "archive": {
+          "ms": 4511.4266999999945,
+          "count": 421,
+          "max": 29.29500000000189
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 64,
+      "compacted": 411686,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 2195.374199999921,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      11512,
+      20751,
+      21770
+    ],
+    "receiptToAppliedMs": [
+      32,
+      2379,
+      3185
+    ]
+  },
+  {
+    "run": "5a4dfd77-c824-455f-a09e-c704dbc523f2",
+    "profile": "G",
+    "downMs": 6568,
+    "upMs": 23619,
+    "peakPending": 75459,
+    "n": 100000,
+    "state": "finished",
+    "rate": 4000,
+    "mode": "C",
+    "faults": true,
+    "sent": 100000,
+    "ack": 100000,
+    "errors": 0,
+    "peakBacklog": 395351,
+    "feedMs": 25000,
+    "productionMs": 28877,
+    "syncMs": 63541,
+    "load": {
+      "rps": 4000,
+      "ackRate": 3992,
+      "peak": 768,
+      "p95": 50.49,
+      "p99": 71.9
+    },
+    "audit": {
+      "motors": 100000,
+      "rework": 400,
+      "history": 500800,
+      "inventory": 1100400,
+      "relations": 1000400,
+      "active": 1000000,
+      "early": 54466,
+      "late": 346334,
+      "devices": 0,
+      "received": 500800,
+      "applied": 500800,
+      "dependencies": 300000,
+      "distribution": {
+        "shipped": 2500,
+        "warehouse": 1000,
+        "wip": 500,
+        "removed": 400,
+        "scrap": 100,
+        "unused": 500
+      },
+      "recall": {
+        "current": 4000,
+        "removed": 400
+      },
+      "closureBuildMs": 1061,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 118.95,
+        "closureMs": 55.4,
+        "redisBuildMs": 123.81,
+        "redisMs": 101.47,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      }
+    ],
+    "issues": 0,
+    "compacted": 389252,
+    "hub": {
+      "g": 6,
+      "done": 100000,
+      "received": 500800,
+      "applied": 500800,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "project": {
+          "ms": 2971.9405000000183,
+          "count": 1043,
+          "max": 5.887400000000525
+        },
+        "apply": {
+          "ms": 21094.70520000004,
+          "count": 1361,
+          "max": 46.25879999999961
+        },
+        "archive": {
+          "ms": 3214.4152999999446,
+          "count": 342,
+          "max": 37.118099999999686
+        },
+        "accept": {
+          "ms": 5185.035800000018,
+          "count": 1025,
+          "max": 11.38630000000012
+        },
+        "checkpoint": {
+          "ms": 530.8678000000232,
+          "count": 1872,
+          "max": 10.311799999995856
+        },
+        "receiveTx": {
+          "ms": 11052.103100000037,
+          "count": 1025,
+          "max": 37.2505000000001
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 512,
+      "cap": 64,
+      "compacted": 348854,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 1868.0246999998897,
+      "rejected": 0
+    },
+    "priority": [
+      24805,
+      29212,
+      22203,
+      17854,
+      13493
+    ],
+    "replayed": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      26357,
+      39417,
+      41849
+    ],
+    "receiptToAppliedMs": [
+      101,
+      15355,
+      18873
+    ]
+  },
+  {
+    "run": "a433a1f0-3fcc-49ea-a1bd-1ad095cce28e",
+    "profile": "G",
+    "samples": [
+      [
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        800,
+        192,
+        150,
+        1694
+      ],
+      [
+        1200,
+        152,
+        0,
+        4351
+      ],
+      [
+        1600,
+        102,
+        0,
+        6864
+      ],
+      [
+        2002,
+        251,
+        0,
+        6864
+      ],
+      [
+        2402,
+        251,
+        33,
+        9333
+      ],
+      [
+        2807,
+        118,
+        3,
+        11934
+      ],
+      [
+        3207,
+        178,
+        0,
+        14429
+      ],
+      [
+        3607,
+        191,
+        0,
+        16991
+      ],
+      [
+        4007,
+        174,
+        0,
+        16991
+      ],
+      [
+        4407,
+        174,
+        28,
+        19480
+      ],
+      [
+        4807,
+        235,
+        158,
+        21870
+      ],
+      [
+        5207,
+        196,
+        0,
+        24548
+      ],
+      [
+        5617,
+        149,
+        0,
+        27128
+      ],
+      [
+        6017,
+        155,
+        0,
+        27128
+      ],
+      [
+        6417,
+        182,
+        19,
+        29517
+      ],
+      [
+        6820,
+        122,
+        0,
+        32106
+      ],
+      [
+        7227,
+        145,
+        45,
+        34658
+      ],
+      [
+        7630,
+        153,
+        29,
+        37159
+      ],
+      [
+        8032,
+        160,
+        29,
+        37159
+      ],
+      [
+        8433,
+        198,
+        20,
+        39697
+      ],
+      [
+        8837,
+        159,
+        0,
+        42321
+      ],
+      [
+        9237,
+        150,
+        0,
+        44776
+      ],
+      [
+        9643,
+        96,
+        51,
+        47376
+      ],
+      [
+        10045,
+        131,
+        51,
+        47376
+      ],
+      [
+        10447,
+        127,
+        0,
+        49802
+      ],
+      [
+        10849,
+        0,
+        0,
+        50080
+      ],
+      [
+        11254,
+        0,
+        0,
+        50080
+      ]
+    ],
+    "peakPending": 158,
+    "n": 10000,
+    "state": "finished",
+    "rate": 1000,
+    "mode": "C",
+    "faults": false,
+    "sent": 10000,
+    "ack": 10000,
+    "errors": 0,
+    "peakBacklog": 251,
+    "feedMs": 10001,
+    "productionMs": 10570,
+    "syncMs": 11629,
+    "load": {
+      "rps": 1000,
+      "ackRate": 995,
+      "peak": 33,
+      "p95": 11.38,
+      "p99": 16.09
+    },
+    "audit": {
+      "motors": 10000,
+      "rework": 40,
+      "history": 50080,
+      "inventory": 110040,
+      "relations": 100040,
+      "active": 100000,
+      "early": 20040,
+      "late": 20040,
+      "devices": 0,
+      "received": 50080,
+      "applied": 50080,
+      "dependencies": 30000,
+      "distribution": {
+        "current": 400,
+        "removed": 40
+      },
+      "recall": {
+        "current": 400,
+        "removed": 40
+      },
+      "closureBuildMs": 108,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 118.64,
+        "closureMs": 45.39,
+        "redisBuildMs": 93.67,
+        "redisMs": 85.47,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 10000,
+        "received": 10000,
+        "done": 10000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 10040,
+        "received": 10040,
+        "done": 10040
+      }
+    ],
+    "issues": 0,
+    "compacted": 47312,
+    "hub": {
+      "g": 6,
+      "done": 10000,
+      "received": 50080,
+      "applied": 50080,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 3684.3858999999866,
+          "count": 1670,
+          "max": 18.26000000000022
+        },
+        "accept": {
+          "ms": 726.9767999999951,
+          "count": 575,
+          "max": 4.571799999999712
+        },
+        "checkpoint": {
+          "ms": 94.4539999999881,
+          "count": 2045,
+          "max": 0.2670999999999992
+        },
+        "receiveTx": {
+          "ms": 1726.1150000000007,
+          "count": 575,
+          "max": 15.775500000001557
+        },
+        "project": {
+          "ms": 383.1948999999987,
+          "count": 1055,
+          "max": 1.1689000000000078
+        },
+        "archive": {
+          "ms": 506.11710000000403,
+          "count": 110,
+          "max": 23.409100000000763
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 64,
+      "cap": 64,
+      "compacted": 47312,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 364.33090000001977,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      32,
+      55,
+      66
+    ],
+    "receiptToAppliedMs": [
+      6,
+      18,
+      23
+    ]
+  },
+  {
+    "run": "c8e92b5c-dc07-47c0-91e8-41323060f502",
+    "profile": "G",
+    "samples": [
+      [
+        411,
+        0,
+        0,
+        0
+      ],
+      [
+        815,
+        0,
+        0,
+        0
+      ],
+      [
+        1219,
+        0,
+        0,
+        0
+      ],
+      [
+        1625,
+        0,
+        0,
+        9
+      ],
+      [
+        2024,
+        0,
+        0,
+        9
+      ],
+      [
+        2434,
+        0,
+        0,
+        18
+      ],
+      [
+        2840,
+        0,
+        2,
+        27
+      ],
+      [
+        3244,
+        0,
+        1,
+        37
+      ],
+      [
+        3649,
+        2,
+        0,
+        50
+      ],
+      [
+        4054,
+        1,
+        0,
+        50
+      ],
+      [
+        4456,
+        1,
+        0,
+        62
+      ],
+      [
+        4860,
+        1,
+        1,
+        76
+      ],
+      [
+        5262,
+        1,
+        1,
+        92
+      ],
+      [
+        5667,
+        1,
+        0,
+        109
+      ],
+      [
+        6070,
+        1,
+        0,
+        109
+      ],
+      [
+        6475,
+        1,
+        1,
+        124
+      ],
+      [
+        6878,
+        3,
+        0,
+        143
+      ],
+      [
+        7281,
+        1,
+        0,
+        157
+      ],
+      [
+        7680,
+        0,
+        1,
+        171
+      ],
+      [
+        8083,
+        1,
+        1,
+        171
+      ],
+      [
+        8491,
+        1,
+        0,
+        188
+      ],
+      [
+        8892,
+        13,
+        0,
+        188
+      ],
+      [
+        9294,
+        28,
+        0,
+        188
+      ],
+      [
+        9697,
+        43,
+        0,
+        188
+      ],
+      [
+        10101,
+        45,
+        0,
+        188
+      ],
+      [
+        10504,
+        57,
+        0,
+        188
+      ],
+      [
+        10908,
+        73,
+        0,
+        188
+      ],
+      [
+        11309,
+        83,
+        0,
+        188
+      ],
+      [
+        11714,
+        89,
+        0,
+        188
+      ],
+      [
+        12119,
+        92,
+        0,
+        188
+      ],
+      [
+        12522,
+        102,
+        0,
+        188
+      ],
+      [
+        12923,
+        111,
+        0,
+        188
+      ],
+      [
+        13331,
+        119,
+        0,
+        188
+      ],
+      [
+        13737,
+        125,
+        0,
+        188
+      ],
+      [
+        14137,
+        127,
+        0,
+        188
+      ],
+      [
+        14542,
+        135,
+        0,
+        188
+      ],
+      [
+        14944,
+        145,
+        0,
+        188
+      ],
+      [
+        15346,
+        155,
+        0,
+        188
+      ],
+      [
+        15750,
+        157,
+        0,
+        188
+      ],
+      [
+        16327,
+        163,
+        0,
+        188
+      ],
+      [
+        16731,
+        171,
+        0,
+        188
+      ],
+      [
+        17133,
+        176,
+        0,
+        188
+      ],
+      [
+        17538,
+        182,
+        0,
+        188
+      ],
+      [
+        17945,
+        189,
+        0,
+        188
+      ],
+      [
+        18347,
+        193,
+        0,
+        188
+      ],
+      [
+        18751,
+        198,
+        0,
+        188
+      ],
+      [
+        19156,
+        207,
+        0,
+        188
+      ],
+      [
+        19558,
+        216,
+        0,
+        188
+      ],
+      [
+        19963,
+        224,
+        0,
+        188
+      ],
+      [
+        20365,
+        228,
+        0,
+        188
+      ],
+      [
+        20772,
+        234,
+        0,
+        188
+      ],
+      [
+        21175,
+        242,
+        0,
+        188
+      ],
+      [
+        21583,
+        252,
+        0,
+        188
+      ],
+      [
+        21987,
+        258,
+        0,
+        188
+      ],
+      [
+        22392,
+        262,
+        0,
+        188
+      ],
+      [
+        22799,
+        270,
+        0,
+        188
+      ],
+      [
+        23205,
+        278,
+        0,
+        188
+      ],
+      [
+        23609,
+        287,
+        0,
+        188
+      ],
+      [
+        24013,
+        293,
+        0,
+        188
+      ],
+      [
+        24421,
+        298,
+        0,
+        188
+      ],
+      [
+        24827,
+        306,
+        0,
+        188
+      ],
+      [
+        25231,
+        311,
+        0,
+        188
+      ],
+      [
+        25638,
+        246,
+        0,
+        256
+      ],
+      [
+        26043,
+        246,
+        0,
+        256
+      ],
+      [
+        26447,
+        246,
+        0,
+        256
+      ],
+      [
+        26852,
+        246,
+        0,
+        256
+      ],
+      [
+        27256,
+        246,
+        0,
+        256
+      ],
+      [
+        27661,
+        220,
+        0,
+        282
+      ],
+      [
+        28067,
+        220,
+        0,
+        282
+      ],
+      [
+        28469,
+        220,
+        0,
+        282
+      ],
+      [
+        28871,
+        220,
+        0,
+        282
+      ],
+      [
+        29277,
+        149,
+        70,
+        283
+      ],
+      [
+        29679,
+        79,
+        0,
+        423
+      ],
+      [
+        30079,
+        79,
+        0,
+        423
+      ],
+      [
+        30484,
+        79,
+        0,
+        423
+      ],
+      [
+        30886,
+        0,
+        0,
+        502
+      ],
+      [
+        31292,
+        0,
+        0,
+        502
+      ]
+    ],
+    "downMs": 8146,
+    "upMs": 21439,
+    "peakPending": 70,
+    "n": 100,
+    "state": "finished",
+    "rate": 50,
+    "mode": "C",
+    "faults": true,
+    "sent": 100,
+    "ack": 100,
+    "errors": 0,
+    "peakBacklog": 311,
+    "feedMs": 2000,
+    "productionMs": 25512,
+    "syncMs": 31664,
+    "load": {
+      "rps": 50,
+      "ackRate": 49,
+      "peak": 2,
+      "p95": 17.33,
+      "p99": 19.73
+    },
+    "audit": {
+      "motors": 100,
+      "rework": 1,
+      "history": 502,
+      "inventory": 1101,
+      "relations": 1001,
+      "active": 1000,
+      "early": 202,
+      "late": 200,
+      "devices": 1506,
+      "received": 502,
+      "applied": 502,
+      "dependencies": 300,
+      "distribution": {
+        "current": 4,
+        "removed": 1
+      },
+      "recall": {
+        "current": 4,
+        "removed": 1
+      },
+      "closureBuildMs": 2,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 100,
+        "cteMs": 1.37,
+        "closureMs": 1.07,
+        "redisBuildMs": 3.48,
+        "redisMs": 1.27,
+        "checksum": "9208256e72980ea0c89ebafbc732175a85dbb0b58e506620e3151e731dc2598d"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100,
+        "received": 100,
+        "done": 100
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100,
+        "received": 100,
+        "done": 100
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100,
+        "received": 100,
+        "done": 100
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 101,
+        "received": 101,
+        "done": 101
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 101,
+        "received": 101,
+        "done": 101
+      }
+    ],
+    "issues": 0,
+    "compacted": 423,
+    "hub": {
+      "g": 6,
+      "done": 100,
+      "received": 502,
+      "applied": 502,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 99.19419999999444,
+          "count": 670,
+          "max": 3.397899999999936
+        },
+        "archive": {
+          "ms": 96.6043000000048,
+          "count": 93,
+          "max": 18.10450000000037
+        },
+        "accept": {
+          "ms": 7.6879999999951,
+          "count": 28,
+          "max": 1.5658000000003085
+        },
+        "checkpoint": {
+          "ms": 2.328800000001138,
+          "count": 28,
+          "max": 0.19589999999971042
+        },
+        "receiveTx": {
+          "ms": 142.83580000000302,
+          "count": 28,
+          "max": 21.190700000000106
+        },
+        "project": {
+          "ms": 3.776499999998123,
+          "count": 15,
+          "max": 0.7934000000004744
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 64,
+      "cap": 64,
+      "compacted": 297,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 5.876400000000558,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      7041,
+      19706,
+      21234
+    ],
+    "receiptToAppliedMs": [
+      15,
+      303,
+      304
+    ]
+  },
+  {
+    "run": "17c67f2a-f883-4739-b03b-310389e8dc2e",
+    "profile": "G",
+    "samples": [
+      [
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        800,
+        169,
+        116,
+        2680
+      ],
+      [
+        1203,
+        123,
+        148,
+        6385
+      ],
+      [
+        1604,
+        302,
+        16,
+        10284
+      ],
+      [
+        2004,
+        208,
+        16,
+        10284
+      ],
+      [
+        2404,
+        208,
+        51,
+        14033
+      ],
+      [
+        2803,
+        197,
+        0,
+        17878
+      ],
+      [
+        3204,
+        264,
+        23,
+        21558
+      ],
+      [
+        3604,
+        236,
+        11,
+        25289
+      ],
+      [
+        4004,
+        420,
+        11,
+        25289
+      ],
+      [
+        4404,
+        420,
+        157,
+        29011
+      ],
+      [
+        4805,
+        314,
+        38,
+        32772
+      ],
+      [
+        5204,
+        208,
+        128,
+        36570
+      ],
+      [
+        5604,
+        213,
+        0,
+        40491
+      ],
+      [
+        6004,
+        280,
+        0,
+        40491
+      ],
+      [
+        6405,
+        280,
+        69,
+        44332
+      ],
+      [
+        6804,
+        233,
+        0,
+        48159
+      ],
+      [
+        7205,
+        308,
+        109,
+        51888
+      ],
+      [
+        7604,
+        302,
+        69,
+        55823
+      ],
+      [
+        8004,
+        260,
+        69,
+        55823
+      ],
+      [
+        8405,
+        219,
+        31,
+        59558
+      ],
+      [
+        8805,
+        311,
+        143,
+        63384
+      ],
+      [
+        9205,
+        245,
+        101,
+        67255
+      ],
+      [
+        9605,
+        224,
+        98,
+        71031
+      ],
+      [
+        10011,
+        224,
+        98,
+        71031
+      ],
+      [
+        10410,
+        295,
+        52,
+        74893
+      ],
+      [
+        10810,
+        321,
+        78,
+        78646
+      ],
+      [
+        11210,
+        282,
+        184,
+        82500
+      ],
+      [
+        11611,
+        278,
+        184,
+        82500
+      ],
+      [
+        12010,
+        278,
+        173,
+        86322
+      ],
+      [
+        12410,
+        322,
+        105,
+        90120
+      ],
+      [
+        12810,
+        195,
+        179,
+        93885
+      ],
+      [
+        13216,
+        305,
+        128,
+        97726
+      ],
+      [
+        13616,
+        245,
+        128,
+        97726
+      ],
+      [
+        14015,
+        245,
+        0,
+        101553
+      ],
+      [
+        14415,
+        288,
+        232,
+        105100
+      ],
+      [
+        14815,
+        302,
+        93,
+        108958
+      ],
+      [
+        15215,
+        178,
+        94,
+        112871
+      ],
+      [
+        15616,
+        359,
+        94,
+        112871
+      ],
+      [
+        16015,
+        359,
+        66,
+        116781
+      ],
+      [
+        16415,
+        294,
+        40,
+        120499
+      ],
+      [
+        16815,
+        271,
+        17,
+        124265
+      ],
+      [
+        17216,
+        256,
+        144,
+        128146
+      ],
+      [
+        17615,
+        314,
+        144,
+        128146
+      ],
+      [
+        18016,
+        314,
+        107,
+        132006
+      ],
+      [
+        18415,
+        270,
+        122,
+        135705
+      ],
+      [
+        18815,
+        205,
+        29,
+        139577
+      ],
+      [
+        19215,
+        340,
+        29,
+        139577
+      ],
+      [
+        19615,
+        293,
+        270,
+        143190
+      ],
+      [
+        20016,
+        293,
+        198,
+        147047
+      ],
+      [
+        20415,
+        223,
+        184,
+        150834
+      ],
+      [
+        20815,
+        202,
+        344,
+        154605
+      ],
+      [
+        21220,
+        260,
+        344,
+        154605
+      ],
+      [
+        21619,
+        259,
+        256,
+        158567
+      ],
+      [
+        22019,
+        259,
+        104,
+        162353
+      ],
+      [
+        22420,
+        288,
+        13,
+        166132
+      ],
+      [
+        22819,
+        244,
+        207,
+        169876
+      ],
+      [
+        23220,
+        177,
+        207,
+        169876
+      ],
+      [
+        23620,
+        197,
+        94,
+        173829
+      ],
+      [
+        24020,
+        213,
+        258,
+        177493
+      ],
+      [
+        24425,
+        303,
+        91,
+        181469
+      ],
+      [
+        24824,
+        208,
+        120,
+        185209
+      ],
+      [
+        25224,
+        141,
+        120,
+        185209
+      ],
+      [
+        25624,
+        157,
+        56,
+        188903
+      ],
+      [
+        26024,
+        146,
+        296,
+        192628
+      ],
+      [
+        26425,
+        242,
+        0,
+        196615
+      ],
+      [
+        26825,
+        230,
+        0,
+        196615
+      ],
+      [
+        27224,
+        327,
+        251,
+        200227
+      ],
+      [
+        27624,
+        286,
+        66,
+        204108
+      ],
+      [
+        28024,
+        237,
+        83,
+        208008
+      ],
+      [
+        28424,
+        286,
+        161,
+        211881
+      ],
+      [
+        28829,
+        289,
+        161,
+        211881
+      ],
+      [
+        29229,
+        222,
+        239,
+        215615
+      ],
+      [
+        29628,
+        235,
+        745,
+        218943
+      ],
+      [
+        30028,
+        390,
+        776,
+        222591
+      ],
+      [
+        30429,
+        270,
+        667,
+        226623
+      ],
+      [
+        30830,
+        339,
+        667,
+        226623
+      ],
+      [
+        31231,
+        304,
+        523,
+        230591
+      ],
+      [
+        31631,
+        345,
+        234,
+        234687
+      ],
+      [
+        32031,
+        268,
+        229,
+        238457
+      ],
+      [
+        32431,
+        167,
+        229,
+        238457
+      ],
+      [
+        32831,
+        305,
+        43,
+        242483
+      ],
+      [
+        33233,
+        278,
+        116,
+        246262
+      ],
+      [
+        33632,
+        259,
+        221,
+        249943
+      ],
+      [
+        34032,
+        286,
+        291,
+        253719
+      ],
+      [
+        34432,
+        263,
+        291,
+        253719
+      ],
+      [
+        34832,
+        339,
+        454,
+        257431
+      ],
+      [
+        35234,
+        298,
+        787,
+        260823
+      ],
+      [
+        35633,
+        311,
+        698,
+        264663
+      ],
+      [
+        36034,
+        289,
+        442,
+        268759
+      ],
+      [
+        36434,
+        253,
+        442,
+        268759
+      ],
+      [
+        36834,
+        403,
+        337,
+        272663
+      ],
+      [
+        37233,
+        270,
+        463,
+        276247
+      ],
+      [
+        37633,
+        301,
+        729,
+        279767
+      ],
+      [
+        38035,
+        377,
+        839,
+        283479
+      ],
+      [
+        38435,
+        406,
+        839,
+        283479
+      ],
+      [
+        38835,
+        257,
+        813,
+        287191
+      ],
+      [
+        39234,
+        216,
+        740,
+        291159
+      ],
+      [
+        39634,
+        266,
+        664,
+        294935
+      ],
+      [
+        40035,
+        339,
+        781,
+        298583
+      ],
+      [
+        40434,
+        335,
+        781,
+        298583
+      ],
+      [
+        40838,
+        238,
+        694,
+        302551
+      ],
+      [
+        41238,
+        298,
+        933,
+        306263
+      ],
+      [
+        41639,
+        335,
+        825,
+        310039
+      ],
+      [
+        42039,
+        392,
+        825,
+        310039
+      ],
+      [
+        42438,
+        372,
+        952,
+        313623
+      ],
+      [
+        42839,
+        329,
+        866,
+        317719
+      ],
+      [
+        43238,
+        235,
+        828,
+        321623
+      ],
+      [
+        43642,
+        256,
+        587,
+        325527
+      ],
+      [
+        44042,
+        287,
+        587,
+        325527
+      ],
+      [
+        44443,
+        436,
+        837,
+        329047
+      ],
+      [
+        44842,
+        532,
+        894,
+        332503
+      ],
+      [
+        45243,
+        557,
+        1036,
+        336279
+      ],
+      [
+        45643,
+        470,
+        830,
+        340183
+      ],
+      [
+        46042,
+        348,
+        830,
+        340183
+      ],
+      [
+        46442,
+        474,
+        953,
+        344087
+      ],
+      [
+        46842,
+        442,
+        1023,
+        347799
+      ],
+      [
+        47243,
+        411,
+        923,
+        351703
+      ],
+      [
+        47643,
+        412,
+        991,
+        355671
+      ],
+      [
+        48043,
+        446,
+        991,
+        355671
+      ],
+      [
+        48442,
+        534,
+        1181,
+        359383
+      ],
+      [
+        48842,
+        640,
+        756,
+        363415
+      ],
+      [
+        49244,
+        533,
+        960,
+        367255
+      ],
+      [
+        49644,
+        415,
+        960,
+        367255
+      ],
+      [
+        50044,
+        476,
+        865,
+        371223
+      ],
+      [
+        50445,
+        492,
+        923,
+        374999
+      ],
+      [
+        50846,
+        590,
+        1041,
+        378775
+      ],
+      [
+        51245,
+        623,
+        885,
+        382743
+      ],
+      [
+        51645,
+        488,
+        885,
+        382743
+      ],
+      [
+        52045,
+        445,
+        773,
+        386519
+      ],
+      [
+        52447,
+        470,
+        919,
+        390295
+      ],
+      [
+        52849,
+        453,
+        889,
+        394135
+      ],
+      [
+        53250,
+        352,
+        889,
+        394135
+      ],
+      [
+        53653,
+        402,
+        777,
+        398039
+      ],
+      [
+        54054,
+        377,
+        914,
+        401751
+      ],
+      [
+        54453,
+        602,
+        816,
+        405591
+      ],
+      [
+        54853,
+        584,
+        1166,
+        409175
+      ],
+      [
+        55254,
+        567,
+        1166,
+        409175
+      ],
+      [
+        55653,
+        691,
+        920,
+        413079
+      ],
+      [
+        56055,
+        528,
+        929,
+        417111
+      ],
+      [
+        56454,
+        439,
+        769,
+        421207
+      ],
+      [
+        56854,
+        559,
+        769,
+        421207
+      ],
+      [
+        57260,
+        582,
+        890,
+        424855
+      ],
+      [
+        57660,
+        787,
+        947,
+        428887
+      ],
+      [
+        58061,
+        535,
+        835,
+        432727
+      ],
+      [
+        58460,
+        451,
+        924,
+        436631
+      ],
+      [
+        58860,
+        611,
+        924,
+        436631
+      ],
+      [
+        59261,
+        692,
+        802,
+        440535
+      ],
+      [
+        59663,
+        798,
+        1086,
+        444247
+      ],
+      [
+        60063,
+        636,
+        1149,
+        448023
+      ],
+      [
+        60463,
+        768,
+        1149,
+        448023
+      ],
+      [
+        60863,
+        466,
+        843,
+        452055
+      ],
+      [
+        61263,
+        542,
+        888,
+        455831
+      ],
+      [
+        61664,
+        720,
+        766,
+        459735
+      ],
+      [
+        62063,
+        744,
+        824,
+        463447
+      ],
+      [
+        62463,
+        531,
+        824,
+        463447
+      ],
+      [
+        62863,
+        443,
+        750,
+        467415
+      ],
+      [
+        63263,
+        511,
+        996,
+        471191
+      ],
+      [
+        63667,
+        444,
+        862,
+        475159
+      ],
+      [
+        64066,
+        548,
+        942,
+        478871
+      ],
+      [
+        64467,
+        560,
+        942,
+        478871
+      ],
+      [
+        64867,
+        519,
+        869,
+        482775
+      ],
+      [
+        65266,
+        539,
+        790,
+        486615
+      ],
+      [
+        65666,
+        445,
+        805,
+        490711
+      ],
+      [
+        66066,
+        362,
+        805,
+        490711
+      ],
+      [
+        66467,
+        672,
+        843,
+        494487
+      ],
+      [
+        66867,
+        390,
+        861,
+        498327
+      ],
+      [
+        67276,
+        137,
+        0,
+        500800
+      ],
+      [
+        67679,
+        0,
+        0,
+        500800
+      ]
+    ],
+    "peakPending": 1181,
+    "n": 100000,
+    "state": "finished",
+    "rate": 1500,
+    "mode": "C",
+    "faults": false,
+    "sent": 100000,
+    "ack": 100000,
+    "errors": 0,
+    "peakBacklog": 798,
+    "feedMs": 66669,
+    "productionMs": 67493,
+    "syncMs": 67976,
+    "load": {
+      "rps": 1500,
+      "ackRate": 1499,
+      "peak": 41,
+      "p95": 10.44,
+      "p99": 14.34
+    },
+    "audit": {
+      "motors": 100000,
+      "rework": 400,
+      "history": 500800,
+      "inventory": 1100400,
+      "relations": 1000400,
+      "active": 1000000,
+      "early": 200400,
+      "late": 200400,
+      "devices": 0,
+      "received": 500800,
+      "applied": 500800,
+      "dependencies": 300000,
+      "distribution": {
+        "shipped": 2500,
+        "warehouse": 1000,
+        "wip": 500,
+        "removed": 400,
+        "scrap": 100,
+        "unused": 500
+      },
+      "recall": {
+        "current": 4000,
+        "removed": 400
+      },
+      "closureBuildMs": 1123,
+      "missing": 0,
+      "duplicate": 0,
+      "trace": {
+        "samples": 10000,
+        "cteMs": 124.8,
+        "closureMs": 70.52,
+        "redisBuildMs": 104.2,
+        "redisMs": 111.19,
+        "checksum": "d4da3d30077e9cfdc4ab4acbf6669e7313908b03a8d47e61c545174b56fd9768"
+      }
+    },
+    "checkpoints": [
+      {
+        "g": 1,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 2,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 3,
+        "epoch": 1,
+        "high": 100000,
+        "received": 100000,
+        "done": 100000
+      },
+      {
+        "g": 4,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      },
+      {
+        "g": 5,
+        "epoch": 1,
+        "high": 100400,
+        "received": 100400,
+        "done": 100400
+      }
+    ],
+    "issues": 0,
+    "compacted": 493545,
+    "hub": {
+      "g": 6,
+      "done": 100000,
+      "received": 500800,
+      "applied": 500800,
+      "pending": 0,
+      "queued": 0,
+      "paused": false,
+      "stages": {
+        "apply": {
+          "ms": 38564.58320000005,
+          "count": 7177,
+          "max": 38.17009999999573
+        },
+        "accept": {
+          "ms": 6813.374599999996,
+          "count": 3657,
+          "max": 6.321899999995367
+        },
+        "checkpoint": {
+          "ms": 807.523599999669,
+          "count": 10492,
+          "max": 0.4709000000002561
+        },
+        "receiveTx": {
+          "ms": 18036.326600000037,
+          "count": 3657,
+          "max": 27.522299999996903
+        },
+        "project": {
+          "ms": 3918.392299999917,
+          "count": 6719,
+          "max": 3.913300000000163
+        },
+        "archive": {
+          "ms": 5407.8613999999825,
+          "count": 624,
+          "max": 28.288899999999558
+        }
+      },
+      "duplicates": 0,
+      "issues": 0,
+      "peakBatch": 256,
+      "cap": 64,
+      "compacted": 490327,
+      "fallbacks": 0,
+      "eps": 0,
+      "quota": 8000,
+      "verifyMs": 2824.506300000129,
+      "rejected": 0
+    },
+    "priority": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replayed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eventToAppliedMs": [
+      81,
+      207,
+      229
+    ],
+    "receiptToAppliedMs": [
+      45,
+      143,
+      155
+    ]
+  }
+]

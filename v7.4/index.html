@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FactoryLab 7.4 · 中心吞吐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#17323d;font:14px/1.65 system-ui;font-variant-numeric:tabular-nums}
+header{background:#102f38;color:white}header>div,main{max-width:1180px;margin:auto;padding:20px 4%}
+h1{font-size:26px;margin:0}h2{margin:0 0 10px;font-size:18px}h3{font-size:15px}header small{color:#81ded1;letter-spacing:2px}small{font-size:13px;color:#506772}
+section{border-radius:12px;margin:14px 0;padding:20px;background:white;border:1px solid #dce4e7;overflow:auto}
+nav,.line,header>div{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header>div{justify-content:space-between}
+button,input,select{background:white;font:inherit;color:#153d4c;border:1px solid #bfd0d5;border-radius:7px;padding:7px 12px}button{cursor:pointer;font-weight:600}button:hover{background:#e6f5f0}button:disabled{opacity:.4;cursor:default}
+nav button{border:none;background:none}button.on,.primary{color:white;background:#006f62;border-color:#006f62}
+table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0}td,th{border-bottom:1px solid #e3ebef;text-align:left;padding:9px}th{background:#f3f7f9;color:#47606c;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:15px 0}article{background:#f0f6f7;border-radius:9px;padding:12px}article b{font-size:22px;display:block}
+.good{color:#00786b}.wait{color:#a76412}.bad,#err{color:#b43a27}.tag{display:inline-block;background:#f1f5f7;border-radius:6px;padding:7px 10px;margin:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f9;padding:12px;border-radius:7px;font:13px/1.7 Consolas,monospace}input{width:105px}svg{width:100%;max-height:200px}#status{color:#9df1d5}p{margin:9px 0}
+</style>
+<header><div><div><small>FACTORYLAB / V7.4</small><h1>事件存储与 WAL 检查点</h1></div><span id="status"></span></div></header>
+<main><nav><button class="on">同步总览</button><button>单步实验</button><button>Inbox 查询</button><button>故障注入</button><button>存储对照</button></nav>
+<div id="err" role="alert"></div>
+<div class="page"><section>
+<div class="line"><select id="profile" aria-label="实验组"><option value="A" >A 基准</option><option value="B" >B 精简进度</option><option value="C" >C 统一事件表</option><option value="D" >D 轻量收件箱</option><option value="E" selected>E 取消清理</option><option value="F" >F 4096 页</option><option value="G" >G 定时检查点</option><option value="H" >H 动态检查点</option><option value="I" >I 综合</option><option value="J">J 限时重启检查点</option></select><select id="n"><option value="100">100 台 · Modbus TCP</option><option value="10000">1 万台 · 加速</option><option value="100000">10 万台 · 加速</option></select><label><input style="width:auto" type="checkbox" id="burst">1 万台加压至 4000 RPS</label><label><input style="width:auto" type="checkbox" id="paced">10 万台限至 1500 RPS</label><label><input style="width:auto" type="checkbox" id="fault" checked>自动故障演练</label><button id="start" class="primary">启动装配</button><button id="stop">停止本轮</button><small id="run"></small></div>
+<div class="grid" id="cards"></div><p id="load"></p>
+<div id="chart"></div><small id="legend"></small><p id="end"></p></section>
+<section><h2>中心工作量</h2><p id="metrics"></p><p id="cp"></p><table id="stages"></table><small>当前中心进程的分段计时，未包含全部事务等待时间。中心重启后重新计数。</small></section><section><h2>网关同步进度</h2><small>连续接收和连续应用按网关流水号计算，遇到缺号停止推进。离线期间显示最后一次确认值。</small><table id="links"></table></section>
+<section><h2>历史对账</h2><table id="past"></table></section></div>
+<div class="page" hidden>
+<section><h2>严格连续版本 · M001</h2><p>依次点 V3、V5、V1，再点「处理一批」。补发 V2 后可连续应用 V2 和 V3。再补 V4 就能推进到 V5。</p><div class="line" id="versions"></div>
+<h2 style="margin-top:20px">跨对象依赖 · E4 等待三个零件</h2><div id="kits" class="line"></div><div id="graph"></div>
+<div class="line"><button id="step">只应用一条</button><button id="apply" class="primary">处理一批</button><button id="conflict">注入同 ID 冲突</button><button id="cycle">注入循环</button><button id="repair">检查循环及漏唤醒</button><button id="reset">清空单步实验</button></div>
+<p id="receipt"></p><small>手动实验使用独立 SQLite。每次发送都真实提交，正式表只在点击处理后推进。</small>
+<table id="demo"></table><h3>正式业务表</h3><table id="applied"></table><p class="bad" id="issues"></p></section></div>
+<div class="page" hidden><section><h2>装配事件与依赖</h2><div class="line"><select id="batch"></select><label>事件 ID <input id="id" value="14" type="number" min="1"></label><button id="search" class="primary">查询</button></div>
+<p>电机编号 × 10 + 阶段号。14 表示第 1 台总装，依赖 11、12、13。选择记录可看原始消息和完成时间。</p>
+<div id="chain"></div><table id="rows"></table><pre id="raw"></pre><h3>缺失网关流水</h3><table id="gaps"></table></section></div>
+<div class="page" hidden><section><h2>运行中批次</h2><p>手动演练建议关闭自动故障。暂停应用后 Inbox 继续接收。恢复中心、正式表和网关后才能完成整批。</p><div class="line" id="buttons"></div><pre id="log"></pre></section></div>
+<div class="page" hidden><section><h2>存储与写入 · 固定实验报告</h2><p>容量单位为 MiB。WAL 为提交帧累计估算，进程写入包含其他 I/O。故障组重启后计数不完整，相关指标留空。</p><table id="bench"></table><small>A 基准　B 精简进度　C 统一事件表　D 轻量收件箱　E 取消清理　F 4096 页　G 定时检查点　H 动态检查点　I 综合　J 限时 RESTART</small><h2>表与索引占用</h2><select id="pick"></select><div id="storage" class="grid"></div><div id="bars"></div><small>深绿为有效载荷，浅橙为页内未使用空间，灰色为其他页开销。仅列前八项。</small><h2>只读事件重放 · 独立数据库</h2><table id="rebuilt"></table></section></div>
+</main>
+<script>
+const $=x=>document.getElementById(x),fmt=x=>typeof x==='number'?x.toLocaleString('en-US'):x??'—'
+let s={},last,points=[],key=''
+const pages=[...document.querySelectorAll('.page')],buttons=[...document.querySelectorAll('nav button')]
+buttons.forEach((b,i)=>b.onclick=()=>{pages.forEach((p,k)=>{p.hidden=i!==k;buttons[k].classList.toggle('on',i===k)});if(i===1)demo('view');if(i===2)inspect()})
+function table(id,head,rows,click){
+ const t=$(id);t.replaceChildren()
+ for(const row of [head,...rows]){
+ const tr=t.insertRow()
+ if(row!==head&&click){tr.style.cursor='pointer';tr.onclick=()=>click(row[0])}
+ for(const v of row){const c=document.createElement(row===head?'th':'td');tr.append(c);c.textContent=v??'—';c.className=colour(v)}
+ }
+}
+const colour=v=>['READY','COMPLETED','CLOSED'].includes(v)?'good':['CONFLICT','DEAD','OPEN'].includes(v)?'bad':v==='WAITING'?'wait':''
+function tags(id,labels){$(id).replaceChildren(...labels.map(([k,v])=>{const a=document.createElement('span');a.className='tag '+colour(v);a.textContent=k+' '+v;return a}))}
+function btn(id,text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;$(id).append(b);return b}
+async function call(path,data,fn){
+ $('err').textContent=''
+ try{const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error('当前批次不可操作或尚未就绪。')
+ if(fn)fn(await r.json())}catch(e){$('err').textContent=e.message}
+}
+function demo(action,id){return call('demo',{action,id},x=>{
+ $('receipt').textContent=x.receipt?'接收结果　'+x.receipt.join(' / '):'正式表对象数　'+x.applied.length
+ table('demo',['事件','对象','版本','状态','未满足依赖','原因'],x.items.map(j=>[j.id,j.entity,j.v,j.status,j.leftN,j.reason]))
+ table('applied',['对象','当前版本','最后事件','业务内容'],x.applied.map(a=>[a.entity,a.v,a.last,a.value]))
+ $('issues').textContent=x.errors.map(a=>a.id+' '+a.kind).join(' · ')
+ tags('graph',[11,12,13,14].map(k=>[(k===14?' → ':'')+'E'+(k-10),x.items.find(a=>a.id===k)?.status||'未到达']))
+})}
+for(let i=1;i<=6;i++)btn('versions','V'+i,()=>demo('send',i))
+;['E1 转子','E2 定子','E3 轴承','E4 总装'].forEach((v,i)=>btn('kits',v,()=>demo('kit',11+i)))
+for(const a of ['step','apply','conflict','cycle','repair','reset'])$(a).onclick=()=>demo(a)
+function inspect(){
+ if(!$('batch').value)return
+ call('inspect',{run:$('batch').value,id:+$('id').value},x=>{
+ table('rows',['ID','对象','版本','状态','待满足','应用等待 ms'],x.rows.map(i=>[i.id,i.entity,i.v,i.status,i.leftN,i.finished?i.finished-i.received:null]),id=>{$('id').value=id;inspect()})
+ $('raw').textContent=x.row?JSON.stringify({...x.row,body:x.row.body==null?'冗余正文已清理，保留业务历史和完成凭据':JSON.parse(x.row.body)},null,2):'该事件尚未收到'
+ tags('chain',[...x.upstream.map(p=>['上游 '+p.id,p.ok?'COMPLETED':'WAITING']),['当前 '+$('id').value,x.row?.status||'未到达'],...x.downstream.map(p=>['下游 '+p.id,p.ok?'依赖已满足':'WAITING'])])
+ table('gaps',['网关','实例','缺号','请求次数'],x.gaps.map(g=>[g.g,g.epoch,g.seq,g.tries]))
+ })
+}
+$('batch').onchange=$('search').onclick=inspect
+function command(action){call('action',{action,run:s.run})}
+$('stop').onclick=()=>command('stop')
+$('start').onclick=()=>call('start',{profile:$('profile').value,paced:$('paced').checked,burst:$('burst').checked,n:+$('n').value,fault:$('fault').checked})
+for(const [a,v] of Object.entries({offline:'停止中心与 Redis',online:'恢复中心与 Redis',pauseHub:'暂停正式表应用',resumeHub:'恢复应用',dropAck:'丢失中心 ACK',restart:'重启 B',pause:'暂停 D',resume:'恢复 D',loss:'丢失交接',wrong:'错件扫码',duplicate:'重复扫码'}))btn('buttons',v,()=>command(a))
+const states={idle:'就绪',starting:'启动中',running:'运行中',auditing:'正在核对',finished:'对账通过',error:'异常',stopped:'已停止'}
+function draw(){
+ const edges=Object.values(s.edges||{}).filter(x=>x.g<=5),h=s.edges?.[6]||{},l=s.load
+ $('status').textContent=(states[s.state]||'')+(s.busy?'　中心'+(s.online?'在线':'离线')+(h.paused?' · 应用暂停':''):'')
+ $('start').disabled=s.busy;$('stop').disabled=!s.busy||s.state==='auditing'
+ for(const b of $('buttons').children)b.disabled=s.state!=='running'
+ $('run').textContent=s.run?.slice(0,8)||''
+ $('cards').replaceChildren()
+ for(const [k,v] of Object.entries({'投料 ACK':s.ack,'网关待补传':s.backlog,'Inbox 接收':h.received,'等待应用':h.pending,'正式表应用':h.applied,'中心完工数':h.done})){
+ const el=document.createElement('article'),b=document.createElement('b');el.textContent=k;b.textContent=fmt(v);el.append(b);$('cards').append(el)
+ }
+ $('load').textContent=s.error||(l?'投料 '+l.rps+' 请求/秒　入口 P95 / P99　'+l.p95+' / '+l.p99+' ms　积压峰值 '+fmt(s.peakBacklog):'')
+ $('end').textContent=s.audit?'生产 '+s.productionMs/1000+' 秒　中心追平 '+s.syncMs/1000+' 秒　有效关系 '+fmt(s.audit.active)+'　缺失 '+s.audit.missing+'　重复 '+s.audit.duplicate:''
+ $('metrics').textContent=[(s.variant||'E')+' 组','当前应用 '+fmt(h.eps)+' 条/秒','最大实批 '+fmt(h.peakBatch),'单网关配额 '+fmt(h.quota),'本次清理 '+fmt(h.compacted),'HTTP 校验 '+fmt(Math.round(h.verifyMs||0))+' ms'].join('　')
+ const labels={accept:'Inbox 接收',checkpoint:'更新水位',apply:'应用与唤醒',project:'其中业务批写',archive:'正文清理',receiveTx:'接收事务合计'}
+ table('stages',['阶段','调用次数','累计 ms','平均 ms','最长 ms'],Object.entries(h.stages||{}).map(([k,x])=>[labels[k],fmt(x.count),fmt(Math.round(x.ms)),(x.ms/x.count).toFixed(2),x.max.toFixed(2)]))
+ $('cp').textContent=h.wal?['策略 '+h.wal.mode,'累计 WAL 帧 '+fmt(h.wal.frames),'文件峰值 '+mb(h.wal.peakFile)+' MiB','后台执行 '+fmt(h.wal.passes)+' 次','回退 '+fmt(h.wal.fallback)+' 次'].join('　'):''
+ $('log').textContent=(s.log||[]).join('\n')
+ table('links',['网关','已生成','连续接收','连续应用','回放','连接','重试倒计时','限速/秒'],edges.map(x=>{const b=x.link||{};return ['ABCDE'[x.g-1],x.done,b.received,b.done,b.replayed,b.state,Math.max(0,Math.ceil((b.retryAt-Date.now())/1000))+' s',b.rate]}))
+ if(last!==s.run){last=s.run;points=[];$('chart').replaceChildren();$('legend').textContent=''}
+ if(s.samples?.length||s.state==='running'){
+ if(s.samples?.length)points=s.samples.map(v=>v.slice(1));else points.push([s.backlog||0,h.pending||0,h.applied||0]);if(!s.samples&&points.length>150)points.shift()
+ const max=Math.max(1,...points.map(x=>Math.max(x[0],x[1]))),appliedScale=Math.max(1,...points.map(x=>x[2]))
+ $('chart').innerHTML='<svg viewBox="0 0 900 130">'+['#c07724','#5971bd','#008273'].map((c,j)=>'<polyline stroke="'+c+'" fill="none" stroke-width="2.5" points="'+points.map((p,k)=>k*900/Math.max(1,points.length-1)+','+(124-p[j]*120/(j===2?appliedScale:max))).join(' ')+'"/>').join('')+'</svg>'
+ $('legend').textContent='橙 · 网关待补传　蓝 · 中心待应用　积压刻度上限 '+fmt(max)+'　绿 · 累计应用（独立刻度上限 '+fmt(appliedScale)+'）'
+ }
+ const runs=[...new Set([s.run,...s.history.map(x=>x.run)].filter(Boolean))]
+ if(key!==JSON.stringify(s.history)+s.run){
+ key=JSON.stringify(s.history)+s.run
+ const old=$('batch').value
+ $('batch').replaceChildren(...runs.map(r=>new Option(r.slice(0,8)+' · '+(s.history.find(x=>x.run===r)?.n||s.n)+' 台',r)))
+ if(runs.includes(old))$('batch').value=old
+ table('past',['批次','电机数量','应用事件','中心追平 s'],s.history.map(x=>[x.profile+' · '+x.run.slice(0,8),fmt(x.n),fmt(x.events),x.syncMs/1000]))
+ }
+}
+async function poll(){try{s=await(await fetch('/stats',{cache:'no-store'})).json();draw()}catch(e){$('status').textContent='刷新失败'}setTimeout(poll,700)}
+const mb=v=>v==null?'—':(v/1048576).toFixed(1)
+fetch('/bench').then(r=>r.json()).then(rows=>{
+ table('bench',['组','批次','台数','追平 s','库大小','累计 WAL','进程写入','提交 P95 ms','回退','缺失 / 重复'],rows.map(x=>[x.variant+(x.faults?' 故障':''),x.run.slice(0,6),fmt(x.n),x.syncMs/1000,mb(x.bytes),mb(x.faults?null:x.wal.walBytes),mb(x.faults?null:x.ioBytes),x.faults?'—':x.commitMs[1].toFixed(2),x.faults?'—':x.wal.fallback,x.missing+' / '+x.duplicate]))
+ const pick=$('pick')
+ rows.forEach((x,i)=>pick.add(new Option(x.variant+' · '+fmt(x.n)+' 台 · '+x.run.slice(0,6),i)))
+ function show(){
+ const x=rows[pick.value]
+ if(!x)return
+ const bars=$('bars');bars.replaceChildren()
+ $('storage').replaceChildren()
+ for(const [k,v] of Object.entries({'库 MiB':mb(x.bytes),'索引 MiB':mb(x.indexBytes),'每台字节':fmt(x.bytesPerMotor),'事件 P95 ms':fmt(x.eventToApply[1]),'WAL 峰值 MiB':x.faults?'—':mb(x.wal.peakFile)})){
+ const a=document.createElement('article'),b=document.createElement('b');a.textContent=k;b.textContent=v;a.append(b);$('storage').append(a)
+ }
+ for(const t of x.tables.slice(0,8)){
+ const line=document.createElement('div'),bar=document.createElement('div')
+ line.textContent=t.name+'　'+mb(t.pgsize)+' MiB　·　页内空闲 '+mb(t.unused)+' MiB'
+ bar.style.cssText='display:flex;background:#cbd5dc;height:12px;margin:2px 0 10px;width:'+100*t.pgsize/x.tables[0].pgsize+'%'
+ for(const [size,fill] of [[t.payload,'#087769'],[t.unused,'#efb667']]){
+ const cell=document.createElement('span');cell.style.width=100*size/t.pgsize+'%';cell.style.background=fill;bar.append(cell)
+ }
+ bars.append(line,bar)
+ }
+ }
+ pick.onchange=show;show()
+})
+fetch('/replay').then(r=>r.json()).then(rows=>table('rebuilt',['批次','事件','零件','装配关系','终检','重放与对账 s'],rows.map(x=>[x.run.slice(0,8),fmt(x.events),fmt(x.counts.inventory),fmt(x.counts.relation),fmt(x.counts.terminal),x.elapsedMs/1000])))
+poll()
+</script></html>

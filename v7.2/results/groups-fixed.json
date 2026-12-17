@@ -1,0 +1,83 @@
+[
+  {
+    "mode": "row",
+    "batch": 256,
+    "trial": 1,
+    "events": 51200,
+    "inserts": 102400,
+    "commits": 200,
+    "ms": 147
+  },
+  {
+    "mode": "batch",
+    "batch": 256,
+    "trial": 1,
+    "events": 51200,
+    "inserts": 800,
+    "commits": 200,
+    "ms": 135
+  },
+  {
+    "mode": "batch",
+    "batch": 1280,
+    "trial": 1,
+    "events": 51200,
+    "inserts": 800,
+    "commits": 40,
+    "ms": 80
+  },
+  {
+    "mode": "batch",
+    "batch": 256,
+    "trial": 2,
+    "events": 51200,
+    "inserts": 800,
+    "commits": 200,
+    "ms": 130
+  },
+  {
+    "mode": "batch",
+    "batch": 1280,
+    "trial": 2,
+    "events": 51200,
+    "inserts": 800,
+    "commits": 40,
+    "ms": 77
+  },
+  {
+    "mode": "row",
+    "batch": 256,
+    "trial": 2,
+    "events": 51200,
+    "inserts": 102400,
+    "commits": 200,
+    "ms": 156
+  },
+  {
+    "mode": "batch",
+    "batch": 1280,
+    "trial": 3,
+    "events": 51200,
+    "inserts": 800,
+    "commits": 40,
+    "ms": 77
+  },
+  {
+    "mode": "row",
+    "batch": 256,
+    "trial": 3,
+    "events": 51200,
+    "inserts": 102400,
+    "commits": 200,
+    "ms": 145
+  },
+  {
+    "mode": "batch",
+    "batch": 256,
+    "trial": 3,
+    "events": 51200,
+    "inserts": 800,
+    "commits": 200,
+    "ms": 132
+  }
+]

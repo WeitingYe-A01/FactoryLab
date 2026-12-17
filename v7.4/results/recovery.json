@@ -1,0 +1,42 @@
+{
+  "receipt": {
+    "before": 0,
+    "after": 2,
+    "redelivery": [
+      "RECEIVED",
+      "RECEIVED"
+    ]
+  },
+  "ack": {
+    "before": 0,
+    "after": 2,
+    "redelivery": [
+      "DUPLICATE",
+      "DUPLICATE"
+    ]
+  },
+  "projection": {
+    "before": 0,
+    "after": 2,
+    "redelivery": [
+      "DUPLICATE",
+      "DUPLICATE"
+    ]
+  },
+  "committed": {
+    "before": 1,
+    "after": 2,
+    "redelivery": [
+      "DUPLICATE",
+      "DUPLICATE"
+    ]
+  },
+  "checkpoint": {
+    "before": 2,
+    "after": 2,
+    "redelivery": [
+      "DUPLICATE",
+      "DUPLICATE"
+    ]
+  }
+}

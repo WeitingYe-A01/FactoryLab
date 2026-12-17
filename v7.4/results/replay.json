@@ -1,0 +1,42 @@
+[
+  {
+    "run": "e0301719-4eae-4095-8622-67a1c7dd3445",
+    "id": "0844eb95-66db-4403-ba55-c02731ade981",
+    "events": 500800,
+    "counts": {
+      "inventory": 1100400,
+      "relation": 1000400,
+      "replacement": 400,
+      "terminal": 100000,
+      "progress": 400000,
+      "dispatch": 100000
+    },
+    "elapsedMs": 7435
+  },
+  {
+    "run": "ffd5485e-9176-4bd8-a8d0-f47ad967014f",
+    "id": "95b1daeb-f468-4b16-972e-e026400adb0a",
+    "events": 50080,
+    "counts": {
+      "inventory": 110040,
+      "relation": 100040,
+      "replacement": 40,
+      "terminal": 10000,
+      "progress": 40000
+    },
+    "elapsedMs": 710
+  },
+  {
+    "run": "4a956a17-b494-4633-95b0-f1e296ffc4fc",
+    "id": "ebbcf750-64d6-40e5-8574-08d8ac40929b",
+    "events": 502,
+    "counts": {
+      "inventory": 1101,
+      "relation": 1001,
+      "replacement": 1,
+      "terminal": 100,
+      "progress": 400
+    },
+    "elapsedMs": 13
+  }
+]
