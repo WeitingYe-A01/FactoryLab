@@ -1,0 +1,156 @@
+{
+  "run": "f92b799a-cbfa-45f6-bb27-04da3e4e8047",
+  "decisions": [
+    {
+      "sn": "rules-601",
+      "matches": [
+        "T"
+      ],
+      "winner": "T"
+    },
+    {
+      "sn": "rules-602",
+      "matches": [
+        "O",
+        "T"
+      ],
+      "winner": "O"
+    },
+    {
+      "sn": "rules-603",
+      "matches": [
+        "L",
+        "O",
+        "T"
+      ],
+      "winner": "L"
+    },
+    {
+      "sn": "rules-604",
+      "matches": [
+        "S",
+        "L",
+        "O",
+        "T"
+      ],
+      "winner": "S"
+    },
+    {
+      "sn": "rules-605",
+      "matches": [
+        "S2",
+        "S3",
+        "L",
+        "O",
+        "T"
+      ],
+      "winner": "CONFLICT"
+    },
+    {
+      "sn": "rules-606",
+      "matches": [
+        "H",
+        "S4",
+        "O",
+        "T"
+      ],
+      "winner": "STOP"
+    },
+    {
+      "sn": "rules-607",
+      "matches": [],
+      "winner": "NO_RULE"
+    }
+  ],
+  "blocked": [
+    "ambiguous SN denied",
+    "unapproved migration",
+    "old bearing already used",
+    "frozen assembly",
+    "installed but not released after restart",
+    "old gateway during partial install",
+    "stale version after release",
+    "no lease",
+    "offline renew",
+    "quota after restart",
+    "pending reconciliation",
+    "duplicate grant cannot reset quota",
+    "stale grant",
+    "revocation unreachable",
+    "exact expiry",
+    "clock rollback",
+    "expiry after restart",
+    "reconnect before withdrawal sync",
+    "revoked grant",
+    "revoked production"
+  ],
+  "migration": [
+    {
+      "step": 1,
+      "pkg": "PKG-001"
+    },
+    {
+      "step": 2,
+      "pkg": "PKG-001"
+    },
+    {
+      "step": 3,
+      "pkg": "PKG-002"
+    },
+    {
+      "step": 4,
+      "pkg": "PKG-002"
+    },
+    {
+      "step": 5,
+      "pkg": "PKG-002"
+    },
+    {
+      "step": 6,
+      "pkg": "PKG-002"
+    }
+  ],
+  "offline": [
+    {
+      "sn": "lease-801",
+      "tick": 1,
+      "epoch": 1,
+      "review": false
+    },
+    {
+      "sn": "lease-802",
+      "tick": 1,
+      "epoch": 1,
+      "review": false
+    },
+    {
+      "sn": "lease-803",
+      "tick": 11,
+      "epoch": 2,
+      "review": true
+    }
+  ],
+  "holds": [
+    {
+      "sn": "lease-803",
+      "reason": "OFFLINE_REVIEW"
+    },
+    {
+      "sn": "migration-702",
+      "reason": "INCOMPATIBLE"
+    },
+    {
+      "sn": "rules-605",
+      "reason": "CONFLICT"
+    },
+    {
+      "sn": "rules-606",
+      "reason": "STOP"
+    },
+    {
+      "sn": "rules-607",
+      "reason": "NO_RULE"
+    }
+  ],
+  "events": 34
+}

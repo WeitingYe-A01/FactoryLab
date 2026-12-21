@@ -1,0 +1,69 @@
+{
+  "run": "60f0b211-6e96-4c23-828e-23fb0e306be7",
+  "summary": [
+    {
+      "mode": "order",
+      "old": 60,
+      "new": 40,
+      "review": 0,
+      "frozen": 0,
+      "ok": 64,
+      "ng": 36,
+      "events": 540
+    },
+    {
+      "mode": "lot",
+      "old": 70,
+      "new": 30,
+      "review": 0,
+      "frozen": 0,
+      "ok": 68,
+      "ng": 32,
+      "events": 530
+    },
+    {
+      "mode": "sn",
+      "old": 50,
+      "new": 50,
+      "review": 0,
+      "frozen": 0,
+      "ok": 60,
+      "ng": 40,
+      "events": 550
+    },
+    {
+      "mode": "time",
+      "old": 54,
+      "new": 46,
+      "review": 0,
+      "frozen": 0,
+      "ok": 62,
+      "ng": 38,
+      "events": 546
+    },
+    {
+      "mode": "emergency",
+      "old": 40,
+      "new": 60,
+      "review": 20,
+      "frozen": 20,
+      "ok": 40,
+      "ng": 40,
+      "events": 520
+    }
+  ],
+  "count": 2686,
+  "duplicates": 4,
+  "waitingBeforeLateUpload": 160,
+  "checks": [
+    "package digest",
+    "missing readiness",
+    "binding conflict",
+    "revocation after gateway restart",
+    "late dependencies",
+    "outbox drained",
+    "per-SN route and outcome",
+    "history comparison",
+    "integrity_check"
+  ]
+}
